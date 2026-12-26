@@ -1,0 +1,882 @@
+{
+ "1": [
+  [
+   "ISO file",
+   "E:\\LuminaOS\\Artifacts\\LuminaOS-1.1-amd64.iso — 2.65 GB, built 25 Dec 2026, 21:33 PKT"
+  ],
+  [
+   "SHA-256",
+   "795b7ae8a3d0d2522d0d298500c66be047e2dddc68dc1acc414f4c3bf8160993"
+  ],
+  [
+   "Build id",
+   "manifest gitRevision 226bf53; a .sha256 and .manifest.json sit next to the ISO, plus a copy in Artifacts\\archive"
+  ],
+  [
+   "Why it matters",
+   "anyone can re-check the hash and know they hold the exact build that passed the gates"
+  ]
+ ],
+ "2": [
+  [
+   "Motivations",
+   "familiarity · English + Urdu · control over the desktop experience · offline install · evidence-driven release"
+  ],
+  [
+   "Not a new base",
+   "LuminaOS is not a new kernel or a new package manager — it is a desktop experience and a release process built on Debian 13"
+  ],
+  [
+   "Honesty",
+   "the goal is not to look finished — it is to be honest about what is proven and what is next"
+  ],
+  [
+   "No market research",
+   "these are the project's own motivations; no audience data was collected"
+  ]
+ ],
+ "3": [
+  [
+   "Intended audiences",
+   "students · home users · developers · Urdu-speaking users · Linux learners · people with limited connectivity"
+  ],
+  [
+   "Not market research",
+   "the slide labels these as intended audiences; no audience data was collected"
+  ],
+  [
+   "Offline scope",
+   "the installer needs no internet; Store and updates fetch new packages when a connection is available"
+  ],
+  [
+   "Hardware",
+   "designed for PCs and VMs; BIOS and UEFI tested in VirtualBox; physical hardware validation pending"
+  ]
+ ],
+ "4": [
+  [
+   "One file",
+   "2.65 GB ISO — try it live from the ISO or install it to disk with Calamares"
+  ],
+  [
+   "One desktop",
+   "top bar, dock, widgets, Start menu, search, notifications and lock screen"
+  ],
+  [
+   "One menu",
+   "65 apps: 23 built by LuminaOS + 42 from Debian"
+  ],
+  [
+   "One backend",
+   "Python backend + local API on :7700; API latency 5.1 ms median"
+  ],
+  [
+   "Two languages",
+   "English and Urdu, 2,374 keys each, right-to-left layout"
+  ]
+ ],
+ "5": [
+  [
+   "ISO",
+   "2.65 GB, built 25 Dec 2026 at 21:33 PKT from git revision 226bf53; sha256 795b7ae8…0993"
+  ],
+  [
+   "Packages",
+   "2,069 — Debian 13 base plus the LuminaOS parts"
+  ],
+  [
+   "Apps",
+   "65 in the menu: 23 built-in + 42 from Debian"
+  ],
+  [
+   "Languages",
+   "English and Urdu — 2,374 keys each"
+  ],
+  [
+   "Gate",
+   "71 checks: 69 evidenced, 2 pending (A-08, C-11), 0 failed — 97.18% coverage"
+  ]
+ ],
+ "6": [
+  [
+   "Start menu",
+   "pinned apps, search, and a launchpad view"
+  ],
+  [
+   "Lens search",
+   "apps, built-in calculator, and actions from one box"
+  ],
+  [
+   "Task View",
+   "live windows, workspaces, and Spaces"
+  ],
+  [
+   "Control centre",
+   "volume, network, power in one panel"
+  ],
+  [
+   "One journey",
+   "boot → Start menu → search → open app → save → change language → Store → updates → lock"
+  ]
+ ],
+ "7": [
+  [
+   "Launcher",
+   "Start menu, pinned apps, dock, Lens search, command palette (Ctrl+K); Super opens Start (F-08)"
+  ],
+  [
+   "Window management",
+   "open, switch, minimise, maximise, resize, move, close; Task View, workspaces, Spaces; Alt+Tab, Super+Tab (F-08)"
+  ],
+  [
+   "Notifications",
+   "toast overlay, notification centre, clear — notifications passed the deep test"
+  ],
+  [
+   "Settings",
+   "28 pages; 28/28 opened in the deep test"
+  ],
+  [
+   "Session",
+   "login greeter, lock screen, idle lock, suspend/resume, power — lock + resume tested (D-08)"
+  ]
+ ],
+ "8": [
+  [
+   "Start menu",
+   "pinned apps, search, launchpad view; Super opens the Start overlay (F-08)"
+  ],
+  [
+   "Lens search",
+   "apps, built-in calculator, actions; deep test: 2+2 = 4, 'firefox' 2 results, file search 4 results"
+  ],
+  [
+   "Command palette",
+   "Ctrl+K opens the command palette from the Start menu"
+  ],
+  [
+   "Dock",
+   "pinned and running apps, plus a hidden-apps chevron"
+  ],
+  [
+   "Deep test",
+   "search overlay and shell surfaces passed on the installed 1.1 system"
+  ]
+ ],
+ "9": [
+  [
+   "Window actions",
+   "open, switch, minimise, maximise, resize, move and close"
+  ],
+  [
+   "Switch",
+   "Alt+Tab switches the active window; Super+Tab opens Task View (F-08)"
+  ],
+  [
+   "Task View",
+   "live windows, workspaces and Spaces; screenshot shows four desktops"
+  ],
+  [
+   "Control centre",
+   "Spaces alongside four desktops; volume, network, power in one panel"
+  ],
+  [
+   "Evidence",
+   "keyboard navigation passed on the installed 1.1 system (F-08)"
+  ]
+ ],
+ "10": [
+  [
+   "Themes",
+   "light → dark verified through the settings API; native GTK/xfwm4 followed (F-09)"
+  ],
+  [
+   "Wallpaper and widgets",
+   "wallpaper, clock, system meters, calendar, quick notes"
+  ],
+  [
+   "UI scaling",
+   "80–150%; 150% applied with uiScale 150 and GTK text-scaling-factor 1.5 (F-11)"
+  ],
+  [
+   "Displays",
+   "1366×768, 1920×1080 and 2560×1600 captured (F-10, F-11)"
+  ],
+  [
+   "Accessibility options",
+   "high contrast and reduced motion are built into the shell"
+  ],
+  [
+   "Settings pages",
+   "28 pages, including personalisation, walls, dock, accessibility and spaces"
+  ]
+ ],
+ "11": [
+  [
+   "Deep test",
+   "58/65 apps opened on the installed system; 53/65 in the live session; 28/28 Settings pages"
+  ],
+  [
+   "Catalogue",
+   "23 lumina-* entries (20 apps + Android apps, Install System, First-run setup) and 42 Debian entries"
+  ],
+  [
+   "Installed, not opened (7)",
+   "Android apps, GParted, Install System, Krita, Onboard, Thunderbird, Winetricks — polkit prompts cancelled, no window in 25 s, or window disappeared; none a crash"
+  ],
+  [
+   "Live, not opened (12)",
+   "slow-start / harness-limit cases on the 2 GB live VM — none a crash"
+  ],
+  [
+   "Browse",
+   "press A for all 65 apps with their installed and live results"
+  ]
+ ],
+ "12": [
+  [
+   "Store",
+   "install, remove and restore apps from the catalogue (F-05)"
+  ],
+  [
+   "Files",
+   "File Explorer opened in 2,617 ms cold in the launch probe (C-07); deep test PASS"
+  ],
+  [
+   "Settings",
+   "28 pages; 28/28 opened in the deep test"
+  ],
+  [
+   "Task Manager",
+   "Processes page blank in 1.1 — fixed on branch 1.1.1 (a3356de)"
+  ],
+  [
+   "Update Centre",
+   "check, install, history (E-02); deep test PASS"
+  ],
+  [
+   "Security Centre",
+   "checklist, polkit permissions, backups, snapshots, rescue mode; deep test PASS"
+  ]
+ ],
+ "13": [
+  [
+   "Workflow",
+   "open Files → create folder → Notepad → write → save → find it → reopen → change a setting"
+  ],
+  [
+   "Tested shortcuts",
+   "Super+E opens Files, Super+I opens Settings, Super opens Start, typing 'calc' + Down + Enter launches the first result (F-08)"
+  ],
+  [
+   "Tested apps",
+   "Files, Notepad, search, Settings and themes passed on the installed 1.1 system"
+  ],
+  [
+   "Settings state",
+   "Settings reflect the actual system state — requested, saved and effective (F-04)"
+  ],
+  [
+   "Caveat",
+   "the workflow is a representative task; the shortcuts and app launches are the tested parts"
+  ]
+ ],
+ "14": [
+  [
+   "Store",
+   "install, remove and restore tested end to end on the final ISO (F-05)"
+  ],
+  [
+   "Mines",
+   "remove preinstalled → install → remove → restore install; dpkg states confirmed"
+  ],
+  [
+   "History",
+   "store history recorded 2 entries; polkit authentication dialog answered"
+  ],
+  [
+   "Catalogue",
+   "65 entries: 23 built by LuminaOS + 42 from Debian"
+  ],
+  [
+   "Under the hood",
+   "APT + polkit — standard Debian machinery, no forks to maintain"
+  ],
+  [
+   "Offline",
+   "with the network off, Store opened and served the local catalogue (D-09)"
+  ]
+ ],
+ "15": [
+  [
+   "Updates",
+   "check job found 3 updates: login.defs, passwd, libzstd1; install job upgraded all 3 (E-02)"
+  ],
+  [
+   "History",
+   "3 entries: checked, started, done; journal state done"
+  ],
+  [
+   "Offline archive",
+   "previous 2025-11-20 release + earlier 1fe92a0, 42ed9f86, ea06af85 builds archived with matching sha256 (E-06)"
+  ],
+  [
+   "Offline behaviour",
+   "with the network off, the check returned gracefully (ok, count 0, 2.79 s) (D-09)"
+  ],
+  [
+   "Daily security updates",
+   "enabled — lumina-auto-updates.timer"
+  ]
+ ],
+ "16": [
+  [
+   "Keys",
+   "2,374 in English and 2,374 in Urdu — 0 missing in the catalogue"
+  ],
+  [
+   "Real labels",
+   "Settings ترتیبات · Files فائلز · Store لومینا اسٹور · Updates اپ ڈیٹس · Security سیکیورٹی سینٹر · Language زبان"
+  ],
+  [
+   "Layout",
+   "right-to-left layout and an Urdu keyboard"
+  ],
+  [
+   "Backend",
+   "backend text is localized too"
+  ],
+  [
+   "1.1.1 fix",
+   "~72 untranslated strings fixed on branch 1.1.1 (5e6d425) — not in the 1.1 ISO yet"
+  ]
+ ],
+ "17": [
+  [
+   "Tested",
+   "keyboard-only navigation (F-08); UI scale 150% (F-11); 1366×768, 1920×1080, 2560×1600 (F-10, F-11)"
+  ],
+  [
+   "Present",
+   "Orca screen reader + AT-SPI focus bridge (F-07); high contrast; reduced motion; skip links"
+  ],
+  [
+   "Pending",
+   "runtime screen-reader test; full validation on real hardware is still recommended"
+  ],
+  [
+   "Settings page",
+   "accessibility page opened in the deep test (28/28 Settings pages)"
+  ]
+ ],
+ "18": [
+  [
+   "From Debian 13",
+   "kernel 6.12 · 2,069 packages · systemd · polkit · APT · Calamares installer"
+  ],
+  [
+   "Built by LuminaOS",
+   "desktop shell · Python backend + local API on :7700 · 23 built-in apps · English + Urdu interface · build pipeline · 71-check release gate"
+  ],
+  [
+   "Not a new base",
+   "LuminaOS is not a new kernel or a new package manager"
+  ],
+  [
+   "Numbers",
+   "23 built-in apps · 2,374 keys each · :7700 local API · 71 gate checks"
+  ]
+ ],
+ "19": [
+  [
+   "Layers",
+   "you → LuminaOS apps → LuminaOS shell → Debian 13 base → hardware or VM"
+  ],
+  [
+   "API latency",
+   "5.1 ms median — calls stay inside the machine"
+  ],
+  [
+   "Motion tiers",
+   "110 / 170 / 240 / 380 / 460 ms — every animation picks one, nothing improvised"
+  ]
+ ],
+ "20": [
+  [
+   "Front-end",
+   "the shell is drawn by WebKitGTK"
+  ],
+  [
+   "Backend",
+   "Python backend + local API on :7700; API latency median 5.12 ms, p95 12.79 ms (C-05)"
+  ],
+  [
+   "Motion tiers",
+   "110 / 170 / 240 / 380 / 460 ms — every animation picks one"
+  ],
+  [
+   "Shell startup",
+   "1.55 s → 0.77 s — 50.3% faster, 2.01× (zygote launcher; LUMI-47 benchmark, project report — not in release/evidence)"
+  ],
+  [
+   "Caveat",
+   "shell startup is a project benchmark, not a release-gate evidence entry"
+  ]
+ ],
+ "21": [
+  [
+   "Request",
+   "POST /api/app/open through the local API"
+  ],
+  [
+   "API",
+   "response 4.3–68.1 ms"
+  ],
+  [
+   "Process",
+   "lumina-app process visible in /proc within 20–152 ms"
+  ],
+  [
+   "Window",
+   "X window mapped and viewable in 0.99–4.62 s cold (8 built-in apps)"
+  ],
+  [
+   "Method",
+   "window list polled every 20 ms + XGetWindowAttributes IsViewable (C-07)"
+  ]
+ ],
+ "22": [
+  [
+   "Root filesystem",
+   "squashfs — compressed, read-only, rebuilt fresh every image"
+  ],
+  [
+   "Firmware boots",
+   "BIOS 38/38 and UEFI 38/38 test cases passed"
+  ],
+  [
+   "Offline",
+   "install needs no internet; the ISO carries everything"
+  ],
+  [
+   "Replay",
+   "the Run the build button replays the pipeline; a real rebuild takes about 2 hours"
+  ]
+ ],
+ "23": [
+  [
+   "BIOS boot",
+   "38/38 checks; desktop fully painted in about 140 s (A-04)"
+  ],
+  [
+   "UEFI boot",
+   "38/38 checks; desktop fully painted in about 130 s (A-05)"
+  ],
+  [
+   "Install",
+   "Calamares offline 37/37 jobs in 14 min 29 s at 2048 MB RAM (A-07, A-09)"
+  ],
+  [
+   "First boot",
+   "Aurora greeter at 1024×768 → login → desktop; system check ok (A-10)"
+  ],
+  [
+   "Media removal",
+   "ISO ejected; booted from the 20 GB disk with no ISO attached (A-13)"
+  ],
+  [
+   "Pending",
+   "A-08 installation on a physical PC"
+  ]
+ ],
+ "24": [
+  [
+   "Security Centre",
+   "checklist, polkit permissions, backups, snapshots, rescue mode"
+  ],
+  [
+   "polkit",
+   "auth_admin for sensitive operations; manage-units removed (B-02 — runtime verification pending)"
+  ],
+  [
+   "Local API",
+   "token-protected on :7700; token file 0600 (B-08 — runtime permission audit pending)"
+  ],
+  [
+   "Passwords",
+   "never on the command line"
+  ],
+  [
+   "Tested",
+   "polkit prompts answered for Store (F-05) and updates (E-02); suspend locked the session (D-08)"
+  ],
+  [
+   "Pending",
+   "B-02 polkit rules · B-04 two-session isolation · B-05 WebKit audit · B-06 PAM login · B-07 lock crash/VT-switch · B-08 token audit"
+  ]
+ ],
+ "25": [
+  [
+   "Data Saver",
+   "Privacy Centre mode; security updates stay visible even in Data Saver mode"
+  ],
+  [
+   "Local API token",
+   "token-protected on :7700; token file 0600"
+  ],
+  [
+   "No telemetry",
+   "nothing phones home — the local API stays on the machine; Store and updates fetch packages only when you ask"
+  ],
+  [
+   "Stored locally",
+   "settings, app data and logs live locally; diagnostics omit audit and shell logs by default (B-12)"
+  ],
+  [
+   "Offline",
+   "with the network off, the API answered, Update Centre returned gracefully and Store served the local catalogue (D-09)"
+  ]
+ ],
+ "26": [
+  [
+   "Maintenance & Recovery",
+   "built-in app; opened in the deep test"
+  ],
+  [
+   "Lumina Rescue",
+   "built-in rescue app; opened in the deep test"
+  ],
+  [
+   "Backups and snapshots",
+   "part of Security Centre; Update Centre can create a personal backup first"
+  ],
+  [
+   "Rescue mode",
+   "part of the security model"
+  ],
+  [
+   "Low memory",
+   "196 MiB free; API answered in 2.0–3.5 ms; Calculator launched in 880.5 ms; no OOM-kill (D-07)"
+  ],
+  [
+   "Sleep / resume",
+   "suspend locked the session; password unlocked it; terminal intact (D-08)"
+  ],
+  [
+   "Network off",
+   "API answered (30.1 ms); Update Centre returned gracefully; Store served the catalogue (D-09)"
+  ]
+ ],
+ "27": [
+  [
+   "Test VM",
+   "VirtualBox 7.2.22 · 2 vCPU · 2 GB RAM (installed VM later 4 GB) · VBoxSVGA + llvmpipe · 1024×768"
+  ],
+  [
+   "Idle CPU",
+   "60 s /proc/stat probe (C-05) + LuminaBench 60 samples (C-02)"
+  ],
+  [
+   "Launch probe",
+   "8 built-in apps; window list polled every 20 ms + XGetWindowAttributes IsViewable (C-07)"
+  ],
+  [
+   "Frame probe",
+   "XDamage frame probe on every top-level window during 6 real UI animations (C-08)"
+  ],
+  [
+   "Endurance",
+   "2 h, 241 samples every 30 s (C-10)"
+  ],
+  [
+   "Live session",
+   "2 GB VM, 5–10× slower than the installed system"
+  ]
+ ],
+ "28": [
+  [
+   "Shell startup",
+   "1.55 s → 0.77 s — 50.3% faster, 2.01× (zygote launcher; LUMI-47 benchmark, project report — not in release/evidence)"
+  ],
+  [
+   "BIOS boot",
+   "~140 s to desktop (A-04)"
+  ],
+  [
+   "UEFI boot",
+   "~130 s to desktop (A-05)"
+  ],
+  [
+   "Install",
+   "14 min 29 s, 37/37 Calamares jobs, offline (A-07, A-09)"
+  ],
+  [
+   "Caveat",
+   "VM times with no GPU; real hardware will differ"
+  ]
+ ],
+ "29": [
+  [
+   "Cold launch",
+   "Photos 992 · Lumina Store 1,213 · Calculator 1,336 · Settings 1,383 · Notepad 2,054 · File Explorer 2,617 · Task Manager 4,054 · Update Centre 4,617 ms (C-07)"
+  ],
+  [
+   "Process",
+   "visible in /proc within 20–152 ms (C-07)"
+  ],
+  [
+   "API",
+   "response 4.3–68.1 ms (C-07 / launch.json)"
+  ],
+  [
+   "Idle CPU",
+   "1.01% median, 1.77% mean, 8.12% p95 over 60 s (C-05)"
+  ],
+  [
+   "Method",
+   "cold = first launch by the probe in this session; page cache partly warm from the UX run"
+  ]
+ ],
+ "30": [
+  [
+   "Endurance",
+   "2 h, 241 samples every 30 s, 17:14:05Z–19:14:07Z (C-10)"
+  ],
+  [
+   "Quiet window",
+   "18:00–19:14Z, 149 samples: 914.2 → 983.2 MiB; min 905.7, median 951.3, max 987.2"
+  ],
+  [
+   "Whole run",
+   "1,413.3 → 983.2 MiB; max 1,681.2 during app launches"
+  ],
+  [
+   "PSS",
+   "Lumina PSS 1,136.7 MiB across 23 processes (C-06)"
+  ],
+  [
+   "Idle RAM",
+   "57.2% on 1.0 vs 72.8% on 1.1; 315 MiB swapped on the 2 GB VM"
+  ],
+  [
+   "Processes / FDs",
+   "140–144 processes; 4,480–4,640 open FDs; /tmp flat at 30.1 MB"
+  ]
+ ],
+ "31": [
+  [
+   "Endurance",
+   "2 h, 241 samples, no sustained upward trend (C-10, D-12)"
+  ],
+  [
+   "Low memory",
+   "196 MiB free; API answered in 2.0–3.5 ms; Calculator 880.5 ms; no OOM-kill (D-07)"
+  ],
+  [
+   "Sleep / resume",
+   "suspend locked the session; password unlocked it; terminal intact (D-08)"
+  ],
+  [
+   "Network off",
+   "API answered (30.1 ms); Update Centre returned gracefully; Store served the catalogue (D-09)"
+  ],
+  [
+   "Power presets",
+   "3 presets passed; balanced and low-power benchmarked (C-02, C-03)"
+  ],
+  [
+   "Frames",
+   "balanced shell combined 17.6–35.5 fps; overlay burst 21.6–30.1 fps; low-power dock burst 89.8 fps (C-08)"
+  ]
+ ],
+ "32": [
+  [
+   "Method",
+   "VirtualBox 7.2.22; installed VM 2 GB / 2 vCPU (later 4 GB); live VM 2 GB / 2 vCPU; VBoxSVGA + llvmpipe"
+  ],
+  [
+   "Install time",
+   "14 min 29 s on the test VM"
+  ],
+  [
+   "Boot time",
+   "~140 s first boot, ~130 s second (VM, no GPU)"
+  ],
+  [
+   "Live run",
+   "53/65 apps ran; the slow marks are the test harness, not the apps — zero crashes"
+  ],
+  [
+   "Traceability",
+   "every number ties: evidence file → sha256 → gate report"
+  ]
+ ],
+ "33": [
+  [
+   "Coverage",
+   "69 of 71 = 97.18% evidence coverage; 0 failed; 2 pending need real hardware"
+  ],
+  [
+   "Gate verdict",
+   "NOT READY FOR STABLE — pending is not a failure: it means the evidence does not exist yet"
+  ],
+  [
+   "Per section",
+   "A 13/14 · B 12/12 · C 11/12 · D 12/12 · E 9/9 · F 12/12"
+  ],
+  [
+   "Pending",
+   "A-08 physical install test, C-11 battery drain — both need real hardware"
+  ],
+  [
+   "Chain",
+   "sha256 → manifest entry → gate report, no gaps"
+  ],
+  [
+   "Browse",
+   "click any heatmap cell for its check and evidence, or press E for all 71"
+  ]
+ ],
+ "34": [
+  [
+   "Categories",
+   "functional defect (Task Manager), localisation (~72 strings), reliability (silent failures), permissions/logging (Kali Terminal sudo), visual (widgets, icons)"
+  ],
+  [
+   "Branch 1.1.1",
+   "8 commits: 24f6ca4, a56ac72, 5e6d425, a3356de, 07465fc, 535681f, e630481, 4fd59e6"
+  ],
+  [
+   "Headline fix",
+   "Task Manager Processes page blank — commit a3356de"
+  ],
+  [
+   "Master",
+   "HEAD 09c92d1; docs commit edaf574 lists all 8 fixes"
+  ],
+  [
+   "Status",
+   "none of these are inside the shipped ISO yet"
+  ]
+ ],
+ "35": [
+  [
+   "Branch 1.1.1",
+   "8 commits: 24f6ca4, a56ac72, 5e6d425, a3356de, 07465fc, 535681f, e630481, 4fd59e6"
+  ],
+  [
+   "Headline fix",
+   "Task Manager Processes page blank — commit a3356de"
+  ],
+  [
+   "Other fixes",
+   "~72 Urdu strings (5e6d425) · silent failures (24f6ca4) · Kali Terminal sudo noise (07465fc) · widgets (535681f, 4fd59e6) · icons (e630481) · test-release assertions (a56ac72)"
+  ],
+  [
+   "Master",
+   "HEAD 09c92d1; docs commit edaf574 lists all 8 fixes"
+  ],
+  [
+   "Status",
+   "none of these are inside the 1.1 ISO yet"
+  ],
+  [
+   "Next",
+   "rebuild ~2 h + re-test ~2.5 h"
+  ]
+ ],
+ "36": [
+  [
+   "Pending",
+   "A-08 physical installation · C-11 battery behaviour — both need real hardware"
+  ],
+  [
+   "Not tested",
+   "physical graphics, Wi-Fi, audio, Bluetooth, multi-display, USB peripherals"
+  ],
+  [
+   "App outcomes",
+   "7 installed + 12 live outcomes need classification — none were crashes"
+  ],
+  [
+   "1.1.1 fixes",
+   "on branch 1.1.1; not regression-tested in a build yet"
+  ],
+  [
+   "Gate verdict",
+   "NOT READY FOR STABLE — pending is not a failure: the evidence does not exist yet"
+  ]
+ ],
+ "37": [
+  [
+   "Timeline",
+   "1.0 → 1.1 (25 Dec) → 1.1.1 source fixes (26 Dec) → new candidate build (~2 h) → regression re-test (~2.5 h) → hardware validation → release decision"
+  ],
+  [
+   "To ship the fixes",
+   "rebuild ~2 h, re-test ~2.5 h"
+  ],
+  [
+   "To close the gate",
+   "A-08 and C-11 need real machines, not the VM"
+  ],
+  [
+   "Caveat",
+   "the timeline is an estimate, not a promise; hardware testing can add time"
+  ]
+ ],
+ "38": [
+  [
+   "Test VM",
+   "VirtualBox “LuminaOS 1.1” — 4 GB RAM, 2 CPUs, user furqan, OpenSky desktop at /opt/opensky"
+  ],
+  [
+   "On disk",
+   "E:\\LuminaOS — Source tree, Artifacts (ISO + hashes), release evidence"
+  ],
+  [
+   "Public version",
+   "share only the ISO and its .sha256 — leave out local paths and the VM username"
+  ]
+ ],
+ "39": [
+  [
+   "Achieved",
+   "Debian 13 desktop · custom shell · Python backend + local API :7700 · 23 built-in apps · 65 entries · English + Urdu · offline install · Store and updates · documented performance · 71-check gate"
+  ],
+  [
+   "Gate",
+   "69 of 71 checks have evidence, 0 failed; 2 pending need real hardware"
+  ],
+  [
+   "Open",
+   "A-08, C-11, physical devices, app outcome classification, 1.1.1 regression test"
+  ],
+  [
+   "Next",
+   "new build from branch 1.1.1 (~2 h) + re-test (~2.5 h) + hardware validation"
+  ],
+  [
+   "More",
+   "D appendix · Q quiz · A apps · E evidence · K fact sheet · Ctrl+K command palette"
+  ]
+ ],
+ "40": [
+  [
+   "Release status",
+   "1.1 ISO — 2.65 GB, sha256 795b7ae8…0993, built 25 Dec 2026"
+  ],
+  [
+   "Fixes on branch",
+   "1.1.1 — 8 commits, not in the 1.1 ISO yet"
+  ],
+  [
+   "Gate",
+   "69 of 71 checks have evidence; 2 pending need real hardware; 0 failed"
+  ],
+  [
+   "Next step",
+   "new build from branch 1.1.1 (~2 h), regression re-test (~2.5 h), hardware validation"
+  ]
+ ]
+}

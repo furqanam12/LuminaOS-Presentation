@@ -1,0 +1,201 @@
+section,item,label,profile,kind,metric,value,unit,source_file
+launch,files,File Explorer,installed-1.1,cold,windowMappedMs,2617.1,ms,perf/launch.json
+launch,files,File Explorer,installed-1.1,cold,processVisibleMs,39.5,ms,perf/launch.json
+launch,files,File Explorer,installed-1.1,cold,apiMs,13.4,ms,perf/launch.json
+launch,files,File Explorer,installed-1.1,warm,windowMappedMs,3561.8,ms,perf/launch.json
+launch,files,File Explorer,installed-1.1,warm,processVisibleMs,33.7,ms,perf/launch.json
+launch,files,File Explorer,installed-1.1,warm,apiMs,5.2,ms,perf/launch.json
+launch,settings,Settings,installed-1.1,cold,windowMappedMs,1383.4,ms,perf/launch.json
+launch,settings,Settings,installed-1.1,cold,processVisibleMs,26.3,ms,perf/launch.json
+launch,settings,Settings,installed-1.1,cold,apiMs,9.9,ms,perf/launch.json
+launch,settings,Settings,installed-1.1,warm,windowMappedMs,4217.2,ms,perf/launch.json
+launch,settings,Settings,installed-1.1,warm,processVisibleMs,45.9,ms,perf/launch.json
+launch,settings,Settings,installed-1.1,warm,apiMs,17.9,ms,perf/launch.json
+launch,store,Lumina Store,installed-1.1,cold,windowMappedMs,1212.7,ms,perf/launch.json
+launch,store,Lumina Store,installed-1.1,cold,processVisibleMs,138.9,ms,perf/launch.json
+launch,store,Lumina Store,installed-1.1,cold,apiMs,68.1,ms,perf/launch.json
+launch,store,Lumina Store,installed-1.1,warm,windowMappedMs,4085.9,ms,perf/launch.json
+launch,store,Lumina Store,installed-1.1,warm,processVisibleMs,20.4,ms,perf/launch.json
+launch,store,Lumina Store,installed-1.1,warm,apiMs,16.2,ms,perf/launch.json
+launch,notepad,Notepad,installed-1.1,cold,windowMappedMs,2053.5,ms,perf/launch.json
+launch,notepad,Notepad,installed-1.1,cold,processVisibleMs,105.6,ms,perf/launch.json
+launch,notepad,Notepad,installed-1.1,cold,apiMs,4.6,ms,perf/launch.json
+launch,notepad,Notepad,installed-1.1,warm,windowMappedMs,3858.9,ms,perf/launch.json
+launch,notepad,Notepad,installed-1.1,warm,processVisibleMs,50.2,ms,perf/launch.json
+launch,notepad,Notepad,installed-1.1,warm,apiMs,48.4,ms,perf/launch.json
+launch,calculator,Calculator,installed-1.1,cold,windowMappedMs,1336.4,ms,perf/launch.json
+launch,calculator,Calculator,installed-1.1,cold,processVisibleMs,31.7,ms,perf/launch.json
+launch,calculator,Calculator,installed-1.1,cold,apiMs,13.6,ms,perf/launch.json
+launch,calculator,Calculator,installed-1.1,warm,windowMappedMs,46.1,ms,perf/launch.json
+launch,calculator,Calculator,installed-1.1,warm,processVisibleMs,52.5,ms,perf/launch.json
+launch,calculator,Calculator,installed-1.1,warm,apiMs,42.0,ms,perf/launch.json
+launch,taskmgr,Task Manager,installed-1.1,cold,windowMappedMs,4054.4,ms,perf/launch.json
+launch,taskmgr,Task Manager,installed-1.1,cold,processVisibleMs,28.0,ms,perf/launch.json
+launch,taskmgr,Task Manager,installed-1.1,cold,apiMs,16.9,ms,perf/launch.json
+launch,taskmgr,Task Manager,installed-1.1,warm,windowMappedMs,11.7,ms,perf/launch.json
+launch,taskmgr,Task Manager,installed-1.1,warm,processVisibleMs,24.1,ms,perf/launch.json
+launch,taskmgr,Task Manager,installed-1.1,warm,apiMs,7.9,ms,perf/launch.json
+launch,photos,Photos,installed-1.1,cold,windowMappedMs,992.1,ms,perf/launch.json
+launch,photos,Photos,installed-1.1,cold,processVisibleMs,25.7,ms,perf/launch.json
+launch,photos,Photos,installed-1.1,cold,apiMs,5.2,ms,perf/launch.json
+launch,photos,Photos,installed-1.1,warm,windowMappedMs,77.4,ms,perf/launch.json
+launch,photos,Photos,installed-1.1,warm,processVisibleMs,32.4,ms,perf/launch.json
+launch,photos,Photos,installed-1.1,warm,apiMs,12.6,ms,perf/launch.json
+launch,updates,Update Centre,installed-1.1,cold,windowMappedMs,4616.6,ms,perf/launch.json
+launch,updates,Update Centre,installed-1.1,cold,processVisibleMs,151.7,ms,perf/launch.json
+launch,updates,Update Centre,installed-1.1,cold,apiMs,62.4,ms,perf/launch.json
+launch,updates,Update Centre,installed-1.1,warm,windowMappedMs,34.8,ms,perf/launch.json
+launch,updates,Update Centre,installed-1.1,warm,processVisibleMs,35.9,ms,perf/launch.json
+launch,updates,Update Centre,installed-1.1,warm,apiMs,4.3,ms,perf/launch.json
+luminabench,idle,IdleBench,1.1-balanced,summary,cpuMedianPercent,0.0,%,perf/luminabench-balanced.json
+luminabench,idle,IdleBench,1.1-balanced,summary,cpuMeanPercent,1.297,%,perf/luminabench-balanced.json
+luminabench,idle,IdleBench,1.1-balanced,summary,cpuP95Percent,7.1,%,perf/luminabench-balanced.json
+luminabench,idle,IdleBench,1.1-balanced,summary,cpuMinPercent,0.0,%,perf/luminabench-balanced.json
+luminabench,idle,IdleBench,1.1-balanced,summary,cpuMaxPercent,15.3,%,perf/luminabench-balanced.json
+luminabench,idle,IdleBench,1.1-balanced,summary,cpuSamples,60,samples,perf/luminabench-balanced.json
+luminabench,idle,IdleBench,1.1-balanced,summary,memPercentMedian,72.8,%,perf/luminabench-balanced.json
+luminabench,idle,IdleBench,1.1-balanced,summary,memPercentMean,72.759,%,perf/luminabench-balanced.json
+luminabench,idle,IdleBench,1.1-balanced,summary,diskWriteBpsMedian,0.0,B/s,perf/luminabench-balanced.json
+luminabench,idle,IdleBench,1.1-balanced,summary,netTxBpsMedian,0.0,B/s,perf/luminabench-balanced.json
+luminabench,memory,MemoryBench,1.1-balanced,summary,totalBytes,2069516288,bytes,perf/luminabench-balanced.json
+luminabench,memory,MemoryBench,1.1-balanced,summary,availableBytes,565846016,bytes,perf/luminabench-balanced.json
+luminabench,memory,MemoryBench,1.1-balanced,summary,usedPercent,72.7,%,perf/luminabench-balanced.json
+luminabench,memory,MemoryBench,1.1-balanced,summary,luminaPssBytes,126502912,bytes,perf/luminabench-balanced.json
+luminabench,memory,MemoryBench,1.1-balanced,summary,luminaProcessCount,1,processes,perf/luminabench-balanced.json
+luminabench,memory,wallpaper buffer 1366x768,1.1-balanced,wallpaperBuffer,mib,4.0,MiB,perf/luminabench-balanced.json
+luminabench,memory,wallpaper buffer 1920x1080,1.1-balanced,wallpaperBuffer,mib,7.9,MiB,perf/luminabench-balanced.json
+luminabench,memory,wallpaper buffer 2560x1440,1.1-balanced,wallpaperBuffer,mib,14.1,MiB,perf/luminabench-balanced.json
+luminabench,memory,wallpaper buffer 3840x2160,1.1-balanced,wallpaperBuffer,mib,31.6,MiB,perf/luminabench-balanced.json
+luminabench,memory,wallpaper buffer 7680x4320,1.1-balanced,wallpaperBuffer,mib,126.6,MiB,perf/luminabench-balanced.json
+luminabench,file,FileBench 100 files,1.1-balanced,file,createMs,6.3,ms,perf/luminabench-balanced.json
+luminabench,file,FileBench 100 files,1.1-balanced,file,listMs,0.08,ms,perf/luminabench-balanced.json
+luminabench,file,FileBench 100 files,1.1-balanced,file,statMs,0.7,ms,perf/luminabench-balanced.json
+luminabench,file,FileBench 100 files,1.1-balanced,file,deleteMs,2.5,ms,perf/luminabench-balanced.json
+luminabench,file,FileBench 1000 files,1.1-balanced,file,createMs,67.0,ms,perf/luminabench-balanced.json
+luminabench,file,FileBench 1000 files,1.1-balanced,file,listMs,0.72,ms,perf/luminabench-balanced.json
+luminabench,file,FileBench 1000 files,1.1-balanced,file,statMs,5.4,ms,perf/luminabench-balanced.json
+luminabench,file,FileBench 1000 files,1.1-balanced,file,deleteMs,11.2,ms,perf/luminabench-balanced.json
+luminabench,file,FileBench 5000 files,1.1-balanced,file,createMs,220.2,ms,perf/luminabench-balanced.json
+luminabench,file,FileBench 5000 files,1.1-balanced,file,listMs,2.64,ms,perf/luminabench-balanced.json
+luminabench,file,FileBench 5000 files,1.1-balanced,file,statMs,30.2,ms,perf/luminabench-balanced.json
+luminabench,file,FileBench 5000 files,1.1-balanced,file,deleteMs,50.1,ms,perf/luminabench-balanced.json
+frame,start_open_close,shell combined,balanced,shellCombined,fps,29.1,fps,perf/frame-summary.json
+frame,start_open_close,shell combined,balanced,shellCombined,medianMs,15,ms,perf/frame-summary.json
+frame,start_open_close,shell combined,balanced,shellCombined,p95Ms,111,ms,perf/frame-summary.json
+frame,start_open_close,shell combined,balanced,shellCombined,maxMs,602,ms,perf/frame-summary.json
+frame,start_open_close,shell combined,balanced,shellCombined,droppedOver20ms,20,frames,perf/frame-summary.json
+frame,start_open_close,shell combined,balanced,shellCombined,droppedOver33ms,10,frames,perf/frame-summary.json
+frame,start_open_close,Lumina overlay,balanced,keyWindowMainBurst,fps,30.1,fps,perf/frame-summary.json
+frame,start_open_close,Lumina overlay,balanced,keyWindowMainBurst,medianMs,0,ms,perf/frame-summary.json
+frame,start_open_close,Lumina overlay,balanced,keyWindowMainBurst,p95Ms,147,ms,perf/frame-summary.json
+frame,start_open_close,Lumina overlay,balanced,keyWindowMainBurst,maxMs,147,ms,perf/frame-summary.json
+frame,control_centre_open_close,shell combined,balanced,shellCombined,fps,30.7,fps,perf/frame-summary.json
+frame,control_centre_open_close,shell combined,balanced,shellCombined,medianMs,13.0,ms,perf/frame-summary.json
+frame,control_centre_open_close,shell combined,balanced,shellCombined,p95Ms,101,ms,perf/frame-summary.json
+frame,control_centre_open_close,shell combined,balanced,shellCombined,maxMs,812,ms,perf/frame-summary.json
+frame,control_centre_open_close,shell combined,balanced,shellCombined,droppedOver20ms,19,frames,perf/frame-summary.json
+frame,control_centre_open_close,shell combined,balanced,shellCombined,droppedOver33ms,13,frames,perf/frame-summary.json
+frame,control_centre_open_close,Lumina overlay,balanced,keyWindowMainBurst,fps,22.1,fps,perf/frame-summary.json
+frame,control_centre_open_close,Lumina overlay,balanced,keyWindowMainBurst,medianMs,32.5,ms,perf/frame-summary.json
+frame,control_centre_open_close,Lumina overlay,balanced,keyWindowMainBurst,p95Ms,105,ms,perf/frame-summary.json
+frame,control_centre_open_close,Lumina overlay,balanced,keyWindowMainBurst,maxMs,105,ms,perf/frame-summary.json
+frame,notifications_open_close,shell combined,balanced,shellCombined,fps,35.5,fps,perf/frame-summary.json
+frame,notifications_open_close,shell combined,balanced,shellCombined,medianMs,16.0,ms,perf/frame-summary.json
+frame,notifications_open_close,shell combined,balanced,shellCombined,p95Ms,85,ms,perf/frame-summary.json
+frame,notifications_open_close,shell combined,balanced,shellCombined,maxMs,470,ms,perf/frame-summary.json
+frame,notifications_open_close,shell combined,balanced,shellCombined,droppedOver20ms,23,frames,perf/frame-summary.json
+frame,notifications_open_close,shell combined,balanced,shellCombined,droppedOver33ms,11,frames,perf/frame-summary.json
+frame,notifications_open_close,Lumina overlay,balanced,keyWindowMainBurst,fps,21.7,fps,perf/frame-summary.json
+frame,notifications_open_close,Lumina overlay,balanced,keyWindowMainBurst,medianMs,46.0,ms,perf/frame-summary.json
+frame,notifications_open_close,Lumina overlay,balanced,keyWindowMainBurst,p95Ms,61,ms,perf/frame-summary.json
+frame,notifications_open_close,Lumina overlay,balanced,keyWindowMainBurst,maxMs,61,ms,perf/frame-summary.json
+frame,launchpad_open_close,shell combined,balanced,shellCombined,fps,21.7,fps,perf/frame-summary.json
+frame,launchpad_open_close,shell combined,balanced,shellCombined,medianMs,10.0,ms,perf/frame-summary.json
+frame,launchpad_open_close,shell combined,balanced,shellCombined,p95Ms,156,ms,perf/frame-summary.json
+frame,launchpad_open_close,shell combined,balanced,shellCombined,maxMs,836,ms,perf/frame-summary.json
+frame,launchpad_open_close,shell combined,balanced,shellCombined,droppedOver20ms,13,frames,perf/frame-summary.json
+frame,launchpad_open_close,shell combined,balanced,shellCombined,droppedOver33ms,10,frames,perf/frame-summary.json
+frame,launchpad_open_close,Lumina overlay,balanced,keyWindowMainBurst,fps,21.6,fps,perf/frame-summary.json
+frame,launchpad_open_close,Lumina overlay,balanced,keyWindowMainBurst,medianMs,30.0,ms,perf/frame-summary.json
+frame,launchpad_open_close,Lumina overlay,balanced,keyWindowMainBurst,p95Ms,125,ms,perf/frame-summary.json
+frame,launchpad_open_close,Lumina overlay,balanced,keyWindowMainBurst,maxMs,125,ms,perf/frame-summary.json
+frame,dock_hover_sweep,shell combined,balanced,shellCombined,fps,20.3,fps,perf/frame-summary.json
+frame,dock_hover_sweep,shell combined,balanced,shellCombined,medianMs,17.0,ms,perf/frame-summary.json
+frame,dock_hover_sweep,shell combined,balanced,shellCombined,p95Ms,141,ms,perf/frame-summary.json
+frame,dock_hover_sweep,shell combined,balanced,shellCombined,maxMs,297,ms,perf/frame-summary.json
+frame,dock_hover_sweep,shell combined,balanced,shellCombined,droppedOver20ms,24,frames,perf/frame-summary.json
+frame,dock_hover_sweep,shell combined,balanced,shellCombined,droppedOver33ms,24,frames,perf/frame-summary.json
+frame,dock_hover_sweep,Lumina dock,balanced,keyWindowMainBurst,fps,21.0,fps,perf/frame-summary.json
+frame,dock_hover_sweep,Lumina dock,balanced,keyWindowMainBurst,medianMs,1,ms,perf/frame-summary.json
+frame,dock_hover_sweep,Lumina dock,balanced,keyWindowMainBurst,p95Ms,134,ms,perf/frame-summary.json
+frame,dock_hover_sweep,Lumina dock,balanced,keyWindowMainBurst,maxMs,141,ms,perf/frame-summary.json
+frame,files_window_open_close,shell combined,balanced,shellCombined,fps,17.6,fps,perf/frame-summary.json
+frame,files_window_open_close,shell combined,balanced,shellCombined,medianMs,15.0,ms,perf/frame-summary.json
+frame,files_window_open_close,shell combined,balanced,shellCombined,p95Ms,231,ms,perf/frame-summary.json
+frame,files_window_open_close,shell combined,balanced,shellCombined,maxMs,568,ms,perf/frame-summary.json
+frame,files_window_open_close,shell combined,balanced,shellCombined,droppedOver20ms,15,frames,perf/frame-summary.json
+frame,files_window_open_close,shell combined,balanced,shellCombined,droppedOver33ms,12,frames,perf/frame-summary.json
+frame,files_window_open_close,File Explorer,balanced,keyWindowMainBurst,fps,25.9,fps,perf/frame-summary.json
+frame,files_window_open_close,File Explorer,balanced,keyWindowMainBurst,medianMs,2,ms,perf/frame-summary.json
+frame,files_window_open_close,File Explorer,balanced,keyWindowMainBurst,p95Ms,129,ms,perf/frame-summary.json
+frame,files_window_open_close,File Explorer,balanced,keyWindowMainBurst,maxMs,129,ms,perf/frame-summary.json
+frame,start_open_close,shell combined,low-power,shellCombined,fps,14.3,fps,perf/frame-summary.json
+frame,start_open_close,shell combined,low-power,shellCombined,medianMs,21,ms,perf/frame-summary.json
+frame,start_open_close,shell combined,low-power,shellCombined,p95Ms,181,ms,perf/frame-summary.json
+frame,start_open_close,shell combined,low-power,shellCombined,maxMs,630,ms,perf/frame-summary.json
+frame,start_open_close,shell combined,low-power,shellCombined,droppedOver20ms,17,frames,perf/frame-summary.json
+frame,start_open_close,shell combined,low-power,shellCombined,droppedOver33ms,12,frames,perf/frame-summary.json
+frame,start_open_close,Lumina overlay,low-power,keyWindowMainBurst,fps,28.9,fps,perf/frame-summary.json
+frame,start_open_close,Lumina overlay,low-power,keyWindowMainBurst,medianMs,1,ms,perf/frame-summary.json
+frame,start_open_close,Lumina overlay,low-power,keyWindowMainBurst,p95Ms,105,ms,perf/frame-summary.json
+frame,start_open_close,Lumina overlay,low-power,keyWindowMainBurst,maxMs,105,ms,perf/frame-summary.json
+frame,control_centre_open_close,shell combined,low-power,shellCombined,fps,11.3,fps,perf/frame-summary.json
+frame,control_centre_open_close,shell combined,low-power,shellCombined,medianMs,26,ms,perf/frame-summary.json
+frame,control_centre_open_close,shell combined,low-power,shellCombined,p95Ms,176,ms,perf/frame-summary.json
+frame,control_centre_open_close,shell combined,low-power,shellCombined,maxMs,1073,ms,perf/frame-summary.json
+frame,control_centre_open_close,shell combined,low-power,shellCombined,droppedOver20ms,15,frames,perf/frame-summary.json
+frame,control_centre_open_close,shell combined,low-power,shellCombined,droppedOver33ms,13,frames,perf/frame-summary.json
+frame,control_centre_open_close,Lumina overlay,low-power,keyWindowMainBurst,fps,17.7,fps,perf/frame-summary.json
+frame,control_centre_open_close,Lumina overlay,low-power,keyWindowMainBurst,medianMs,0,ms,perf/frame-summary.json
+frame,control_centre_open_close,Lumina overlay,low-power,keyWindowMainBurst,p95Ms,143,ms,perf/frame-summary.json
+frame,control_centre_open_close,Lumina overlay,low-power,keyWindowMainBurst,maxMs,143,ms,perf/frame-summary.json
+frame,notifications_open_close,shell combined,low-power,shellCombined,fps,13.0,fps,perf/frame-summary.json
+frame,notifications_open_close,shell combined,low-power,shellCombined,medianMs,16,ms,perf/frame-summary.json
+frame,notifications_open_close,shell combined,low-power,shellCombined,p95Ms,169,ms,perf/frame-summary.json
+frame,notifications_open_close,shell combined,low-power,shellCombined,maxMs,1283,ms,perf/frame-summary.json
+frame,notifications_open_close,shell combined,low-power,shellCombined,droppedOver20ms,13,frames,perf/frame-summary.json
+frame,notifications_open_close,shell combined,low-power,shellCombined,droppedOver33ms,10,frames,perf/frame-summary.json
+frame,notifications_open_close,Lumina overlay,low-power,keyWindowMainBurst,fps,26.3,fps,perf/frame-summary.json
+frame,notifications_open_close,Lumina overlay,low-power,keyWindowMainBurst,medianMs,38.0,ms,perf/frame-summary.json
+frame,notifications_open_close,Lumina overlay,low-power,keyWindowMainBurst,p95Ms,59,ms,perf/frame-summary.json
+frame,notifications_open_close,Lumina overlay,low-power,keyWindowMainBurst,maxMs,59,ms,perf/frame-summary.json
+frame,launchpad_open_close,shell combined,low-power,shellCombined,fps,9.7,fps,perf/frame-summary.json
+frame,launchpad_open_close,shell combined,low-power,shellCombined,medianMs,59,ms,perf/frame-summary.json
+frame,launchpad_open_close,shell combined,low-power,shellCombined,p95Ms,333,ms,perf/frame-summary.json
+frame,launchpad_open_close,shell combined,low-power,shellCombined,maxMs,410,ms,perf/frame-summary.json
+frame,launchpad_open_close,shell combined,low-power,shellCombined,droppedOver20ms,17,frames,perf/frame-summary.json
+frame,launchpad_open_close,shell combined,low-power,shellCombined,droppedOver33ms,13,frames,perf/frame-summary.json
+frame,launchpad_open_close,Lumina overlay,low-power,keyWindowMainBurst,fps,26.5,fps,perf/frame-summary.json
+frame,launchpad_open_close,Lumina overlay,low-power,keyWindowMainBurst,medianMs,29.5,ms,perf/frame-summary.json
+frame,launchpad_open_close,Lumina overlay,low-power,keyWindowMainBurst,p95Ms,92,ms,perf/frame-summary.json
+frame,launchpad_open_close,Lumina overlay,low-power,keyWindowMainBurst,maxMs,92,ms,perf/frame-summary.json
+frame,dock_hover_sweep,shell combined,low-power,shellCombined,fps,28.7,fps,perf/frame-summary.json
+frame,dock_hover_sweep,shell combined,low-power,shellCombined,medianMs,17,ms,perf/frame-summary.json
+frame,dock_hover_sweep,shell combined,low-power,shellCombined,p95Ms,134,ms,perf/frame-summary.json
+frame,dock_hover_sweep,shell combined,low-power,shellCombined,maxMs,463,ms,perf/frame-summary.json
+frame,dock_hover_sweep,shell combined,low-power,shellCombined,droppedOver20ms,32,frames,perf/frame-summary.json
+frame,dock_hover_sweep,shell combined,low-power,shellCombined,droppedOver33ms,17,frames,perf/frame-summary.json
+frame,dock_hover_sweep,Lumina dock,low-power,keyWindowMainBurst,fps,89.8,fps,perf/frame-summary.json
+frame,dock_hover_sweep,Lumina dock,low-power,keyWindowMainBurst,medianMs,1,ms,perf/frame-summary.json
+frame,dock_hover_sweep,Lumina dock,low-power,keyWindowMainBurst,p95Ms,27,ms,perf/frame-summary.json
+frame,dock_hover_sweep,Lumina dock,low-power,keyWindowMainBurst,maxMs,134,ms,perf/frame-summary.json
+frame,files_window_open_close,shell combined,low-power,shellCombined,fps,7.8,fps,perf/frame-summary.json
+frame,files_window_open_close,shell combined,low-power,shellCombined,medianMs,105,ms,perf/frame-summary.json
+frame,files_window_open_close,shell combined,low-power,shellCombined,p95Ms,354,ms,perf/frame-summary.json
+frame,files_window_open_close,shell combined,low-power,shellCombined,maxMs,514,ms,perf/frame-summary.json
+frame,files_window_open_close,shell combined,low-power,shellCombined,droppedOver20ms,13,frames,perf/frame-summary.json
+frame,files_window_open_close,shell combined,low-power,shellCombined,droppedOver33ms,12,frames,perf/frame-summary.json
+frame,files_window_open_close,File Explorer,low-power,keyWindowMainBurst,fps,31.2,fps,perf/frame-summary.json
+frame,files_window_open_close,File Explorer,low-power,keyWindowMainBurst,medianMs,8.5,ms,perf/frame-summary.json
+frame,files_window_open_close,File Explorer,low-power,keyWindowMainBurst,p95Ms,136,ms,perf/frame-summary.json
+frame,files_window_open_close,File Explorer,low-power,keyWindowMainBurst,maxMs,136,ms,perf/frame-summary.json

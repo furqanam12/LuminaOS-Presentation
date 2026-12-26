@@ -1,0 +1,66 @@
+n,name,origin,installed_result,installed_window_ms,live_result,live_window_ms,note
+1,About LuminaOS,LuminaOS,PASS,1259,PASS,1985.8,About LuminaOS
+2,AI Assistant,LuminaOS,PASS,866,PASS,7133.8,AI Assistant
+3,AisleRiot Solitaire,Debian,PASS,706,PASS,3527.7,Klondike
+4,Android apps,LuminaOS,FAIL,not measured,FAIL,not measured,"installed FAIL: Waydroid is not installed; launcher exits 1 and posts a notification (expected, documented in KNOWN-ISSUES); live FAIL: Waydroid not installed (same as installed); lumina-android.desktop; apps.json origin=LuminaOS (lumina-* built-in)"
+5,Audacity,Debian,PASS,4470,PASS,12026.4,Audacity
+6,Blender,Debian,PASS,4421,PASS,39712.9,* (Unsaved) - Blender 4.3.2
+7,Calculator,LuminaOS,PASS,3061,PASS,27631.9,Calculator
+8,Chromium Web Browser,Debian,PASS,3966,FAIL,52591.6,"installed PASS: New Tab - Chromium; live FAIL: Window found at 52.6 s (installed 4.0 s), then close=False - API close + SIGTERM/SIGKILL fallback did not close it within the wait (slow start on live)"
+9,Compatibility Wizard,LuminaOS,PASS,1564,PASS,25608.2,Compatibility wizard
+10,Darktable,Debian,PASS,1387,PASS,5095.5,darktable starting
+11,Disks,Debian,PASS,1078,PASS,3054.7,Disks
+12,Document Scanner,Debian,PASS,2113,PASS,4781.7,Document Scanner
+13,Document Viewer,Debian,PASS,867,PASS,5722.1,Recent Documents
+14,File Explorer,LuminaOS,PASS,641,PASS,8655.6,Home - Files
+15,File Roller,Debian,PASS,2104,PASS,6229.2,File Roller
+16,FileZilla,Debian,PASS,1285,PASS,4173.9,FileZilla
+17,Firefox ESR,Debian,PASS,4680,PASS,21436.7,Mozilla Firefox
+18,First-run setup,LuminaOS,PASS,1705,PASS,40139.2,LuminaOS setup; lumina-setup.desktop; LUMI-63 lists it as app/open (built-in launcher); apps.json origin=LuminaOS (lumina-* built-in)
+19,GNU Image Manipulation Program,Debian,PASS,20190,FAIL,not measured,installed PASS: GNU Image Manipulation Program; live FAIL: No window within 60 s; process alive (installed 20.2 s) - slow start on live
+20,GParted,Debian,FAIL,not measured,PASS,17912.1,installed FAIL: Root-only app: polkit authentication prompt appeared and was cancelled by the harness (expected); live PASS: no window within 25s; polkit authentication prompt (root) - cancelled; process not alive; polkit prompt cancelled
+21,Hardware Locality lstopo,Debian,PASS,240,PASS,1216.7,lstopo
+22,Htop,Debian,PASS,682,PASS,2303.8,Terminal
+23,ImageMagick (color depth=q16),Debian,PASS,260,PASS,1207.3,ImageMagick:
+24,Inkscape,Debian,PASS,3770,PASS,9359.5,"Inkscape 1.4 (e7c3feb100, 2024-10-09)"
+25,Install System,LuminaOS,FAIL,not measured,FAIL,6562.2,"installed FAIL: pkexec calamares polkit root auth prompt cancelled by the harness (expected); live FAIL: Calamares window found at 6.6 s showing 'does not satisfy the minimum requirements' (no target disk, 2 GB RAM); root-owned window not closable by API/kill (expected on this VM); lumina-install.desktop; apps.json origin=LuminaOS (lumina-* built-in)"
+26,Kali Terminal,LuminaOS,PASS,451,PASS,6234.1,Kali Linux Terminal (Security Suite)
+27,Kdenlive,Debian,PASS,10206,FAIL,not measured,installed PASS: Untitled / HD 1080p 29.97 fps - Kdenlive; live FAIL: No window within 60 s; process alive (installed 10.2 s) - slow start on live
+28,Krita,Debian,FAIL,not measured,FAIL,not measured,"installed FAIL: Splash 'Loading resources...' still up after 25 s; process alive; splash is skip-tasklist so not in /api/windows (slow first start, not a crash); live FAIL: No window within 60 s; process alive (installed >25 s splash) - slow start on live"
+29,LibreOffice,Debian,PASS,3594,PASS,30455.8,LibreOffice
+30,LibreOffice Calc,Debian,PASS,1785,PASS,42122.4,Untitled 1 - LibreOffice Calc
+31,LibreOffice Draw,Debian,PASS,1527,FAIL,not measured,"installed PASS: Untitled 1 - LibreOffice Draw; live FAIL: No window within 60 s; process alive (startcenter 30.5 s, calc 42.1 s, writer 34.1 s passed) - slow start on live"
+32,LibreOffice Impress,Debian,PASS,1334,FAIL,not measured,installed PASS: Untitled 1 - LibreOffice Impress; live FAIL: No window within 60 s; process alive - slow start on live
+33,LibreOffice Writer,Debian,PASS,1534,PASS,34071.7,Untitled 1 - LibreOffice Writer
+34,Lumina Rescue,LuminaOS,PASS,2076,PASS,40706.0,Lumina Rescue
+35,Lumina Store,LuminaOS,PASS,999,PASS,23112.7,Lumina Store
+36,Maintenance & Recovery,LuminaOS,PASS,629,PASS,13761.7,Maintenance & Recovery
+37,Mines,Debian,PASS,1911,PASS,10461.3,Mines
+38,Notepad,LuminaOS,PASS,641,PASS,24695.3,Untitled - Notepad
+39,OBS Studio,Debian,PASS,2824,PASS,38202.3,OBS 30.2.3.1-3 - Profile: Untitled - Scenes: Untitled
+40,Onboard,Debian,FAIL,not measured,FAIL,not measured,"installed FAIL: On-screen keyboard window visible in screenshot but skip-tasklist so not listed by /api/windows; process alive (harness matching limitation); live FAIL: Skip-tasklist window not in /api/windows; process alive (harness limitation, same as installed)"
+41,Onboard Settings,Debian,PASS,3818,PASS,2932.4,Onboard Preferences
+42,Performance,LuminaOS,PASS,655,PASS,27141.3,Performance
+43,Photos,LuminaOS,PASS,669,PASS,19970.4,Photos
+44,Power Manager,Debian,PASS,1081,PASS,19603.5,Power Manager
+45,Print Settings,Debian,PASS,2197,PASS,20394.0,Print Settings - localhost
+46,Remmina,Debian,PASS,1094,PASS,6378.5,Remmina Remote Desktop Client
+47,Rhythmbox,Debian,PASS,4245,PASS,42994.0,Rhythmbox
+48,Security Centre,LuminaOS,PASS,649,PASS,46093.0,Security Centre
+49,Settings,LuminaOS,PASS,640,PASS,40902.3,Settings
+50,Shotcut,Debian,PASS,4685,FAIL,not measured,installed PASS: Untitled - 1920x1080 25fps 2ch - Shotcut; live FAIL: No window within 60 s; process alive - slow start on live
+51,Snip,LuminaOS,PASS,674,PASS,24803.0,Snipping Tool
+52,SuperTux 2,Debian,PASS,466,PASS,14778.2,SuperTux v0.6.3
+53,System Check,LuminaOS,PASS,652,PASS,23069.8,System Check
+54,Task Manager,LuminaOS,PASS,662,PASS,11947.5,Task Manager
+55,Terminal,LuminaOS,PASS,664,PASS,17589.9,"""Terminal"""
+56,Terminal Emulator,Debian,PASS,468,PASS,1434.7,"""Terminal"""
+57,Thunderbird,Debian,FAIL,5945,FAIL,not measured,installed FAIL: Main window opened at 5.9 s; harness matched an early window replaced during settle ('window disappeared before check') - timing artifact; live FAIL: No window within 60 s; process alive - slow start on live
+58,Transmission,Debian,PASS,2357,PASS,28800.4,Transmission
+59,Update Centre,LuminaOS,PASS,1689,PASS,46577.0,Update Centre
+60,Vim,Debian,PASS,702,PASS,12648.4,Terminal
+61,VLC media player,Debian,PASS,896,PASS,24988.6,VLC media player
+62,Volume Control,Debian,PASS,1105,PASS,14912.3,Volume Control
+63,Welcome,LuminaOS,PASS,858,PASS,23279.0,Welcome
+64,Winetricks,Debian,FAIL,not measured,FAIL,not measured,installed FAIL: First-run Wine prefix update dialog; process alive (expected first-run behaviour); live FAIL: No window within 60 s; process alive - Wine prefix update dialog (same as installed)
+65,Wireshark,Debian,PASS,3488,PASS,17516.1,"The Wireshark Network Analyzer; live: pass B (fresh boot) 17.5 s; pass A shell frozen at app 65, launch timed out"

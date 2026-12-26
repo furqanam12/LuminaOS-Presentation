@@ -1,0 +1,954 @@
+  <!-- 1 · cover -->
+  <section class="slide cover" data-index="1">
+    <div class="cover-bg" style="background-image:url({{IMG:desktop-dark}})"></div>
+    <div class="cover-shade"></div>
+    <div class="cover-inner">
+      <p class="kicker anim" style="--d:0">Master briefing · 26 December 2026</p>
+      <h1 class="anim" style="--d:1">LuminaOS <span class="grad">1.1</span></h1>
+      <p class="cover-sub anim" style="--d:2">A familiar desktop. Built on Debian. In English and Urdu.</p>
+      <p class="cover-sub2 anim" style="--d:2">One installation image · a custom desktop experience · an evidence-driven approach to development</p>
+      <div class="cover-stats anim" style="--d:3">
+        <div class="cstat"><b data-odo data-count="2.65" data-dec="2">2.65</b><span>GB ISO file</span></div>
+        <div class="cstat"><b data-odo data-count="2069">2,069</b><span>packages inside</span></div>
+        <div class="cstat"><b data-odo data-count="65">65</b><span>apps in the menu</span></div>
+        <div class="cstat"><b data-odo data-count="69">69</b><span>/ 71 gate checks</span></div>
+      </div>
+      <p class="cover-foot anim" style="--d:4">Captain · LuminaOS project &nbsp;·&nbsp; <kbd>→</kbd> next &nbsp;·&nbsp; <kbd>N</kbd> notes &nbsp;·&nbsp; <kbd>?</kbd> keys</p>
+    </div>
+  </section>
+
+  <!-- 2 · motivation -->
+  <section class="slide" data-chapter="basics" data-index="2">
+    <p class="kicker anim" style="--d:0">Why LuminaOS</p>
+    <h2 class="anim" style="--d:1">Why build another Linux desktop?</h2>
+    <p class="lead anim" style="--d:2">Not a new kernel or a new package manager — a desktop built around five practical goals.</p>
+    <div class="cards5">
+      <div class="card glass frag" data-frag="1"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><h3>Familiarity</h3><p>A desktop that works the way people already expect: Start menu, dock, widgets, top bar, windows and search.</p></div>
+      <div class="card glass frag" data-frag="1"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><h3>English + Urdu</h3><p>Two languages on the same footing: 2,374 keys each, a right-to-left layout and an Urdu keyboard.</p></div>
+      <div class="card glass frag" data-frag="2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Control</h3><p>Its own shell, 23 built-in apps and settings — the desktop experience is built by the project, not assembled from defaults.</p></div>
+      <div class="card glass frag" data-frag="2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></span><h3>Offline install</h3><p>The installer needs no internet; the ISO carries everything needed to install and boot.</p></div>
+      <div class="card glass frag" data-frag="3"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-5 3 3 4-6"/></svg></span><h3>Evidence-driven</h3><p>Every claim ties to the ISO's sha256: evidence file → gate report. 69 of 71 checks have evidence; 2 pending need real hardware.</p></div>
+    </div>
+    <p class="strip frag" data-frag="3">The goal is not to look finished. It is to be honest about what is proven and what is next.</p>
+    <p class="caption anim" style="--d:3">These are the project's own motivations — no market research or external claims.</p>
+  </section>
+
+  <!-- 3 · who it is for -->
+  <section class="slide" data-chapter="basics" data-index="3">
+    <p class="kicker anim" style="--d:0">Intended audiences</p>
+    <h2 class="anim" style="--d:1">Who it is for</h2>
+    <p class="lead anim" style="--d:2">Designed for people who want a familiar desktop that speaks their language and works without a connection.</p>
+    <div class="aud">
+      <div class="card glass frag" data-frag="1"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5-9 5-9-5Z"/><path d="M7 11v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/></svg></span><h3>Students</h3><p>A complete desktop with a browser, office suite, notes and calculator — ready after an offline install.</p></div>
+      <div class="card glass frag" data-frag="1"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><h3>Home users</h3><p>A familiar layout: Start menu, dock, widgets, files, photos and settings in one place.</p></div>
+      <div class="card glass frag" data-frag="1"><span class="ico"><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/></svg></span><h3>Developers</h3><p>Debian 13 underneath, so normal Linux programs work; a terminal, APT and standard tooling are part of the base.</p></div>
+      <div class="card glass frag" data-frag="2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h9M8.5 4v2M6 6c0 4 2 7 5 9M11 6c0 4-2 7-5 9"/><path d="M13 20l4-10 4 10M14.5 16.5h5"/></svg></span><h3>Urdu-speaking users</h3><p>English and Urdu with 2,374 keys each, a right-to-left layout and an Urdu keyboard.</p></div>
+      <div class="card glass frag" data-frag="2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 13l9 5 9-5"/></svg></span><h3>Linux learners</h3><p>A real Debian 13 system with its own shell and apps — a practical way to see how a Linux desktop fits together.</p></div>
+      <div class="card glass frag" data-frag="3"><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 12-4.9M19 12a7 7 0 0 1-12 4.9"/><path d="M17 3v5h-5M7 21v-5h5"/></svg></span><h3>Limited connectivity</h3><p>The installer needs no internet; Store and updates fetch new packages when a connection is available.</p></div>
+    </div>
+    <p class="strip frag" data-frag="3">Designed for PCs and virtual machines · BIOS and UEFI boot paths tested in VirtualBox · physical hardware validation pending.</p>
+    <p class="caption anim" style="--d:3">Intended audiences — the people the project is designed for. This is not market research; no audience data was collected.</p>
+  </section>
+
+  <!-- 4 · the solution -->
+  <section class="slide" data-chapter="basics" data-index="4">
+    <div class="two">
+      <div>
+        <p class="kicker anim" style="--d:0">The solution</p>
+        <h2 class="anim" style="--d:1">One connected desktop</h2>
+        <p class="lead anim" style="--d:2">One ISO, one desktop, one connected experience.</p>
+        <ul class="feats frag" data-frag="1">
+          <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></span><div><b>One file to try or install</b><p>A 2.65 GB ISO: run it live or install it to disk.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><div><b>One desktop</b><p>Top bar, dock, widgets, Start menu, search, notifications.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><div><b>One menu of apps</b><p>23 built-in apps and 42 from Debian — 65 entries in one menu.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></span><div><b>One backend</b><p>A Python backend and local API on :7700 connect shell and apps.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><div><b>Two languages</b><p>English and Urdu across the desktop, with right-to-left layout.</p></div></li>
+        </ul>
+      </div>
+      <div class="frag" data-frag="1" style="position:relative">
+        <figure class="shot" data-tilt style="margin:0"><img src="{{IMG:desktop-dark}}" alt="LuminaOS desktop in the dark theme"></figure>
+        <div class="float-chip">English + اردو<small>2,374 keys each</small></div>
+      </div>
+    </div>
+    <div class="term compact frag" data-frag="2"><div class="thead"><span class="tdot"></span><span class="tdot"></span><span class="tdot"></span><span class="ttitle">lumina@installtest</span></div><div class="tbody" id="term1"></div></div>
+  </section>
+
+  <!-- 5 · product overview -->
+  <section class="slide" data-chapter="basics" data-index="5">
+    <p class="kicker anim" style="--d:0">At a glance</p>
+    <h2 class="anim" style="--d:1">LuminaOS 1.1 in numbers</h2>
+    <p class="lead anim" style="--d:2">Everything in one 2.65 GB file — built on Debian 13, tested against a 71-check release gate.</p>
+    <div class="statrow frag" data-frag="1">
+      <div class="stat small"><div class="v">2.65<small> GB</small></div><div class="l">ISO file — one download, try live or install</div></div>
+      <div class="stat small"><div class="v">2,069</div><div class="l">packages inside: Debian 13 base + LuminaOS</div></div>
+      <div class="stat small"><div class="v">65</div><div class="l">apps in the menu: 23 built-in + 42 Debian</div></div>
+      <div class="stat small"><div class="v">2</div><div class="l">languages: English and Urdu</div></div>
+    </div>
+    <div class="statrow frag" data-frag="2">
+      <div class="stat small"><div class="v">2,374</div><div class="l">translation keys in each language</div></div>
+      <div class="stat small"><div class="v">71</div><div class="l">checks in the release gate</div></div>
+      <div class="stat small"><div class="v">69<small> / 71</small></div><div class="l">checks with evidence — 97.18% coverage</div></div>
+      <div class="stat small"><div class="v">0</div><div class="l">failed; 2 pending need real hardware</div></div>
+    </div>
+    <div class="facts frag" data-frag="3">
+      <div class="fact"><b><code><span class="tterm" data-def="a fingerprint of a file — if it matches, the file is exactly the same">sha256</span> 795b7ae8…</code></b><span>the fingerprint every check is tied to</span></div>
+      <div class="fact"><b>25 Dec 2026 · 21:33 PKT</b><span>built from git revision 226bf53</span></div>
+      <div class="fact"><b>2.65 GB · one file</b><span>try it live or install it to disk</span></div>
+    </div>
+  </section>
+
+  <!-- 6 · the desktop -->
+  <section class="slide" data-chapter="desktop" data-index="6">
+    <p class="kicker anim" style="--d:0">The shell</p>
+    <h2 class="anim" style="--d:1">The desktop</h2>
+    <div class="desk anim" style="--d:2">
+      <div class="shotwrap">
+        <figure class="shot" style="margin:0"><img src="{{IMG:start-menu}}" alt="LuminaOS desktop with the Start menu open"></figure>
+        <div class="hot" data-hot="1" style="left:46%;top:1.5%">1</div>
+        <div class="hot" data-hot="2" style="left:2.4%;top:8%">2</div>
+        <div class="hot" data-hot="3" style="left:93.5%;top:16%">3</div>
+        <div class="hot" data-hot="4" style="left:60%;top:95%">4</div>
+        <div class="hot" data-hot="5" style="left:48%;top:76%">5</div>
+      </div>
+      <ol class="parts">
+        <li data-part="1"><span class="num">1</span><div><b>Top bar</b><p>App name, search, clock and status icons.</p></div></li>
+        <li data-part="2"><span class="num">2</span><div><b>Desktop icons</b><p>This PC, Trash, and any files you put on the desktop.</p></div></li>
+        <li data-part="3"><span class="num">3</span><div><b>Widgets</b><p>Clock, system meters, calendar and quick notes.</p></div></li>
+        <li data-part="4"><span class="num">4</span><div><b>Dock</b><p>Pinned and running apps, plus a hidden-apps chevron.</p></div></li>
+        <li data-part="5"><span class="num">5</span><div><b>Start menu</b><p>Apps, search, launchpad and a command palette (Ctrl+K).</p></div></li>
+      </ol>
+    </div>
+    <p class="caption anim" style="--d:3">Also: control centre, notifications, lock screen, light and dark themes.</p>
+  </section>
+
+  <!-- 7 · desktop anatomy -->
+  <section class="slide" data-chapter="desktop" data-index="7">
+    <p class="kicker anim" style="--d:0">How the desktop works</p>
+    <h2 class="anim" style="--d:1">Desktop anatomy</h2>
+    <p class="lead anim" style="--d:2">Five parts work as one system — from the launcher to the session.</p>
+    <div class="stack">
+      <div class="layer l1 anim" style="--d:2">
+        <div class="lname">Launcher</div>
+        <div class="lchips"><span>Start menu</span><span>pinned apps</span><span>dock</span><span>Lens search</span><span>Ctrl+K palette</span></div>
+        <div class="lnote">Super opens Start</div>
+      </div>
+      <div class="conn"></div>
+      <div class="layer l2 anim" style="--d:3">
+        <div class="lname">Window management</div>
+        <div class="lchips"><span>open</span><span>switch</span><span>minimise</span><span>maximise</span><span>resize</span><span>move</span><span>close</span><span>Task View</span></div>
+        <div class="lnote">workspaces · Spaces · Alt+Tab</div>
+      </div>
+      <div class="conn"></div>
+      <div class="layer l3 anim" style="--d:4">
+        <div class="lname">Notifications</div>
+        <div class="lchips"><span>toast overlay</span><span>notification centre</span><span>clear</span></div>
+        <div class="lnote">tested in the deep test</div>
+      </div>
+      <div class="conn"></div>
+      <div class="layer l4 anim" style="--d:5">
+        <div class="lname">Settings</div>
+        <div class="lchips"><span>28 pages</span><span>light / dark</span><span>wallpaper</span><span>UI scale 80–150%</span><span>dock</span><span>widgets</span></div>
+        <div class="lnote">28/28 pages opened</div>
+      </div>
+      <div class="conn"></div>
+      <div class="layer l5 anim" style="--d:6">
+        <div class="lname">Session</div>
+        <div class="lchips"><span>login greeter</span><span>lock screen</span><span>idle lock</span><span>suspend / resume</span><span>power</span></div>
+        <div class="lnote">lock + resume tested</div>
+      </div>
+    </div>
+    <p class="caption anim" style="--d:7">Conceptual view — grounded in the shell features and the deep test results on the installed 1.1 system.</p>
+  </section>
+
+  <!-- 8 · search and navigation -->
+  <section class="slide" data-chapter="desktop" data-index="8">
+    <div class="two">
+      <div>
+        <p class="kicker anim" style="--d:0">Finding things</p>
+        <h2 class="anim" style="--d:1">Search and navigation</h2>
+        <p class="lead anim" style="--d:2">One box finds apps, does maths and runs actions — from the Start menu or with Ctrl+K.</p>
+        <ul class="feats frag" data-frag="1">
+          <li><span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><div><b>Start menu</b><p>Pinned apps, search and a launchpad view — opened with Super.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h6"/></svg></span><div><b>Lens search</b><p>Apps, a built-in calculator and actions from one box.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><div><b>Command palette</b><p>Ctrl+K opens the command palette from the Start menu.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg></span><div><b>Pinned apps and dock</b><p>Pinned and running apps sit in the dock, with a hidden-apps chevron.</p></div></li>
+        </ul>
+      </div>
+      <div class="frag" data-frag="1" style="position:relative">
+        <figure class="shot" data-tilt style="margin:0"><img src="{{IMG:search}}" alt="Lens search showing Calculator results for calc"></figure>
+        <div class="float-chip">Lens search<small>apps · calculator · actions</small></div>
+      </div>
+    </div>
+    <p class="caption anim" style="--d:3">Deep test on the installed 1.1 system: Lens calculator 2+2 = 4, Lens apps “firefox” returned 2 results, file search 4 results, search overlay and shell surfaces passed.</p>
+  </section>
+
+  <!-- 9 · window management -->
+  <section class="slide" data-chapter="desktop" data-index="9">
+    <div class="two">
+      <div>
+        <p class="kicker anim" style="--d:0">Windows and workspaces</p>
+        <h2 class="anim" style="--d:1">Window management</h2>
+        <p class="lead anim" style="--d:2">Open, switch and arrange windows — then move between workspaces and Spaces.</p>
+        <ul class="feats frag" data-frag="1">
+          <li><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></span><div><b>Everyday window actions</b><p>Open, switch, minimise, maximise, resize, move and close windows.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span><div><b>Switch quickly</b><p>Alt+Tab switches the active window; Super+Tab opens Task View.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg></span><div><b>Task View</b><p>Live windows, workspaces and Spaces in one overview.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M9 6v12M15 6v12"/></svg></span><div><b>Workspaces and Spaces</b><p>Task View shows four desktops; the control centre adds Spaces.</p></div></li>
+        </ul>
+      </div>
+      <div class="frag" data-frag="1" style="position:relative">
+        <figure class="shot" data-tilt style="margin:0"><img src="{{IMG:taskview}}" alt="Task View showing four desktops"></figure>
+      </div>
+    </div>
+    <p class="caption anim" style="--d:3">Keyboard navigation passed on the installed 1.1 system: Super+Tab opens Task View, Alt+Tab switches the active window, Super+E opens Files (F-08).</p>
+  </section>
+
+  <!-- 10 · personalisation -->
+  <section class="slide" data-chapter="desktop" data-index="10">
+    <div class="two">
+      <div>
+        <p class="kicker anim" style="--d:0">Make it yours</p>
+        <h2 class="anim" style="--d:1">Personalisation</h2>
+        <p class="lead anim" style="--d:2">Themes, wallpaper, scaling, dock, widgets and accessibility options — all in Settings.</p>
+        <ul class="feats frag" data-frag="1">
+          <li><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg></span><div><b>Light and dark themes</b><p>Switch the whole desktop; native GTK and window themes follow.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span><div><b>Wallpaper and widgets</b><p>Wallpaper, clock, system meters, calendar and quick notes.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span><div><b>UI scaling 80–150%</b><p>Scale the interface from 80% to 150%; 150% verified on the installed system.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="15" width="18" height="5" rx="2"/><path d="M7 15v-4M12 15V8M17 15v-6"/></svg></span><div><b>Dock and layout</b><p>Dock settings, desktop icons, Start menu and control centre.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 8a4 4 0 0 1 0 8"/></svg></span><div><b>High contrast and reduced motion</b><p>Both are built into the shell and honoured across the desktop.</p></div></li>
+        </ul>
+      </div>
+      <div class="frag" data-frag="1" style="position:relative">
+        <figure class="shot" data-tilt style="margin:0"><img src="{{IMG:desktop-light}}" alt="LuminaOS desktop in the light theme"></figure>
+        <div class="float-chip">Light theme<small>and dark, one switch</small></div>
+      </div>
+    </div>
+    <p class="strip anim" style="--d:3">Also in Settings: 28 pages, including display, sound, notifications, power, performance, accessibility, security, maintenance, backup, privacy, spaces and lens.</p>
+  </section>
+
+  <!-- 11 · apps -->
+  <section class="slide" data-chapter="desktop" data-index="11">
+    <p class="kicker anim" style="--d:0">Software</p>
+    <h2 class="anim" style="--d:1">65 apps in the menu</h2>
+    <div class="apps">
+      <div class="appcol frag" data-frag="1">
+        <div class="apphead"><span class="bignum" data-count="23">23</span><span>built by LuminaOS</span></div>
+        <ul class="applist">
+          <li>Store</li><li>Files</li><li>Settings</li><li>Notepad</li><li>Calculator</li><li>Photos</li>
+          <li>Task Manager</li><li>Terminal</li><li>Updates</li><li>Security Centre</li><li>Kali Terminal</li>
+          <li>Maintenance</li><li>Rescue</li><li>Welcome</li><li>AI Assistant</li><li>Compatibility Wizard</li>
+          <li>Performance</li><li>Snip</li><li>Check</li><li>About</li><li>Android apps</li><li>Install System</li><li>First-run setup</li>
+        </ul>
+      </div>
+      <div class="appcol frag" data-frag="2">
+        <div class="apphead"><span class="bignum" data-count="42">42</span><span>from Debian</span></div>
+        <ul class="applist">
+          <li>Firefox</li><li>Chromium</li><li>LibreOffice</li><li>GIMP</li><li>Blender</li><li>Kdenlive</li>
+          <li>OBS Studio</li><li>Audacity</li><li>Inkscape</li><li>Krita</li><li>Darktable</li><li>VLC</li>
+          <li>Rhythmbox</li><li>Thunderbird</li><li>FileZilla</li><li>Remmina</li><li>GParted</li><li>Disks</li>
+          <li>Document Viewer</li><li>Wireshark</li><li class="more">and 22 more</li>
+        </ul>
+      </div>
+    </div>
+    <p class="caption anim" style="--d:3">Deep test: 58 of 65 opened on the installed system, 53 of 65 in the live session — the rest need classification. Press <kbd>A</kbd> to browse all 65.</p>
+  </section>
+
+  <!-- 12 · built-in application showcase -->
+  <section class="slide" data-chapter="desktop" data-index="12">
+    <p class="kicker anim" style="--d:0">Built by LuminaOS</p>
+    <h2 class="anim" style="--d:1">Six built-in apps to know</h2>
+    <p class="lead anim" style="--d:2">23 apps are built by LuminaOS. These six cover the everyday jobs.</p>
+    <div class="aud">
+      <div class="card glass frag" data-frag="1"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7Z"/><path d="M8 7a4 4 0 0 1 8 0"/></svg></span><h3>Store</h3><p>Install, remove and restore apps from the catalogue.</p></div>
+      <div class="card glass frag" data-frag="1"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg></span><h3>Files</h3><p>Browse folders and files; File Explorer opened in 2.6 s cold in the launch probe.</p></div>
+      <div class="card glass frag" data-frag="1"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span><h3>Settings</h3><p>28 pages covering display, sound, network, power, privacy, accessibility and more.</p></div>
+      <div class="card glass frag" data-frag="2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 3 4-6"/></svg></span><h3>Task Manager</h3><p>Processes, performance and system stats. The Processes page was blank in 1.1 — fixed on branch 1.1.1.</p></div>
+      <div class="card glass frag" data-frag="2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></span><h3>Update Centre</h3><p>Check for updates, install them and see the history.</p></div>
+      <div class="card glass frag" data-frag="2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Security Centre</h3><p>A checklist of system checks, polkit permissions, backups, snapshots and rescue mode.</p></div>
+    </div>
+    <p class="strip frag" data-frag="3">Also built in: Notepad, Calculator, Photos, Terminal, Maintenance &amp; Recovery, Lumina Rescue, Welcome, AI Assistant, Compatibility Wizard, Performance, Snip, System Check, About, Kali Terminal, Android apps, Install System, First-run setup.</p>
+    <p class="caption anim" style="--d:3">All six opened in the deep test on the installed 1.1 system; 28/28 Settings pages opened.</p>
+  </section>
+
+  <!-- 13 · productivity workflow -->
+  <section class="slide" data-chapter="desktop" data-index="13">
+    <p class="kicker anim" style="--d:0">A real daily task</p>
+    <h2 class="anim" style="--d:1">From opening Files to changing a setting</h2>
+    <p class="lead anim" style="--d:2">One connected workflow, step by step — the kind of task the UX checks and deep test exercised.</p>
+    <ol class="steps two-col">
+      <li class="frag" data-frag="1"><span class="n">1</span><div><b>Open Files</b><p>File Explorer opens from the dock or with Super+E.</p></div></li>
+      <li class="frag" data-frag="1"><span class="n">2</span><div><b>Create a folder</b><p>Make a new folder in your home folder.</p></div></li>
+      <li class="frag" data-frag="1"><span class="n">3</span><div><b>Open Notepad</b><p>Notepad opens from the Start menu with an untitled document.</p></div></li>
+      <li class="frag" data-frag="1"><span class="n">4</span><div><b>Write and save</b><p>Type a note and save it into the new folder.</p></div></li>
+      <li class="frag" data-frag="2"><span class="n">5</span><div><b>Find it</b><p>Search for the file from the Start menu with Lens or file search.</p></div></li>
+      <li class="frag" data-frag="2"><span class="n">6</span><div><b>Reopen it</b><p>Open the saved note from Files or from search results.</p></div></li>
+      <li class="frag" data-frag="2"><span class="n">7</span><div><b>Change a setting</b><p>Open Settings with Super+I and change the theme, for example.</p></div></li>
+      <li class="frag" data-frag="2"><span class="n">8</span><div><b>See it apply</b><p>The change applies across the desktop and Settings shows the real state.</p></div></li>
+    </ol>
+    <p class="caption anim" style="--d:3">Grounded in tested behaviour: Super+E, Super+I, Super and search passed (F-08); Files, Notepad, search, Settings and themes passed on the installed 1.1 system.</p>
+  </section>
+
+  <!-- 14 · Lumina Store -->
+  <section class="slide" data-chapter="desktop" data-index="14">
+    <div class="two">
+      <div>
+        <p class="kicker anim" style="--d:0">Everyday use · apps</p>
+        <h2 class="anim" style="--d:1">Lumina Store</h2>
+        <p class="lead anim" style="--d:2">Install, remove and restore apps from the catalogue — tested end to end on the final ISO.</p>
+        <ul class="feats frag" data-frag="1">
+          <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12h-13L4 7Z"/><path d="M8 7a4 4 0 0 1 8 0"/></svg></span><div><b>Install, remove, restore</b><p>Mines was removed, installed, removed again and restored from the Store.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><div><b>Catalogue</b><p>65 entries: 23 built by LuminaOS and 42 from Debian, with search and categories.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>Tested on the final ISO</b><p>Store history recorded 2 entries; the polkit authentication dialog was answered.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></span><div><b>Under the hood</b><p>APT and polkit — standard Debian machinery, no forks to maintain.</p></div></li>
+        </ul>
+      </div>
+      <div class="frag" data-frag="1" style="position:relative">
+        <figure class="shot" data-tilt style="margin:0"><img src="{{IMG:store}}" alt="Lumina Store showing the Mines app"></figure>
+        <div class="float-chip">Mines<small>remove → install → restore</small></div>
+      </div>
+    </div>
+    <p class="caption anim" style="--d:3">F-05 on the final ISO: remove → install → remove → restore. With the network off, Store still opened and served the local catalogue (D-09).</p>
+  </section>
+
+  <!-- 15 · Update Centre -->
+  <section class="slide" data-chapter="desktop" data-index="15">
+    <div class="two">
+      <div>
+        <p class="kicker anim" style="--d:0">Everyday use · updates</p>
+        <h2 class="anim" style="--d:1">Update Centre</h2>
+        <p class="lead anim" style="--d:2">Check for updates, install them and see the history — with a backup option before installing.</p>
+        <ul class="feats frag" data-frag="1">
+          <li><span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><div><b>Check</b><p>Update Centre found 3 updates: login.defs, passwd and libzstd1.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></span><div><b>Install</b><p>All 3 packages upgraded; the polkit authentication dialog was answered.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><div><b>History</b><p>Update history recorded 3 entries: checked, started, done.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg></span><div><b>Offline archive</b><p>The previous release and earlier 1.1 builds are archived with matching sha256 checksums.</p></div></li>
+        </ul>
+      </div>
+      <div class="frag" data-frag="1" style="position:relative">
+        <figure class="shot" data-tilt style="margin:0"><img src="{{IMG:updates}}" alt="Update Centre showing the system is up to date"></figure>
+        <div class="float-chip">3 packages<small>upgraded in the test</small></div>
+      </div>
+    </div>
+    <p class="caption anim" style="--d:3">E-02 on the final ISO: 3 updates found, 3 packages upgraded, 3 history entries. With the network off, the check returned gracefully (D-09).</p>
+  </section>
+
+  <!-- 16 · English and Urdu -->
+  <section class="slide" data-chapter="desktop" data-index="16">
+    <p class="kicker anim" style="--d:0">One desktop, two languages</p>
+    <h2 class="anim" style="--d:1">English and Urdu</h2>
+    <p class="lead anim" style="--d:2">Every part of the desktop speaks both languages — 2,374 keys each, with a full right-to-left layout.</p>
+    <div class="bilingual big frag" data-frag="1">
+      <span class="bl-t">Real labels from the desktop</span>
+      <span class="bt"><i>Settings</i><b lang="ur" dir="rtl">ترتیبات</b></span>
+      <span class="bt"><i>Files</i><b lang="ur" dir="rtl">فائلز</b></span>
+      <span class="bt"><i>Store</i><b lang="ur" dir="rtl">لومینا اسٹور</b></span>
+      <span class="bt"><i>Updates</i><b lang="ur" dir="rtl">اپ ڈیٹس</b></span>
+      <span class="bt"><i>Security</i><b lang="ur" dir="rtl">سیکیورٹی سینٹر</b></span>
+      <span class="bt"><i>Language</i><b lang="ur" dir="rtl">زبان</b></span>
+    </div>
+    <div class="statrow frag" data-frag="2">
+      <div class="stat small"><div class="v">2,374</div><div class="l">keys in English</div></div>
+      <div class="stat small"><div class="v">2,374</div><div class="l">keys in Urdu — 0 missing</div></div>
+      <div class="stat small"><div class="v">~72</div><div class="l">untranslated strings fixed on 1.1.1</div></div>
+      <div class="stat small"><div class="v">RTL</div><div class="l">right-to-left layout and an Urdu keyboard</div></div>
+    </div>
+    <div class="cards2 frag" data-frag="3">
+      <div class="card glass"><span class="tag">Layout</span><h3>Right-to-left by design</h3><p>The interface flips for Urdu, with an Urdu keyboard and right-to-left layout across the desktop.</p></div>
+      <div class="card glass"><span class="tag">Backend</span><h3>The backend is localized too</h3><p>Backend text is localized, so English and Urdu stand on the same footing.</p></div>
+    </div>
+    <p class="caption anim" style="--d:3">The ~72 untranslated strings are fixed on branch 1.1.1 (5e6d425) — not in the 1.1 ISO yet.</p>
+  </section>
+
+  <!-- 17 · accessibility -->
+  <section class="slide" data-chapter="desktop" data-index="17">
+    <p class="kicker anim" style="--d:0">For everyone</p>
+    <h2 class="anim" style="--d:1">Accessibility</h2>
+    <p class="lead anim" style="--d:2">Built into the shell and Settings — with a clear line between what is tested and what is present.</p>
+    <div class="tests">
+      <div class="test ok frag" data-frag="1"><svg class="chk" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg><div class="tv small">Tested</div><div class="tn">Keyboard navigation</div><div class="td">Keyboard-only traversal passed: Super, Escape, Tab, Super+A/E/I/Tab, Alt+Tab (F-08).</div></div>
+      <div class="test ok frag" data-frag="1"><svg class="chk" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg><div class="tv small">Tested</div><div class="tn">UI scale 80–150%</div><div class="td">150% applied on the installed system: uiScale 150, GTK text-scaling-factor 1.5 (F-11).</div></div>
+      <div class="test ok frag" data-frag="1"><svg class="chk" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg><div class="tv small">Tested</div><div class="tn">Displays</div><div class="td">1366×768, 1920×1080 and 2560×1600 captured; restored afterwards (F-10, F-11).</div></div>
+      <div class="test pend frag" data-frag="2"><svg class="chk dot" viewBox="0 0 24 24"><path d="M5 12h14"/></svg><div class="tv small">Present</div><div class="tn">Orca screen reader + AT-SPI</div><div class="td">Orca focus bridge and backend checks are in place; runtime screen-reader test pending (F-07).</div></div>
+      <div class="test pend frag" data-frag="2"><svg class="chk dot" viewBox="0 0 24 24"><path d="M5 12h14"/></svg><div class="tv small">Present</div><div class="tn">High contrast</div><div class="td">A high-contrast mode is built into the shell.</div></div>
+      <div class="test pend frag" data-frag="2"><svg class="chk dot" viewBox="0 0 24 24"><path d="M5 12h14"/></svg><div class="tv small">Present</div><div class="tn">Reduced motion</div><div class="td">The shell honours reduced motion; animations settle to their final state.</div></div>
+    </div>
+    <p class="strip frag" data-frag="3">Also present: skip links for keyboard navigation, and an accessibility page among the 28 Settings pages opened in the deep test.</p>
+    <p class="caption anim" style="--d:3">Accessibility features are present and partly tested; full screen-reader validation on real hardware is still recommended.</p>
+  </section>
+
+  <!-- 18 · what makes LuminaOS its own project -->
+  <section class="slide" data-chapter="built" data-index="18">
+    <p class="kicker anim" style="--d:0">Our own project</p>
+    <h2 class="anim" style="--d:1">What makes LuminaOS its own project</h2>
+    <p class="lead anim" style="--d:2">Debian 13 is the base. The desktop experience, apps, languages and release process are built by LuminaOS.</p>
+    <div class="apps">
+      <div class="appcol frag" data-frag="1">
+        <div class="apphead"><span class="bignum">13</span><span>From Debian</span></div>
+        <ul class="applist">
+          <li>kernel 6.12</li><li>2,069 packages</li><li>systemd</li><li>polkit</li><li>APT</li><li>Calamares installer</li>
+        </ul>
+      </div>
+      <div class="appcol frag" data-frag="2">
+        <div class="apphead"><span class="bignum">1.1</span><span>Built by LuminaOS</span></div>
+        <ul class="applist">
+          <li>desktop shell</li><li>Python backend + local API :7700</li><li>23 built-in apps</li><li>English + Urdu interface</li><li>build pipeline</li><li>71-check release gate</li>
+        </ul>
+      </div>
+    </div>
+    <div class="statrow frag" data-frag="3">
+      <div class="stat small"><div class="v">23</div><div class="l">built-in apps</div></div>
+      <div class="stat small"><div class="v">2,374</div><div class="l">keys in English and Urdu each</div></div>
+      <div class="stat small"><div class="v">:7700</div><div class="l">local API port</div></div>
+      <div class="stat small"><div class="v">71</div><div class="l">checks in the release gate</div></div>
+    </div>
+    <p class="strip anim" style="--d:4">LuminaOS is not a new kernel or a new package manager. It is a desktop experience and a release process built on Debian.</p>
+  </section>
+
+  <!-- 19 · architecture -->
+  <section class="slide" data-chapter="built" data-index="19">
+    <p class="kicker anim" style="--d:0">Architecture</p>
+    <h2 class="anim" style="--d:1">How LuminaOS is put together</h2>
+    <div class="stack">
+      <div class="layer l1 anim" style="--d:2">
+        <div class="lname">You</div>
+        <div class="lchips"><span>apps</span><span>files</span><span>settings</span><span>search</span><span>notifications</span></div>
+        <div class="lnote">English · اردو</div>
+      </div>
+      <div class="conn"></div>
+      <div class="layer l2 anim" style="--d:3">
+        <div class="lname">LuminaOS apps</div>
+        <div class="lchips"><span>23 built-in apps</span><span>Python backend</span><span>local API on :7700</span><span>Store · Files · Settings · Task Manager</span></div>
+        <div class="lnote">65 apps in the menu</div>
+      </div>
+      <div class="conn"></div>
+      <div class="layer l3 anim" style="--d:4">
+        <div class="lname">LuminaOS shell</div>
+        <div class="lchips"><span>top bar</span><span>dock</span><span>widgets</span><span>Start menu</span><span>lock screen</span><span>notifications</span></div>
+        <div class="lnote">drawn by WebKitGTK</div>
+      </div>
+      <div class="conn"></div>
+      <div class="layer l4 anim" style="--d:5">
+        <div class="lname">Debian 13 base</div>
+        <div class="lchips"><span>2,069 packages</span><span>kernel 6.12</span><span>systemd</span><span>polkit</span><span>APT</span></div>
+        <div class="lnote">the same base as Debian trixie</div>
+      </div>
+      <div class="conn"></div>
+      <div class="layer l5 anim" style="--d:6">
+        <div class="lname">Hardware or VM</div>
+        <div class="lchips"><span>BIOS / UEFI PC</span><span>VirtualBox</span><span>2 vCPU · 4 GB RAM</span></div>
+        <div class="lnote">1024×768 up to 2560×1600</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 20 · how the shell works -->
+  <section class="slide" data-chapter="built" data-index="20">
+    <p class="kicker anim" style="--d:0">Under the hood</p>
+    <h2 class="anim" style="--d:1">How the shell works</h2>
+    <p class="lead anim" style="--d:2">A WebKitGTK front-end talks to a Python backend over a local API on port 7700.</p>
+    <div class="statrow frag" data-frag="1">
+      <div class="stat small"><div class="v">5.1<small> ms</small></div><div class="l">API latency median · p95 12.79 ms</div></div>
+      <div class="stat small"><div class="v">5</div><div class="l">motion tiers: 110 / 170 / 240 / 380 / 460 ms</div></div>
+      <div class="stat small"><div class="v"><span class="dimv">1.55</span><small> → </small>0.77<small> s</small></div><div class="l">shell startup · 50.3% faster, 2.01×</div></div>
+      <div class="stat small"><div class="v">:7700</div><div class="l">local API — calls stay inside the machine</div></div>
+    </div>
+    <div class="charts">
+      <div class="chart frag" data-frag="2">
+        <h4>Motion tiers</h4>
+        <p class="sub">every animation picks one of five tiers — nothing improvised</p>
+        <div class="crow"><span class="cl">Tier 1</span><span class="cbar"><i data-w="24"></i></span><span class="cv">110 ms</span></div>
+        <div class="crow"><span class="cl">Tier 2</span><span class="cbar"><i data-w="37"></i></span><span class="cv">170 ms</span></div>
+        <div class="crow"><span class="cl">Tier 3</span><span class="cbar"><i data-w="52"></i></span><span class="cv">240 ms</span></div>
+        <div class="crow"><span class="cl">Tier 4</span><span class="cbar"><i data-w="83"></i></span><span class="cv">380 ms</span></div>
+        <div class="crow"><span class="cl">Tier 5</span><span class="cbar"><i data-w="100"></i></span><span class="cv">460 ms</span></div>
+      </div>
+      <div class="chart frag" data-frag="2">
+        <h4>Shell startup: before → after</h4>
+        <p class="sub">seconds, zygote launcher — 50.3% faster, 2.01×</p>
+        <div class="crow"><span class="cl">Before</span><span class="cbar"><i data-w="100"></i></span><span class="cv">1.55 s</span></div>
+        <div class="crow"><span class="cl">After</span><span class="cbar"><i data-w="50"></i></span><span class="cv">0.77 s</span></div>
+        <p class="sub" style="margin:18px 0 0">The shell is drawn by WebKitGTK; the apps talk to the Python backend over the local API on :7700.</p>
+      </div>
+    </div>
+    <p class="meth anim" style="--d:3">API latency from the 60 s idle probe (C-05) · shell startup from the LUMI-47 benchmark, project report — not in release/evidence · motion tiers from the shell design.</p>
+  </section>
+
+  <!-- 21 · how an application launches -->
+  <section class="slide" data-chapter="built" data-index="21">
+    <p class="kicker anim" style="--d:0">Under the hood · launch</p>
+    <h2 class="anim" style="--d:1">How an application launches</h2>
+    <p class="lead anim" style="--d:2">Request → API → process → window. The process appears in milliseconds; the window follows.</p>
+    <div class="flow4">
+      <div class="card glass frag" data-frag="1"><span class="fn">1</span><h3>Request</h3><p>The shell asks the local API to open an app (POST /api/app/open).</p></div>
+      <div class="card glass frag" data-frag="1"><span class="fn">2</span><h3>API</h3><p>The Python backend starts the app; API response 4.3–68.1 ms.</p></div>
+      <div class="card glass frag" data-frag="2"><span class="fn">3</span><h3>Process</h3><p>The lumina-app process is visible in /proc within 20–152 ms.</p></div>
+      <div class="card glass frag" data-frag="2"><span class="fn">4</span><h3>Window</h3><p>The X window is mapped and viewable in 0.99–4.62 s cold (8 built-in apps).</p></div>
+    </div>
+    <div class="statrow frag" data-frag="3">
+      <div class="stat small"><div class="v">20–152<small> ms</small></div><div class="l">process visible in /proc</div></div>
+      <div class="stat small"><div class="v">0.99–4.62<small> s</small></div><div class="l">window mapped, cold launch</div></div>
+      <div class="stat small"><div class="v">4.3–68.1<small> ms</small></div><div class="l">API response</div></div>
+      <div class="stat small"><div class="v">20<small> ms</small></div><div class="l">window-list polling interval</div></div>
+    </div>
+    <p class="strip anim" style="--d:4">Measured on the installed 1.1 system: request → mapped X window, with the window list polled every 20 ms (C-07).</p>
+  </section>
+
+  <!-- 22 · how the ISO is built -->
+  <section class="slide" data-chapter="built" data-index="22">
+    <p class="kicker anim" style="--d:0">Build pipeline</p>
+    <h2 class="anim" style="--d:1">How the ISO is built</h2>
+    <div class="pipe anim" style="--d:2">
+      <svg viewBox="0 0 1680 470" role="img" aria-label="Source code becomes build.sh, then the root filesystem, then squashfs, then the ISO file, which can be tried live or installed to disk">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 Z" fill="#ff6b8e"/></marker>
+          <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff375f"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+        </defs>
+        <rect class="nbox" id="bn0" x="70" y="30" width="260" height="140" rx="20"/>
+        <text class="nt" x="200" y="98">Source code</text><text class="ns" x="200" y="134">git repository</text>
+        <rect class="nbox" id="bn1" x="390" y="30" width="260" height="140" rx="20"/>
+        <text class="nt" x="520" y="98">build.sh</text><text class="ns" x="520" y="134">builds the rootfs</text>
+        <rect class="nbox" id="bn2" x="710" y="30" width="260" height="140" rx="20"/>
+        <text class="nt" x="840" y="98">Root filesystem</text><text class="ns" x="840" y="134">the whole system</text>
+        <rect class="nbox" id="bn3" x="1030" y="30" width="260" height="140" rx="20"/>
+        <text class="nt" x="1160" y="98">squashfs</text><text class="ns" x="1160" y="134">compressed system</text>
+        <rect class="nbox key" id="bn4" x="1350" y="30" width="260" height="140" rx="20"/>
+        <text class="nt" x="1480" y="98">ISO file</text><text class="ns" x="1480" y="134">2.65 GB</text>
+        <path class="edge" d="M330,100 L382,100" marker-end="url(#ah)"/>
+        <path class="edge" d="M650,100 L702,100" marker-end="url(#ah)"/>
+        <path class="edge" d="M970,100 L1022,100" marker-end="url(#ah)"/>
+        <path class="edge" d="M1290,100 L1342,100" marker-end="url(#ah)"/>
+        <path class="edge plain" d="M1480,170 L1480,230"/>
+        <path class="edge" d="M1480,230 L1150,230 L1150,342" marker-end="url(#ah)"/>
+        <path class="edge" d="M1480,230 L1480,342" marker-end="url(#ah)"/>
+        <circle class="spark" r="5"><animateMotion dur="1.5s" repeatCount="indefinite" path="M330,100 L382,100"/></circle>
+        <circle class="spark" r="5"><animateMotion dur="1.5s" begin="0.3s" repeatCount="indefinite" path="M650,100 L702,100"/></circle>
+        <circle class="spark" r="5"><animateMotion dur="1.5s" begin="0.6s" repeatCount="indefinite" path="M970,100 L1022,100"/></circle>
+        <circle class="spark" r="5"><animateMotion dur="1.5s" begin="0.9s" repeatCount="indefinite" path="M1290,100 L1342,100"/></circle>
+        <circle class="spark" r="5"><animateMotion dur="2s" begin="0.4s" repeatCount="indefinite" path="M1480,170 L1480,230 L1150,230 L1150,342"/></circle>
+        <circle class="spark" r="5"><animateMotion dur="1.6s" begin="0.8s" repeatCount="indefinite" path="M1480,230 L1480,342"/></circle>
+        <rect class="nbox" id="bn5" x="1000" y="350" width="300" height="110" rx="20"/>
+        <text class="nt" x="1150" y="398">Try it live</text><text class="ns" x="1150" y="432">runs from the ISO</text>
+        <rect class="nbox" id="bn6" x="1330" y="350" width="300" height="110" rx="20"/>
+        <text class="nt" x="1480" y="398">Install to disk</text><text class="ns" x="1480" y="432">then first boot</text>
+      </svg>
+    </div>
+    <div class="buildrow anim" style="--d:3">
+      <button class="runbtn" id="runbuild" type="button">Replay the build pipeline</button>
+      <span class="buildstatus" id="buildstatus"></span>
+    </div>
+    <div class="facts anim" style="--d:4">
+      <div class="fact"><b><code><span class="tterm" data-def="a fingerprint of a file — if it matches, the file is exactly the same">sha256</span> 795b7ae8…</code></b><span>the fingerprint every check is tied to</span></div>
+      <div class="fact"><b>2,069 packages</b><span>Debian 13 base plus the LuminaOS parts</span></div>
+      <div class="fact"><b>2.65 GB · 25 Dec 2026</b><span>built at 21:33 PKT, one file</span></div>
+    </div>
+  </section>
+
+  <!-- 23 · boot and installation -->
+  <section class="slide" data-chapter="built" data-index="23">
+    <div class="two">
+      <div>
+        <p class="kicker anim" style="--d:0">From ISO to desktop</p>
+        <h2 class="anim" style="--d:1">Boot and installation</h2>
+        <p class="lead anim" style="--d:2">The same ISO boots on BIOS and UEFI, installs offline, and boots again from disk.</p>
+        <div class="tests two frag" data-frag="1">
+          <div class="test ok"><svg class="chk" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg><div class="tv">38<small> / 38</small></div><div class="tn">Boot, BIOS</div><div class="td">desktop in about 140 s</div></div>
+          <div class="test ok"><svg class="chk" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg><div class="tv">38<small> / 38</small></div><div class="tn">Boot, UEFI</div><div class="td">desktop in about 130 s</div></div>
+          <div class="test ok"><svg class="chk" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg><div class="tv">37<small> / 37</small></div><div class="tn">Install</div><div class="td">Calamares, offline, 14 min 29 s</div></div>
+          <div class="test ok"><svg class="chk" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg><div class="tv">1024×768</div><div class="tn">First boot</div><div class="td">greeter, login, desktop ok</div></div>
+          <div class="test ok"><svg class="chk" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg><div class="tv">7<small> / 7</small></div><div class="tn">User experience</div><div class="td">shortcuts, keyboard, themes, HiDPI</div></div>
+          <div class="test ok"><svg class="chk" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg><div class="tv">0</div><div class="tn">Media removal</div><div class="td">booted from disk, no ISO attached</div></div>
+        </div>
+      </div>
+      <div class="frag" data-frag="2" style="position:relative">
+        <figure class="shot" data-tilt style="margin:0"><img src="{{IMG:installer}}" alt="Calamares installer for LuminaOS 1.1"></figure>
+        <div class="float-chip">Offline install<small>37/37 jobs · 14 min 29 s</small></div>
+      </div>
+    </div>
+    <p class="caption anim" style="--d:3">Tested on the final ISO in VirtualBox 7.2.22: BIOS 38/38 (~140 s) · UEFI 38/38 (~130 s) · offline Calamares install 37/37 in 14 min 29 s · first boot 1024×768 · media removal verified.</p>
+  </section>
+
+  <!-- 24 · system security model -->
+  <section class="slide" data-chapter="built" data-index="24">
+    <p class="kicker anim" style="--d:0">Security</p>
+    <h2 class="anim" style="--d:1">System security model</h2>
+    <p class="lead anim" style="--d:2">Security Centre, polkit permissions, a token-protected local API and recovery tools — with a clear tested/pending line.</p>
+    <div class="cards2">
+      <div class="card glass frag" data-frag="1"><span class="tag">Security Centre</span><h3>A checklist and recovery tools</h3><p>A checklist of system checks, polkit permissions, backups, snapshots and a rescue mode.</p></div>
+      <div class="card glass frag" data-frag="1"><span class="tag">polkit</span><h3>auth_admin for sensitive actions</h3><p>Sensitive system operations use polkit auth_admin; manage-units was removed.</p></div>
+      <div class="card glass frag" data-frag="2"><span class="tag">Local API</span><h3>Token-protected on :7700</h3><p>The local API is protected by a token; the token file is 0600.</p></div>
+      <div class="card glass frag" data-frag="2"><span class="tag">Passwords</span><h3>Never on the command line</h3><p>Passwords never go on the command line.</p></div>
+    </div>
+    <p class="strip frag" data-frag="3">Tested: polkit prompts answered for Store and updates; suspend locked the session (F-05, E-02, D-08).</p>
+    <p class="caption anim" style="--d:3">Pending runtime verification: polkit rules (B-02), two-session isolation (B-04), WebKit audit (B-05), PAM login (B-06), lock crash/VT-switch (B-07), token permission audit (B-08).</p>
+  </section>
+
+  <!-- 25 · privacy and user control -->
+  <section class="slide" data-chapter="built" data-index="25">
+    <p class="kicker anim" style="--d:0">Privacy</p>
+    <h2 class="anim" style="--d:1">Privacy and user control</h2>
+    <p class="lead anim" style="--d:2">Local by design: a token-protected API, Data Saver, and nothing phoning home.</p>
+    <div class="cards2">
+      <div class="card glass frag" data-frag="1"><span class="tag">Data Saver</span><h3>Lighter on data</h3><p>A Data Saver mode in Privacy Centre; security updates stay visible even in Data Saver mode.</p></div>
+      <div class="card glass frag" data-frag="1"><span class="tag">Local API token</span><h3>Protected on :7700</h3><p>The local API is protected by a token; the token file is 0600.</p></div>
+      <div class="card glass frag" data-frag="2"><span class="tag">No telemetry</span><h3>Nothing phones home</h3><p>The local API stays on the machine; Store and updates fetch packages only when you ask.</p></div>
+      <div class="card glass frag" data-frag="2"><span class="tag">Stored locally</span><h3>Your data stays on your machine</h3><p>Settings, app data and logs live locally; diagnostics omit audit and shell logs by default (B-12).</p></div>
+    </div>
+    <p class="strip frag" data-frag="3">Privacy Centre is one of the 28 Settings pages opened in the deep test on the installed 1.1 system.</p>
+    <p class="caption anim" style="--d:3">Offline tested: with the network off, the API answered and Store served the local catalogue (D-09).</p>
+  </section>
+
+  <!-- 26 · recovery and maintenance -->
+  <section class="slide" data-chapter="built" data-index="26">
+    <p class="kicker anim" style="--d:0">When things go wrong</p>
+    <h2 class="anim" style="--d:1">Recovery and maintenance</h2>
+    <p class="lead anim" style="--d:2">Maintenance &amp; Recovery, Lumina Rescue, backups and snapshots — plus the stress cases that passed.</p>
+    <div class="cards2">
+      <div class="card glass frag" data-frag="1"><span class="tag">Built-in app</span><h3>Maintenance &amp; Recovery</h3><p>A built-in app for maintenance tasks and recovery tools.</p></div>
+      <div class="card glass frag" data-frag="1"><span class="tag">Built-in app</span><h3>Lumina Rescue</h3><p>A built-in rescue app for recovery when the desktop will not start.</p></div>
+      <div class="card glass frag" data-frag="2"><span class="tag">Backups and snapshots</span><h3>Undo before you need it</h3><p>Backups and snapshots are part of Security Centre; Update Centre can create a personal backup first.</p></div>
+      <div class="card glass frag" data-frag="2"><span class="tag">Rescue mode</span><h3>A way back in</h3><p>A rescue mode is part of the security model.</p></div>
+    </div>
+    <div class="tests frag" data-frag="3">
+      <div class="test ok"><svg class="chk" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg><div class="tv">196<small> MiB</small></div><div class="tn">Low memory</div><div class="td">Survived with 196 MiB free; API answered in 2.0–3.5 ms; no OOM-kill (D-07).</div></div>
+      <div class="test ok"><svg class="chk" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg><div class="tv">Sleep</div><div class="tn">Sleep and resume</div><div class="td">Suspend locked the session; the password unlocked it; desktop returned intact (D-08).</div></div>
+      <div class="test ok"><svg class="chk" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg><div class="tv">Offline</div><div class="tn">Network off</div><div class="td">API answered (30.1 ms); Update Centre returned gracefully; Store served the catalogue (D-09).</div></div>
+    </div>
+  </section>
+
+  <!-- 27 · testing methodology -->
+  <section class="slide" data-chapter="proof" data-index="27">
+    <div class="two">
+      <div>
+        <p class="kicker anim" style="--d:0">How it was tested</p>
+        <h2 class="anim" style="--d:1">Testing methodology</h2>
+        <p class="lead anim" style="--d:2">One VM recipe, five kinds of probe, and every result tied to the ISO's sha256.</p>
+        <ul class="feats frag" data-frag="1">
+          <li><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><div><b>Test machine</b><p>VirtualBox 7.2.22 · 2 vCPU · 2 GB RAM (installed VM later 4 GB) · VBoxSVGA + llvmpipe · 1024×768.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 3 4-6"/></svg></span><div><b>Idle CPU</b><p>60 s /proc/stat probe (C-05) and LuminaBench 60 samples (C-02).</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Launch probe</b><p>8 built-in apps; window list polled every 20 ms + XGetWindowAttributes IsViewable.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9h4v4H7zM14 9h3M14 13h3"/></svg></span><div><b>Frame probe</b><p>XDamage frame probe on every top-level window during 6 real UI animations.</p></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Endurance</b><p>2 h run, 241 samples every 30 s (C-10).</p></div></li>
+        </ul>
+      </div>
+      <div class="chart frag" data-frag="2">
+        <h4>Probes and sample counts</h4>
+        <p class="sub">what each probe collected on the installed 1.1 system</p>
+        <div class="crow"><span class="cl">Idle CPU (60 s)</span><span class="cbar"><i data-w="25"></i></span><span class="cv">60</span></div>
+        <div class="crow"><span class="cl">LuminaBench</span><span class="cbar"><i data-w="25"></i></span><span class="cv">60</span></div>
+        <div class="crow"><span class="cl">Launch probe</span><span class="cbar"><i data-w="3"></i></span><span class="cv">8 apps</span></div>
+        <div class="crow"><span class="cl">Frame probe</span><span class="cbar"><i data-w="2"></i></span><span class="cv">6 anims</span></div>
+        <div class="crow"><span class="cl">Endurance (2 h)</span><span class="cbar"><i data-w="100"></i></span><span class="cv">241</span></div>
+        <p class="sub" style="margin:16px 0 0">Every number ties: evidence file → sha256 → gate report.</p>
+      </div>
+    </div>
+    <p class="caption anim" style="--d:3">Measured on the installed 1.1 system from the final ISO 795b7ae8 · VirtualBox 7.2.22 · 2 vCPU · 2 GB RAM · VBoxSVGA · llvmpipe · 1024×768.</p>
+  </section>
+
+  <!-- 28 · startup performance -->
+  <section class="slide" data-chapter="proof" data-index="28">
+    <p class="kicker anim" style="--d:0">Speed · startup</p>
+    <h2 class="anim" style="--d:1">Startup performance</h2>
+    <p class="lead anim" style="--d:2">Shell startup was cut in half; boot and install times are measured on the same VM.</p>
+    <div class="statrow frag" data-frag="1">
+      <div class="stat small"><div class="v"><span class="dimv">1.55</span><small> → </small>0.77<small> s</small></div><div class="l">shell startup · 50.3% faster, 2.01×</div></div>
+      <div class="stat small"><div class="v">~140<small> s</small></div><div class="l">BIOS boot to desktop</div></div>
+      <div class="stat small"><div class="v">~130<small> s</small></div><div class="l">UEFI boot to desktop</div></div>
+      <div class="stat small"><div class="v">14:29</div><div class="l">offline install, 37/37 jobs</div></div>
+    </div>
+    <div class="charts">
+      <div class="chart frag" data-frag="2">
+        <h4>Shell startup: before → after</h4>
+        <p class="sub">seconds, zygote launcher — 50.3% faster, 2.01×</p>
+        <div class="crow"><span class="cl">Before</span><span class="cbar"><i data-w="100"></i></span><span class="cv">1.55 s</span></div>
+        <div class="crow"><span class="cl">After</span><span class="cbar"><i data-w="50"></i></span><span class="cv">0.77 s</span></div>
+        <p class="sub" style="margin:18px 0 0">Shell startup measured before and after the zygote launcher change.</p>
+      </div>
+      <div class="chart frag" data-frag="2">
+        <h4>Boot to desktop</h4>
+        <p class="sub">seconds, VirtualBox 7.2.22, no GPU</p>
+        <div class="crow"><span class="cl">BIOS boot</span><span class="cbar"><i data-w="100"></i></span><span class="cv">~140 s</span></div>
+        <div class="crow"><span class="cl">UEFI boot</span><span class="cbar"><i data-w="93"></i></span><span class="cv">~130 s</span></div>
+        <p class="sub" style="margin:18px 0 0">Offline install: 37/37 Calamares jobs in 14 min 29 s on the test VM (A-07, A-09).</p>
+      </div>
+    </div>
+    <p class="meth anim" style="--d:3">Shell startup from the LUMI-47 benchmark, project report — not in release/evidence · boot and install from A-04, A-05, A-07, A-09.</p>
+  </section>
+
+  <!-- 29 · application performance -->
+  <section class="slide" data-chapter="proof" data-index="29">
+    <p class="kicker anim" style="--d:0">Speed · apps</p>
+    <h2 class="anim" style="--d:1">Application performance</h2>
+    <p class="lead anim" style="--d:2">Cold launch, process start and API response — measured on the installed 1.1 system.</p>
+    <div class="perf">
+      <div class="stats2 frag" data-frag="1">
+        <div class="stat"><div class="v" style="font-size:40px">992–4,617<small> ms</small></div><div class="l">cold launch, 8 built-in apps</div></div>
+        <div class="stat"><div class="v">20–152<small> ms</small></div><div class="l">process visible in /proc</div></div>
+        <div class="stat"><div class="v">4.3–68.1<small> ms</small></div><div class="l">API response</div></div>
+        <div class="stat"><div class="v">1.01<small>%</small></div><div class="l">idle CPU, 60 s probe median</div></div>
+      </div>
+      <div class="chart frag" data-frag="2">
+        <h4>Cold launch: request → window on screen</h4>
+        <p class="sub">milliseconds, installed system, VirtualBox with software rendering</p>
+        <div class="crow"><span class="cl">Photos</span><span class="cbar"><i data-w="21"></i></span><span class="cv">992</span></div>
+        <div class="crow"><span class="cl">Lumina Store</span><span class="cbar"><i data-w="26"></i></span><span class="cv">1,213</span></div>
+        <div class="crow"><span class="cl">Calculator</span><span class="cbar"><i data-w="29"></i></span><span class="cv">1,336</span></div>
+        <div class="crow"><span class="cl">Settings</span><span class="cbar"><i data-w="30"></i></span><span class="cv">1,383</span></div>
+        <div class="crow"><span class="cl">Notepad</span><span class="cbar"><i data-w="44"></i></span><span class="cv">2,054</span></div>
+        <div class="crow"><span class="cl">File Explorer</span><span class="cbar"><i data-w="57"></i></span><span class="cv">2,617</span></div>
+        <div class="crow"><span class="cl">Task Manager</span><span class="cbar"><i data-w="88"></i></span><span class="cv">4,054</span></div>
+        <div class="crow"><span class="cl">Update Centre</span><span class="cbar"><i data-w="100"></i></span><span class="cv">4,617</span></div>
+      </div>
+    </div>
+    <p class="caption anim" style="--d:3">Measured on the installed 1.1 system · VirtualBox 7.2.22 · 2 vCPU · 2 GB RAM · VBoxSVGA · llvmpipe · 1024×768 (C-07).</p>
+    <p class="meth anim" style="--d:3">Cold = first launch by the probe in this session (page cache partly warm from the UX run); warm relaunch times are in the evidence.</p>
+  </section>
+
+  <!-- 30 · memory and resource utilisation -->
+  <section class="slide" data-chapter="proof" data-index="30">
+    <p class="kicker anim" style="--d:0">Resources</p>
+    <h2 class="anim" style="--d:1">Memory and resource utilisation</h2>
+    <p class="lead anim" style="--d:2">A 2-hour endurance run with 241 samples — an oscillating band, no sustained upward trend.</p>
+    <div class="statrow frag" data-frag="1">
+      <div class="stat small"><div class="v">241</div><div class="l">samples every 30 s over 2 h</div></div>
+      <div class="stat small"><div class="v">914.2 → 983.2<small> MiB</small></div><div class="l">quiet window, 149 samples</div></div>
+      <div class="stat small"><div class="v">1,136.7<small> MiB</small></div><div class="l">Lumina PSS across 23 processes</div></div>
+      <div class="stat small"><div class="v">72.8<small>%</small></div><div class="l">idle RAM on 1.1 vs 57.2% on 1.0</div></div>
+    </div>
+    <div class="charts">
+      <div class="chart frag" data-frag="2">
+        <h4>Endurance: memory used over 2 hours</h4>
+        <p class="sub">241 samples every 30 s — oscillating band, no sustained upward trend</p>
+        <div class="ewrap"><svg id="esvg" viewBox="0 0 780 292" role="img" aria-label="Memory used over two hours, 241 samples, stable"></svg><div class="etip" id="etip"></div></div>
+      </div>
+      <div class="chart frag" data-frag="2">
+        <h4>Reading the run</h4>
+        <p class="sub">quiet window 18:00–19:14Z, 149 samples</p>
+        <ul class="kv">
+          <li><span>Quiet window</span><b>914.2 → 983.2 MiB</b></li>
+          <li><span>Min / median / max</span><b>905.7 / 951.3 / 987.2 MiB</b></li>
+          <li><span>Whole run incl. probes</span><b>1,413.3 → 983.2 MiB</b></li>
+          <li><span>Peak during app launches</span><b>1,681.2 MiB</b></li>
+          <li><span>Processes / open FDs</span><b>140–144 / 4,480–4,640</b></li>
+          <li><span>Idle RAM 1.0 → 1.1 · swap</span><b>57.2% → 72.8% · 315 MiB</b></li>
+        </ul>
+      </div>
+    </div>
+    <p class="meth anim" style="--d:3">Endurance run 17:14–19:14Z on the installed 1.1 system · 2,048 MB RAM + 1,973 MiB swap · 2 vCPU (C-10). 1.1 keeps a bigger cache and leans on swap on the 2 GB VM.</p>
+  </section>
+
+  <!-- 31 · reliability testing -->
+  <section class="slide" data-chapter="proof" data-index="31">
+    <p class="kicker anim" style="--d:0">Stability</p>
+    <h2 class="anim" style="--d:1">Reliability testing</h2>
+    <p class="lead anim" style="--d:2">Endurance, low memory, sleep and resume, network off and three power presets — all passed.</p>
+    <div class="tests">
+      <div class="test ok frag" data-frag="1"><svg class="chk" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg><div class="tv">2<small> h</small></div><div class="tn">Endurance</div><div class="td">241 samples every 30 s; no sustained upward trend (C-10, D-12).</div></div>
+      <div class="test ok frag" data-frag="1"><svg class="chk" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg><div class="tv">196<small> MiB</small></div><div class="tn">Low memory</div><div class="td">Survived with 196 MiB free; API answered in 2.0–3.5 ms; Calculator launched in 880.5 ms; no OOM-kill (D-07).</div></div>
+      <div class="test ok frag" data-frag="1"><svg class="chk" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg><div class="tv">Sleep</div><div class="tn">Sleep and resume</div><div class="td">Suspend locked the session; the password unlocked it; desktop returned with the terminal intact (D-08).</div></div>
+      <div class="test ok frag" data-frag="2"><svg class="chk" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg><div class="tv">Offline</div><div class="tn">Network off</div><div class="td">API answered (30.1 ms); Update Centre returned gracefully; Store served the local catalogue <span style="white-space:nowrap">(D-09)</span>.</div></div>
+      <div class="test ok frag" data-frag="2"><svg class="chk" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg><div class="tv">3</div><div class="tn">Power presets</div><div class="td">3 power presets passed; balanced and low-power benchmarked (C-02, C-03).</div></div>
+      <div class="test ok frag" data-frag="2"><svg class="chk" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg><div class="tv">17.6–35.5<small> fps</small></div><div class="tn">Frame consistency</div><div class="td">Balanced shell combined 17.6–35.5 fps; overlay burst 21.6–30.1 fps; low-power dock burst 89.8 fps (C-08).</div></div>
+    </div>
+    <p class="strip frag" data-frag="3">Two hours is not proof of no leak — only that none showed up in this run.</p>
+    <p class="caption anim" style="--d:3">All on the installed 1.1 system from the final ISO 795b7ae8.</p>
+  </section>
+
+  <!-- 32 · test results dashboard -->
+  <section class="slide" data-chapter="proof" data-index="32">
+    <p class="kicker anim" style="--d:0">Testing</p>
+    <h2 class="anim" style="--d:1">Test results dashboard</h2>
+    <div class="tests">
+      <div class="test ok frag" data-frag="1"><svg class="chk" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg><div class="tv">38<small> / 38</small></div><div class="tn">Boot, BIOS</div><div class="td">desktop in about 140 s</div></div>
+      <div class="test ok frag" data-frag="1"><svg class="chk" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg><div class="tv">38<small> / 38</small></div><div class="tn">Boot, UEFI</div><div class="td">desktop in about 130 s</div></div>
+      <div class="test ok frag" data-frag="1"><svg class="chk" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg><div class="tv">37<small> / 37</small></div><div class="tn">Install</div><div class="td">Calamares, offline, 14 min 29 s</div></div>
+      <div class="test ok frag" data-frag="2"><svg class="chk" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg><div class="tv">1024×768</div><div class="tn">First boot</div><div class="td">login screen, desktop, system check ok</div></div>
+      <div class="test ok frag" data-frag="2"><svg class="chk" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg><div class="tv">7<small> / 7</small></div><div class="tn">User experience</div><div class="td">shortcuts, keyboard, themes, HiDPI</div></div>
+      <div class="test ok frag" data-frag="2"><svg class="chk" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg><div class="tv">12<small> checks</small></div><div class="tn">Performance</div><div class="td">benchmarks, idle CPU, frames</div></div>
+      <div class="test ok frag" data-frag="3"><svg class="chk" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></svg><div class="tv">2<small> h</small></div><div class="tn">Reliability</div><div class="td">endurance, low memory, sleep, network off</div></div>
+      <div class="test frag" data-frag="3"><svg class="chk dot" viewBox="0 0 24 24"><path d="M5 12h14"/></svg><div class="tv">58<small> / 65</small></div><div class="tn">Deep test, installed</div><div class="td">opened; 28/28 settings pages</div></div>
+      <div class="test frag" data-frag="3"><svg class="chk dot" viewBox="0 0 24 24"><path d="M5 12h14"/></svg><div class="tv">53<small> / 65</small></div><div class="tn">Deep test, live</div><div class="td">12 slow-start / harness-limit cases, no crashes</div></div>
+    </div>
+    <p class="caption frag" data-frag="4">Every run is on the final ISO 795b7ae8 — evidence files sit in release/evidence, tied to the sha256.</p>
+  </section>
+
+  <!-- 33 · release gate -->
+  <section class="slide" data-chapter="proof" data-index="33">
+    <p class="kicker anim" style="--d:0">The release gate</p>
+    <h2 class="anim" style="--d:1">69 of 71 checks have evidence</h2>
+    <p class="gatelead anim" style="--d:2">97.18% evidence coverage · VM-validated build · physical hardware validation pending</p>
+    <div class="gate frag" data-frag="1">
+      <svg class="ring" viewBox="0 0 200 200" role="img" aria-label="69 of 71 checks have evidence">
+        <defs><linearGradient id="rg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff375f"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+        <circle class="ring-bg" cx="100" cy="100" r="82"/>
+        <circle class="ring-fg" cx="100" cy="100" r="82"/>
+        <text class="ring-num" x="100" y="96">69</text>
+        <text class="ring-sub" x="100" y="126">of 71 checks</text>
+      </svg>
+      <div class="gstats">
+        <div class="gstat"><b data-odo data-count="71">71</b><span>checks in the gate</span></div>
+        <div class="gstat"><b data-odo data-count="97.18" data-dec="2">97.18</b><span>% evidence coverage</span></div>
+        <div class="gstat warn"><b data-odo data-count="2">2</b><span>pending, need real hardware</span></div>
+        <div class="gstat"><b data-odo data-count="0">0</b><span>failed</span></div>
+      </div>
+    </div>
+    <div class="heatwrap frag" data-frag="2">
+      <div class="heat" id="heat"><div class="hlab">every cell is one gate check — click a cell for its evidence · 69 evidenced · 2 pending (A-08 physical install, C-11 battery) · 0 failed</div></div>
+    </div>
+    <div class="bars frag" data-frag="3">
+      <div class="bar"><span class="bl">A. Build and installation</span><span class="bt"><i data-w="93"></i></span><span class="bv">13 / 14</span></div>
+      <div class="bar"><span class="bl">B. Security</span><span class="bt"><i data-w="100"></i></span><span class="bv">12 / 12</span></div>
+      <div class="bar pend"><span class="bl">C. Performance</span><span class="bt"><i data-w="92"></i></span><span class="bv">11 / 12</span></div>
+      <div class="bar"><span class="bl">D. Reliability</span><span class="bt"><i data-w="100"></i></span><span class="bv">12 / 12</span></div>
+      <div class="bar"><span class="bl">E. Updates and maintenance</span><span class="bt"><i data-w="100"></i></span><span class="bv">9 / 9</span></div>
+      <div class="bar"><span class="bl">F. User experience</span><span class="bt"><i data-w="100"></i></span><span class="bv">12 / 12</span></div>
+    </div>
+    <div class="chain frag" data-frag="3"><span><span class="tterm" data-def="a fingerprint of a file">sha256</span> <em>795b7ae8…</em></span><span>→</span><span><span class="tterm" data-def="a real test result tied to the ISO by its fingerprint">evidence</span> entry</span><span>→</span><span>gate report</span><span>→</span><span><em>69 evidenced · 2 pending · 0 failed</em></span></div>
+  </section>
+
+  <!-- 34 · deep test findings -->
+  <section class="slide" data-chapter="proof" data-index="34">
+    <p class="kicker anim" style="--d:0">After the gate</p>
+    <h2 class="anim" style="--d:1">What the deep test found</h2>
+    <div class="find">
+      <ul class="flist frag" data-frag="1">
+        <li><span class="ft">Task Manager: the Processes page was blank</span><span class="badge">Defect · fixed 1.1.1</span><span class="fc">a3356de</span></li>
+        <li><span class="ft">About 72 strings were not translated to Urdu</span><span class="badge">Localisation · fixed 1.1.1</span><span class="fc">5e6d425</span></li>
+        <li><span class="ft">Some failures were silently ignored</span><span class="badge">Reliability · fixed 1.1.1</span><span class="fc">24f6ca4</span></li>
+        <li><span class="ft">Kali Terminal wrote sudo errors to the log</span><span class="badge">Permissions · fixed 1.1.1</span><span class="fc">07465fc</span></li>
+        <li><span class="ft">Widget cards looked like one block in light theme</span><span class="badge">Visual · fixed 1.1.1</span><span class="fc">535681f · 4fd59e6</span></li>
+        <li><span class="ft">This PC and Trash icons looked plain</span><span class="badge">Visual · redesigned 1.1.1</span><span class="fc">e630481</span></li>
+      </ul>
+      <div class="fvis frag" data-frag="2">
+        <div class="ba" id="ba" role="slider" tabindex="0" aria-label="Compare widgets before and after the fix" aria-valuemin="2" aria-valuemax="98" aria-valuenow="50" aria-valuetext="50% after">
+          <img class="before" src="{{IMG:crop-before-light}}" alt="Widgets before the fix">
+          <img class="after" src="{{IMG:crop-after-light}}" alt="Widgets after the fix">
+          <span class="handle"></span>
+          <span class="lbl l">before</span><span class="lbl r">after</span>
+        </div>
+        <div>
+          <div class="iconrow">
+            <span class="ic"><img src="{{IMG:icons-disks}}" alt="New This PC icon"></span>
+            <span class="ic"><img src="{{IMG:icons-trash}}" alt="New Trash icon"></span>
+          </div>
+          <p class="caption" style="margin-top:14px">Drag the handle — widgets before and after 1.1.1, plus the new desktop icons</p>
+        </div>
+      </div>
+    </div>
+    <p class="caption anim" style="--d:3">One functional defect, plus localisation, reliability and polish fixes — all on branch 1.1.1, none in the 1.1 ISO yet.</p>
+  </section>
+
+  <!-- 35 · version 1.1.1 improvements -->
+  <section class="slide" data-chapter="proof" data-index="35">
+    <p class="kicker anim" style="--d:0">After the gate</p>
+    <h2 class="anim" style="--d:1">Version 1.1.1 improvements</h2>
+    <p class="lead anim" style="--d:2">8 commits on branch 1.1.1 fix what the deep test found — none are in the 1.1 ISO yet.</p>
+    <ul class="flist frag" data-frag="1">
+      <li><span class="ft">Task Manager: the Processes page was blank</span><span class="badge">Defect · fixed 1.1.1</span><span class="fc">a3356de</span></li>
+      <li><span class="ft">About 72 strings were not translated to Urdu</span><span class="badge">Localisation · fixed 1.1.1</span><span class="fc">5e6d425</span></li>
+      <li><span class="ft">Some failures were silently ignored</span><span class="badge">Reliability · fixed 1.1.1</span><span class="fc">24f6ca4</span></li>
+      <li><span class="ft">Kali Terminal wrote sudo errors to the log</span><span class="badge">Permissions · fixed 1.1.1</span><span class="fc">07465fc</span></li>
+      <li><span class="ft">Widget cards looked like one block in light theme</span><span class="badge">Visual · fixed 1.1.1</span><span class="fc">535681f · 4fd59e6</span></li>
+      <li><span class="ft">This PC and Trash icons looked plain</span><span class="badge">Visual · redesigned 1.1.1</span><span class="fc">e630481</span></li>
+      <li><span class="ft">Test-release assertions updated</span><span class="badge">Tests · fixed 1.1.1</span><span class="fc">a56ac72</span></li>
+    </ul>
+    <p class="strip frag" data-frag="2">All 8 commits are on branch 1.1.1 · master HEAD 09c92d1 · docs commit edaf574 lists all 8 fixes.</p>
+    <p class="caption anim" style="--d:3">None of these are inside the 1.1 ISO yet — shipping them needs a new build (~2 h) and a re-test (~2.5 h).</p>
+  </section>
+
+  <!-- 36 · what remains unverified -->
+  <section class="slide" data-chapter="open" data-index="36">
+    <p class="kicker anim" style="--d:0">Not done yet</p>
+    <h2 class="anim" style="--d:1">What remains unverified</h2>
+    <p class="lead anim" style="--d:2">The gate is honest about what has not been proven yet.</p>
+    <div class="cards2">
+      <div class="card glass frag" data-frag="1"><span class="tag">Needs real hardware</span><h3>Two checks cannot run in a VM</h3><p><b>A-08</b> installation on a physical PC, and <b>C-11</b> battery behaviour on a laptop.</p></div>
+      <div class="card glass frag" data-frag="1"><span class="tag">Physical devices</span><h3>Real hardware was never tested</h3><p>Physical graphics, Wi-Fi, audio, Bluetooth, multi-display and USB peripherals were never tested.</p></div>
+      <div class="card glass frag" data-frag="2"><span class="tag">App outcomes</span><h3>7 installed + 12 live need classification</h3><p>None were crashes — they need classification before claiming every app opens everywhere.</p></div>
+      <div class="card glass frag" data-frag="2"><span class="tag">Not in the 1.1 ISO</span><h3>1.1.1 fixes not regression-tested</h3><p>The 1.1.1 fixes live in the source branch; none have been regression-tested in a build yet.</p></div>
+    </div>
+    <p class="strip frag" data-frag="3">The 1.1 ISO still has the blank Task Manager Processes page.</p>
+    <p class="caption anim" style="--d:3">Gate verdict: NOT READY FOR STABLE — 2 pending checks need real hardware.</p>
+  </section>
+
+  <!-- 37 · release roadmap -->
+  <section class="slide" data-chapter="open" data-index="37">
+    <p class="kicker anim" style="--d:0">What comes next</p>
+    <h2 class="anim" style="--d:1">Release roadmap</h2>
+    <p class="lead anim" style="--d:2">From 1.0 to a release decision — the remaining steps and their estimates.</p>
+    <div class="tl seven frag" data-frag="1">
+      <div class="tl-line"></div>
+      <div class="tl-item"><span class="tl-dot"></span><b>1.0</b><span>the first release</span></div>
+      <div class="tl-item"><span class="tl-dot"></span><b>1.1</b><span>25 Dec · the ISO</span></div>
+      <div class="tl-item"><span class="tl-dot"></span><b>1.1.1</b><span>26 Dec · source fixes</span></div>
+      <div class="tl-item next"><span class="tl-dot"></span><b>New build</b><span>~2 h · candidate ISO</span></div>
+      <div class="tl-item next"><span class="tl-dot"></span><b>Re-test</b><span>~2.5 h · regression</span></div>
+      <div class="tl-item next"><span class="tl-dot"></span><b>Hardware</b><span>A-08 · C-11 · devices</span></div>
+      <div class="tl-item next"><span class="tl-dot"></span><b>Decision</b><span>release when evidence is complete</span></div>
+    </div>
+    <div class="cards2 frag" data-frag="2">
+      <div class="card glass"><span class="tag">To ship the fixes</span><h3>Rebuild and re-test</h3><p>Rebuild ~2 h, re-test ~2.5 h. The 1.1 ISO still has the blank Task Manager Processes page.</p></div>
+      <div class="card glass"><span class="tag">To close the gate</span><h3>Real hardware validation</h3><p>A-08 and C-11 need real machines, not the VM; physical graphics, Wi-Fi, audio, Bluetooth, multi-display and USB remain untested.</p></div>
+    </div>
+    <p class="caption anim" style="--d:3">The timeline is an estimate, not a promise; hardware testing can add time.</p>
+  </section>
+
+  <!-- 38 · how to try LuminaOS -->
+  <section class="slide" data-chapter="use" data-index="38">
+    <p class="kicker anim" style="--d:0">Using it · owner view</p>
+    <h2 class="anim" style="--d:1">How to try LuminaOS</h2>
+    <ol class="steps frag" data-frag="1">
+      <li><span class="n">1</span><div><span class="when">VirtualBox</span><b>Start the ready VM</b><p>The VM is called LuminaOS 1.1: 4 GB RAM, 2 CPUs, 20 GB disk. User furqan. OpenSky is already installed.</p></div></li>
+      <li><span class="n">2</span><div><span class="when">ISO file</span><b>E:\LuminaOS\Artifacts\LuminaOS-1.1-amd64.iso</b><p>2.65 GB. The .sha256 and .manifest.json files sit next to it. Older builds are in Artifacts\archive.</p></div></li>
+      <li><span class="n">3</span><div><span class="when">A friend</span><b>Give only the ISO</b><p>In VirtualBox: Linux, Debian 64-bit, 4 GB RAM, 20 GB disk, attach the ISO, then Try or Install. No key or account is needed.</p></div></li>
+    </ol>
+    <div class="folders frag" data-frag="2">
+      <div class="folder"><code>E:\LuminaOS\Source</code><span>the source code</span></div>
+      <div class="folder"><code>E:\LuminaOS\Artifacts</code><span>the ISO, checksum, older builds</span></div>
+      <div class="folder"><code>E:\LuminaOS\VMs</code><span>the VirtualBox disk</span></div>
+      <div class="folder"><code>E:\LuminaOS\Docs</code><span>documents and reports</span></div>
+      <div class="folder"><code>E:\LuminaOS\Archive</code><span>LuminaOS 1.0 and FURO OS</span></div>
+      <div class="folder"><code>E:\LuminaOS\tmp</code><span>scratch files</span></div>
+    </div>
+  </section>
+
+  <!-- 39 · project summary -->
+  <section class="slide" data-chapter="use" data-index="39">
+    <p class="kicker anim" style="--d:0">The short version</p>
+    <h2 class="anim" style="--d:1">Project summary</h2>
+    <ol class="take frag" data-frag="1">
+      <li><span class="n">1</span><p><b>A complete Linux desktop on Debian 13</b>, shipped as one 2.65 GB ISO — try it live or install it offline.</p></li>
+      <li><span class="n">2</span><p><b>Its own desktop shell</b>, Python backend and local API on :7700, and 23 built-in apps — 65 entries in the menu.</p></li>
+      <li><span class="n">3</span><p><b>English and Urdu</b>, 2,374 keys each, with a right-to-left layout and an Urdu keyboard.</p></li>
+      <li><span class="n">4</span><p><b>App management and updates tested</b> on the final ISO: Store install/remove/restore, 3 packages upgraded.</p></li>
+      <li><span class="n">5</span><p><b>Documented performance</b>: 1.01% idle CPU, 1.55 → 0.77 s shell startup, 2 h endurance with no sustained upward trend.</p></li>
+      <li><span class="n">6</span><p><b>69 of 71 gate checks have evidence</b>, 0 failed; the 2 pending and the 1.1.1 fixes are clearly listed as open.</p></li>
+    </ol>
+    <div class="chips frag" data-frag="2">
+      <button class="chip" type="button">ISO<span class="def">one file that holds the whole installer disc</span></button>
+      <button class="chip" type="button">Live session<span class="def">running from the ISO without installing</span></button>
+      <button class="chip" type="button">squashfs<span class="def">the compressed, read-only filesystem inside the ISO</span></button>
+      <button class="chip" type="button">Gate<span class="def">the 71-point release checklist</span></button>
+      <button class="chip" type="button">Evidence<span class="def">a real test result tied to the ISO by its sha256</span></button>
+      <button class="chip" type="button">sha256<span class="def">a fingerprint of a file</span></button>
+      <button class="chip" type="button">VM<span class="def">a virtual computer, here made with VirtualBox</span></button>
+      <button class="chip" type="button">Branch 1.1.1<span class="def">where fixes made after the 1.1 build are kept</span></button>
+    </div>
+  </section>
+
+  <!-- 40 · cinematic conclusion -->
+  <section class="slide cover finale" data-chapter="use" data-index="40">
+    <div class="cover-bg" style="background-image:url({{IMG:desktop-dark}})"></div>
+    <div class="cover-shade"></div>
+    <div class="cover-inner">
+      <p class="kicker anim" style="--d:0">LuminaOS 1.1 · master briefing</p>
+      <h1 class="anim" style="--d:1">Lumina<span class="grad">OS</span></h1>
+      <p class="cover-sub anim" style="--d:2">A desktop built around familiarity, language and control.</p>
+      <p class="cover-sub2 anim" style="--d:2">Built on Debian. Developed with purpose. Tested with evidence.</p>
+      <div class="cover-stats anim" style="--d:3">
+        <div class="cstat"><b>1.1</b><span>ISO · 2.65 GB · sha256 795b7ae8…</span></div>
+        <div class="cstat"><b>1.1.1</b><span>fixes on branch · 8 commits · not in the ISO yet</span></div>
+        <div class="cstat"><b>69 / 71</b><span>gate checks with evidence · 2 pending</span></div>
+      </div>
+      <p class="cover-foot anim" style="--d:4">LuminaOS project · 26 December 2026</p>
+    </div>
+  </section>

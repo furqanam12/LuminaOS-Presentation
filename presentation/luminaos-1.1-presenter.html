@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LuminaOS 1.1 — Presenter</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23ff375f'/%3E%3Cpath d='M12 4l1.9 6.1L20 12l-6.1 1.9L12 20l-1.9-6.1L4 12l6.1-1.9z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#05050a;
+    --panel:rgba(255,255,255,.04);
+    --line:rgba(255,255,255,.09);
+    --line-2:rgba(255,255,255,.16);
+    --text:#f5f5f8;
+    --muted:#a8a8b8;
+    --dim:#76768c;
+    --accent:#ff375f;
+    --accent-2:#ff6b8e;
+    --violet:#a78bfa;
+    --cyan:#22d3ee;
+    --green:#34d399;
+    --amber:#fbbf24;
+    --blue:#60a5fa;
+    --chap:#ff375f;
+    --font:Inter,"Inter var","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{height:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.45;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(1100px 680px at 8% -12%,rgba(255,55,95,.11),transparent 62%),
+      radial-gradient(900px 620px at 102% 112%,rgba(167,139,250,.08),transparent 60%),
+      radial-gradient(700px 500px at 60% 50%,rgba(34,211,238,.03),transparent 70%);
+  }
+  .app{position:relative;z-index:1;height:100vh;display:flex;flex-direction:column}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    flex:none;height:56px;display:flex;align-items:center;gap:14px;padding:0 22px;
+    border-bottom:1px solid var(--line);background:rgba(5,5,10,.66);backdrop-filter:blur(12px);
+  }
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .mark{
+    width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:none;
+    background:linear-gradient(135deg,#ff375f,#ff6b8e 55%,#a78bfa);
+    box-shadow:0 6px 18px -6px rgba(255,55,95,.8),inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .mark svg{width:16px;height:16px;display:block}
+  .brand-name{font-weight:750;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+  .brand-sep{color:var(--dim)}
+  .brand-sub{color:var(--muted);font-weight:550;font-size:14px;letter-spacing:.01em;white-space:nowrap}
+  .top-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .status{
+    display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.035);font-size:12.5px;font-weight:650;
+    letter-spacing:.02em;color:var(--muted);white-space:nowrap;
+  }
+  .status .sdot{width:8px;height:8px;border-radius:50%;background:var(--amber);animation:ping 1.8s ease-out infinite}
+  .status[data-state="live"]{color:#a7f3d0;border-color:rgba(52,211,153,.32);background:rgba(52,211,153,.08)}
+  .status[data-state="live"] .sdot{background:var(--green);box-shadow:0 0 10px rgba(52,211,153,.9);animation:none}
+  .status[data-state="idle"]{color:#fde68a;border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.07)}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(251,191,36,.55)}70%,100%{box-shadow:0 0 0 7px rgba(251,191,36,0)}}
+
+  /* ---------- layout ---------- */
+  .grid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1.36fr) minmax(400px,.9fr)}
+  .stage{min-width:0;min-height:0;display:flex;flex-direction:column;gap:12px;padding:16px 22px 14px;overflow:hidden}
+  .side{
+    min-width:0;min-height:0;overflow-y:auto;padding:20px 26px 24px;border-left:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+    scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.16) transparent;
+  }
+  .side::-webkit-scrollbar{width:8px}
+  .side::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:8px}
+  .side::-webkit-scrollbar-track{background:transparent}
+
+  /* ---------- stage (left) ---------- */
+  .stage-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .lbl{
+    display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:750;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--dim);
+  }
+  .live-dot{width:7px;height:7px;border-radius:50%;background:var(--chap);box-shadow:0 0 10px var(--chap)}
+  .stage-meta{font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  .cur-wrap{flex:1 1 auto;min-height:120px;display:flex;align-items:center;justify-content:center;container-type:size}
+  .cur-frame{
+    position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;
+    border:1px solid rgba(255,255,255,.11);
+    box-shadow:0 30px 70px -24px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.03),0 0 70px -30px var(--chap);
+    transition:border-color .2s,box-shadow .2s;
+  }
+  @supports (container-type:size){
+    .cur-frame{width:min(100cqw,calc(100cqh * 16 / 9))}
+  }
+  .cur-frame.is-waiting{border-style:dashed;border-color:rgba(255,255,255,.14);box-shadow:none;background:#08080e}
+  .preview{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000;pointer-events:none}
+  .frame-wait{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:8px;padding:18px;text-align:center;color:var(--dim);
+  }
+  .frame-wait b{color:var(--muted);font-size:14px;font-weight:650;letter-spacing:-.005em}
+  .frame-wait span{font-size:12.5px;max-width:300px;line-height:1.45}
+  .frame-wait.small{padding:8px}
+  .frame-wait.small span{font-size:12px;max-width:none}
+  .wait-ico{width:34px;height:34px;color:var(--dim);opacity:.8;margin-bottom:2px}
+
+  .next-row{flex:none;display:flex;align-items:center;gap:16px;min-width:0}
+  .next-frame{
+    position:relative;flex:none;width:clamp(168px,26%,290px);aspect-ratio:16/9;border-radius:10px;overflow:hidden;
+    background:#000;border:1px solid rgba(255,255,255,.10);box-shadow:0 14px 34px -18px rgba(0,0,0,.8);
+  }
+  .next-info{min-width:0;display:flex;flex-direction:column;gap:3px}
+  .next-title{
+    font-size:17px;font-weight:700;letter-spacing:-.015em;line-height:1.25;color:var(--text);
+    overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  }
+  .next-kicker{font-size:13px;color:var(--muted);line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .next-slide{font-size:11.5px;color:var(--dim);font-weight:600;letter-spacing:.04em;margin-top:2px}
+
+  .controls{flex:none;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .btn{
+    appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    height:44px;padding:0 15px;border-radius:12px;border:1px solid var(--line-2);
+    background:rgba(255,255,255,.045);color:var(--text);font:inherit;font-size:14px;font-weight:650;
+    letter-spacing:-.005em;cursor:pointer;white-space:nowrap;user-select:none;
+    transition:background .15s,border-color .15s,transform .08s,box-shadow .15s,opacity .15s;
+  }
+  .btn:hover:not(:disabled){background:rgba(255,255,255,.085);border-color:rgba(255,255,255,.28)}
+  .btn:active:not(:disabled){transform:translateY(1px) scale(.985)}
+  .btn:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+  .btn:disabled{opacity:.38;cursor:not-allowed}
+  .btn kbd{
+    font-family:var(--mono);font-size:10.5px;font-weight:700;line-height:1;padding:4px 6px;border-radius:6px;
+    border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.28);color:inherit;opacity:.82;
+  }
+  .btn.primary{
+    background:linear-gradient(180deg,#ff4d72,#ff375f);border-color:#ff5f80;color:#fff;
+    box-shadow:0 12px 28px -12px rgba(255,55,95,.85),inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  .btn.primary:hover:not(:disabled){background:linear-gradient(180deg,#ff5c7e,#ff4268);border-color:#ff7692}
+  .btn.primary kbd{border-color:rgba(255,255,255,.3);background:rgba(0,0,0,.18)}
+  .btn.ghost{height:34px;padding:0 12px;font-size:13px;border-radius:10px;background:rgba(255,255,255,.04)}
+  .btn.ghost svg{width:14px;height:14px;flex:none}
+  .btn.active{background:rgba(52,211,153,.13);border-color:rgba(52,211,153,.5);color:#86efac;box-shadow:0 0 24px -10px rgba(52,211,153,.7)}
+  .btn.active:hover:not(:disabled){background:rgba(52,211,153,.2);border-color:rgba(52,211,153,.65)}
+  .btn.flash{animation:btnflash .26s ease}
+  @keyframes btnflash{0%{box-shadow:0 0 0 0 rgba(255,55,95,.55)}100%{box-shadow:0 0 0 9px rgba(255,55,95,0)}}
+  .ctrl-sep{width:1px;height:26px;background:var(--line);margin:0 2px}
+  .keyline{flex:none;font-size:11.5px;color:var(--dim);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* ---------- side (right) ---------- */
+  .r-wait{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:24px 6px}
+  .wait-orb{
+    width:76px;height:76px;border-radius:50%;display:grid;place-items:center;margin-bottom:6px;
+    background:radial-gradient(circle at 35% 30%,rgba(255,55,95,.28),rgba(255,55,95,.06) 60%,transparent 70%);
+    border:1px solid rgba(255,55,95,.35);animation:orb 2.4s ease-in-out infinite;
+  }
+  .wait-orb svg{width:32px;height:32px;color:var(--accent-2)}
+  @keyframes orb{0%,100%{transform:scale(1);box-shadow:0 0 50px -12px rgba(255,55,95,.5)}50%{transform:scale(1.05);box-shadow:0 0 70px -8px rgba(255,55,95,.75)}}
+  .r-wait h2{margin:0;font-size:22px;font-weight:750;letter-spacing:-.02em}
+  .r-wait p{margin:0;max-width:400px;font-size:15.5px;line-height:1.55;color:var(--muted)}
+  .r-wait .btn{margin-top:6px}
+
+  .r-live{display:flex;flex-direction:column}
+  .r-head{display:flex;align-items:center;gap:12px}
+  .counter{display:flex;align-items:baseline;gap:7px;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.03em}
+  .counter b{font-size:38px;font-weight:800;color:#fff}
+  .counter .of{font-size:19px;font-weight:650;color:var(--dim);letter-spacing:-.01em}
+  .chap{
+    margin-left:auto;display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:999px;
+    font-size:12.5px;font-weight:700;letter-spacing:.03em;color:var(--chap);white-space:nowrap;
+    background:rgba(255,255,255,.05);background:color-mix(in srgb,var(--chap) 13%,transparent);
+    border:1px solid rgba(255,255,255,.12);border-color:color-mix(in srgb,var(--chap) 40%,transparent);
+  }
+  .chap i{width:7px;height:7px;border-radius:50%;background:var(--chap);box-shadow:0 0 8px var(--chap)}
+  .slide-title{margin:12px 0 0;font-size:clamp(23px,1.85vw,30px);font-weight:760;letter-spacing:-.025em;line-height:1.14;text-wrap:balance}
+  .kickrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:7px;min-height:20px}
+  #slideKicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .time-pill{
+    font-size:11.5px;font-weight:650;padding:3px 8px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(255,255,255,.035);color:var(--muted);font-variant-numeric:tabular-nums;
+  }
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:15px}
+  .stat{
+    min-width:0;padding:9px 11px 10px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line);
+    display:flex;flex-direction:column;gap:4px;
+  }
+  .stat-lbl{font-size:10px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .stat-val{
+    font-size:16.5px;font-weight:750;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--text);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .stat-val.dim{color:var(--muted);font-weight:600;font-size:14.5px}
+  .auto-val::before{
+    content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dim);
+    margin-right:7px;vertical-align:1px;
+  }
+  .auto-val.on{color:#6ee7b7}
+  .auto-val.on::before{background:var(--green);box-shadow:0 0 10px rgba(52,211,153,.9);animation:pulse 1.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .rule{height:1px;background:var(--line);margin:16px 0 2px}
+  .notes{display:flex;flex-direction:column}
+  .note{margin-top:13px}
+  .note-lbl{
+    margin:0;display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:800;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--accent-2);
+  }
+  .note-lbl i{width:3px;height:11px;border-radius:2px;background:currentColor;box-shadow:0 0 8px currentColor}
+  .note[data-k="tech"] .note-lbl{color:var(--violet)}
+  .note[data-k="caveat"] .note-lbl{color:var(--amber)}
+  .note[data-k="transition"] .note-lbl{color:var(--green)}
+  .note-txt{margin:5px 0 0;font-size:clamp(15.5px,1.14vw,19px);line-height:1.5;letter-spacing:-.006em;color:#ececf3;text-wrap:pretty}
+  .no-notes{margin:16px 0 0;font-size:15px;color:var(--muted)}
+
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);z-index:50;padding:10px 16px;border-radius:12px;
+    background:#16161f;border:1px solid var(--line-2);color:var(--text);font-size:13px;font-weight:600;
+    box-shadow:0 20px 50px -12px rgba(0,0,0,.8);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+    max-width:min(90vw,560px);text-align:center;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-height:820px){
+    .stage{padding:12px 20px 10px;gap:10px}
+    .side{padding:16px 22px 18px}
+    .counter b{font-size:33px}
+    .slide-title{margin-top:9px;font-size:clamp(21px,1.7vw,26px)}
+    .stats{margin-top:11px}
+    .stat{padding:7px 10px 8px}
+    .stat-val{font-size:15px}
+    .rule{margin:12px 0 0}
+    .note{margin-top:10px}
+    .btn{height:42px}
+  }
+  @media (max-width:1040px){
+    body{overflow:auto}
+    .app{height:auto;min-height:100vh}
+    .grid{grid-template-columns:minmax(0,1fr)}
+    .stage{overflow:visible;padding:16px 16px 8px}
+    .cur-wrap{container-type:normal}
+    .cur-frame{width:100%}
+    .side{border-left:0;border-top:1px solid var(--line);overflow:visible;padding:20px 18px 28px}
+    .r-wait{min-height:320px}
+  }
+  @media (max-width:560px){
+    .brand-sub,.brand-sep{display:none}
+    .keyline{display:none}
+    .stats{grid-template-columns:1fr 1fr}
+    .next-row{flex-direction:column;align-items:stretch}
+    .next-frame{width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5 14.2 9.8 21.5 12 14.2 14.2 12 21.5 9.8 14.2 2.5 12 9.8 9.8Z" fill="#fff"/></svg></span>
+      <span class="brand-name">LuminaOS 1.1</span>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <span class="brand-sub">Presenter</span>
+    </div>
+    <div class="top-right">
+      <div class="status" id="statusPill" data-state="waiting" role="status"><i class="sdot"></i><span id="statusText">Waiting for deck</span></div>
+      <button class="btn ghost" id="openDeck" type="button" title="Open the deck in another window">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>
+        Open deck
+      </button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="stage" aria-label="Slide previews and controls">
+      <div class="stage-head">
+        <span class="lbl"><i class="live-dot"></i>Now on stage</span>
+        <span class="stage-meta" id="stageMeta">No signal</span>
+      </div>
+
+      <div class="cur-wrap" id="curWrap">
+        <div class="frame cur-frame is-waiting" id="curShell">
+          <iframe id="curFrame" class="preview" title="Current slide preview" tabindex="-1" sandbox="allow-scripts" hidden></iframe>
+          <div class="frame-wait" id="curWait">
+            <svg class="wait-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/><path d="M9.5 9.2a3.5 3.5 0 0 1 5 0M7.3 7a6.8 6.8 0 0 1 9.4 0"/></svg>
+            <b>Waiting for the deck</b>
+            <span>Open the deck in another window to start the live preview.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="next-row">
+        <div class="frame next-frame" id="nextShell">
+          <iframe id="nextFrame" class="preview" title="Next slide preview" tabindex="-1" sandbox="allow-scripts" hidden></iframe>
+          <div class="frame-wait small" id="nextWait"><span id="nextWaitText">Waiting</span></div>
+        </div>
+        <div class="next-info">
+          <span class="lbl">Up next</span>
+          <b class="next-title" id="nextTitle">—</b>
+          <span class="next-kicker" id="nextKicker"></span>
+          <span class="next-slide" id="nextSlide"></span>
+        </div>
+      </div>
+
+      <div class="controls" role="group" aria-label="Presenter controls">
+        <button class="btn" id="btnPrev" type="button" disabled><kbd>←</kbd> Prev</button>
+        <button class="btn primary" id="btnNext" type="button" disabled>Next <kbd>→</kbd></button>
+        <span class="ctrl-sep" aria-hidden="true"></span>
+        <button class="btn" id="btnBlackout" type="button" disabled><kbd>B</kbd> Blackout</button>
+        <button class="btn" id="btnAuto" type="button" disabled aria-pressed="false"><kbd>P</kbd> Autoplay</button>
+        <button class="btn" id="btnNotes" type="button" disabled><kbd>N</kbd> Notes</button>
+      </div>
+      <div class="keyline">← → navigate · Space next · Shift+Space back · Home / End first / last · B blackout · P autoplay · N notes</div>
+    </section>
+
+    <aside class="side" aria-label="Slide details and speaker notes">
+      <div class="r-wait" id="waiting">
+        <div class="wait-orb" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>
+        </div>
+        <h2>Presenter is ready</h2>
+        <p id="waitMsg">Waiting for the deck — open luminaos-1.1-briefing.html (or click Open deck)</p>
+        <button class="btn primary" id="openDeckWait" type="button">Open deck</button>
+      </div>
+
+      <div class="r-live" id="live" hidden>
+        <div class="r-head">
+          <div class="counter" id="counter" aria-live="polite"><b id="curNum">1</b> <span class="of" id="counterOf">/ 15</span></div>
+          <span class="chap" id="chapChip"><i></i><span id="chapter">Basics</span></span>
+        </div>
+        <h1 class="slide-title" id="slideTitle">—</h1>
+        <div class="kickrow"><span id="slideKicker"></span><span class="time-pill" id="noteTime" hidden></span></div>
+        <div class="stats">
+          <div class="stat"><span class="stat-lbl">Elapsed</span><span class="stat-val" id="elapsed">00:00</span></div>
+          <div class="stat"><span class="stat-lbl">Fragments</span><span class="stat-val" id="frag">no fragments</span></div>
+          <div class="stat"><span class="stat-lbl">Autoplay</span><span class="stat-val auto-val" id="autoState">Off</span></div>
+        </div>
+        <div class="rule"></div>
+        <div class="notes" id="notes">
+          <section class="note" data-k="opening"><h3 class="note-lbl"><i></i>Opening</h3><p class="note-txt" id="noteOpening"></p></section>
+          <section class="note" data-k="main"><h3 class="note-lbl"><i></i>Main</h3><p class="note-txt" id="noteMain"></p></section>
+          <section class="note" data-k="tech"><h3 class="note-lbl"><i></i>Technical</h3><p class="note-txt" id="noteTech"></p></section>
+          <section class="note" data-k="caveat"><h3 class="note-lbl"><i></i>Caveat</h3><p class="note-txt" id="noteCaveat"></p></section>
+          <section class="note" data-k="transition"><h3 class="note-lbl"><i></i>Transition</h3><p class="note-txt" id="noteTransition"></p></section>
+        </div>
+        <p class="no-notes" id="noNotes" hidden>No speaker notes for this slide.</p>
+      </div>
+    </aside>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Deck file shown in the previews and opened by "Open deck". */
+  var DECK = "luminaos-1.1-briefing.html";
+
+  var STATE_KEY = "lumina-deck-state";
+  var CMD_KEY = "lumina-deck-cmd";
+  var POLL_MS = 300;
+  var LIVE_MS = 5000;
+
+  var CHAP_COLORS = { Basics: "#ff375f", Built: "#a78bfa", Desktop: "#22d3ee", Proof: "#34d399", Open: "#fbbf24", Use: "#60a5fa" };
+  var NOTE_KEYS = [
+    ["opening", "noteOpening"],
+    ["main", "noteMain"],
+    ["tech", "noteTech"],
+    ["caveat", "noteCaveat"],
+    ["transition", "noteTransition"]
+  ];
+  var CMD_BTN = { next: "btnNext", prev: "btnPrev", blackout: "btnBlackout", autoplay: "btnAuto", notes: "btnNotes" };
+
+  function $(id) { return document.getElementById(id); }
+
+  var el = {
+    statusPill: $("statusPill"), statusText: $("statusText"),
+    stageMeta: $("stageMeta"),
+    curShell: $("curShell"), curFrame: $("curFrame"), curWait: $("curWait"),
+    nextFrame: $("nextFrame"), nextWait: $("nextWait"), nextWaitText: $("nextWaitText"),
+    nextTitle: $("nextTitle"), nextKicker: $("nextKicker"), nextSlide: $("nextSlide"),
+    btnPrev: $("btnPrev"), btnNext: $("btnNext"), btnBlackout: $("btnBlackout"), btnAuto: $("btnAuto"), btnNotes: $("btnNotes"),
+    openDeck: $("openDeck"), openDeckWait: $("openDeckWait"),
+    waiting: $("waiting"), live: $("live"),
+    curNum: $("curNum"), counterOf: $("counterOf"), chapter: $("chapter"),
+    slideTitle: $("slideTitle"), slideKicker: $("slideKicker"), noteTime: $("noteTime"),
+    elapsed: $("elapsed"), frag: $("frag"), autoState: $("autoState"),
+    noNotes: $("noNotes"),
+    toast: $("toast")
+  };
+  var noteEls = {};
+  NOTE_KEYS.forEach(function (k) { noteEls[k[0]] = $(k[1]); });
+
+  var state = null;
+  var lastRaw = null;
+  var baseElapsed = 0;
+  var baseAt = 0;
+  var shownCur = 0;
+  var shownNext = 0;
+  var seq = 0;
+  var toastTimer = null;
+
+  function fmtTime(sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function toast(msg) {
+    if (!el.toast) return;
+    el.toast.textContent = msg;
+    el.toast.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.toast.classList.remove("on"); }, 2800);
+  }
+
+  function setStatus(kind, text) {
+    el.statusPill.setAttribute("data-state", kind);
+    el.statusText.textContent = text;
+  }
+
+  function setNotes(notes) {
+    var any = false;
+    NOTE_KEYS.forEach(function (k) {
+      var txt = notes && notes[k[0]] ? String(notes[k[0]]) : "";
+      var sec = noteEls[k[0]].parentNode;
+      noteEls[k[0]].textContent = txt;
+      sec.hidden = !txt;
+      if (txt) any = true;
+    });
+    el.noNotes.hidden = any;
+  }
+
+  function setFrames(slide, nextN) {
+    if (slide !== shownCur) {
+      shownCur = slide;
+      el.curFrame.src = DECK + "?embed=1#" + slide;
+      el.curFrame.hidden = false;
+      el.curWait.hidden = true;
+      el.curShell.classList.remove("is-waiting");
+    }
+    if (nextN !== shownNext) {
+      shownNext = nextN;
+      if (nextN > 0) {
+        el.nextFrame.src = DECK + "?embed=1#" + nextN;
+        el.nextFrame.hidden = false;
+        el.nextWait.hidden = true;
+      } else {
+        el.nextFrame.hidden = true;
+        el.nextWait.hidden = false;
+      }
+    }
+  }
+
+  function showWaiting() {
+    el.waiting.hidden = false;
+    el.live.hidden = true;
+    el.curFrame.hidden = true;
+    el.curWait.hidden = false;
+    el.curShell.classList.add("is-waiting");
+    el.nextFrame.hidden = true;
+    el.nextWait.hidden = false;
+    el.nextWaitText.textContent = "Waiting";
+    el.nextTitle.textContent = "—";
+    el.nextKicker.textContent = "";
+    el.nextSlide.textContent = "";
+    el.stageMeta.textContent = "No signal";
+    [el.btnPrev, el.btnNext, el.btnBlackout, el.btnAuto, el.btnNotes].forEach(function (b) { b.disabled = true; });
+    el.btnAuto.classList.remove("active");
+    el.btnAuto.setAttribute("aria-pressed", "false");
+    setStatus("waiting", "Waiting for deck");
+    document.documentElement.style.setProperty("--chap", CHAP_COLORS.Basics);
+  }
+
+  function render() {
+    if (!state) { showWaiting(); return; }
+    var s = state;
+    var total = Number(s.total) || 15;
+    var slide = Math.max(1, Math.min(total, Number(s.slide) || 1));
+    var chap = s.chapter || "Basics";
+    document.documentElement.style.setProperty("--chap", CHAP_COLORS[chap] || "#ff375f");
+
+    el.waiting.hidden = true;
+    el.live.hidden = false;
+
+    el.curNum.textContent = String(slide);
+    el.counterOf.textContent = "/ " + total;
+    el.chapter.textContent = chap;
+    el.slideTitle.textContent = s.title || "LuminaOS 1.1";
+    el.slideKicker.textContent = s.kicker || "";
+    el.slideKicker.hidden = !s.kicker;
+    var t = s.notes && s.notes.time ? String(s.notes.time) : "";
+    el.noteTime.textContent = t;
+    el.noteTime.hidden = !t;
+
+    var frags = Number(s.frags) || 0;
+    var frag = Math.max(0, Math.min(frags, Number(s.frag) || 0));
+    el.frag.textContent = frags > 0 ? ("reveal " + frag + " of " + frags) : "no fragments";
+    el.frag.classList.toggle("dim", frags === 0);
+
+    var autoOn = !!s.auto;
+    el.autoState.textContent = autoOn ? "On" : "Off";
+    el.autoState.classList.toggle("on", autoOn);
+    el.btnAuto.classList.toggle("active", autoOn);
+    el.btnAuto.setAttribute("aria-pressed", autoOn ? "true" : "false");
+
+    setNotes(s.notes);
+
+    var nextN = s.next ? Math.min(total, slide + 1) : 0;
+    if (nextN > 0) {
+      el.nextTitle.textContent = s.next.title || "LuminaOS 1.1";
+      el.nextKicker.textContent = s.next.kicker || "";
+      el.nextSlide.textContent = "Slide " + nextN + " of " + total;
+      el.nextWaitText.textContent = "Waiting";
+    } else {
+      el.nextTitle.textContent = "End of deck";
+      el.nextKicker.textContent = "That's the last slide — questions welcome.";
+      el.nextSlide.textContent = "";
+    }
+    setFrames(slide, nextN);
+
+    el.stageMeta.textContent = "Slide " + slide + " of " + total;
+    [el.btnPrev, el.btnNext, el.btnBlackout, el.btnAuto, el.btnNotes].forEach(function (b) { b.disabled = false; });
+
+    tick();
+  }
+
+  function tick() {
+    if (!state) return;
+    var sec = baseElapsed + Math.floor((Date.now() - baseAt) / 1000);
+    el.elapsed.textContent = fmtTime(sec);
+    var age = Date.now() - (Number(state.ts) || 0);
+    if (age <= LIVE_MS) setStatus("live", "Live");
+    else setStatus("idle", "Idle");
+  }
+
+  function readState() {
+    var raw = null;
+    try { raw = localStorage.getItem(STATE_KEY); } catch (e) { return; }
+    if (raw === lastRaw) return;
+    lastRaw = raw;
+    if (!raw) { state = null; render(); return; }
+    var s = null;
+    try { s = JSON.parse(raw); } catch (e) { return; }
+    if (!s || typeof s.slide !== "number") return;
+    state = s;
+    baseElapsed = Math.max(0, Number(s.elapsed) || 0);
+    baseAt = Date.now();
+    render();
+  }
+
+  function flash(btn) {
+    if (!btn) return;
+    btn.classList.remove("flash");
+    void btn.offsetWidth;
+    btn.classList.add("flash");
+    setTimeout(function () { btn.classList.remove("flash"); }, 260);
+  }
+
+  function send(cmd, n) {
+    if (!state) return false;
+    var msg = { cmd: cmd, t: Date.now(), u: ++seq };
+    if (cmd === "goto") msg.n = n;
+    try {
+      localStorage.setItem(CMD_KEY, JSON.stringify(msg));
+    } catch (e) {
+      toast("Storage is blocked — the command could not be sent.");
+      return false;
+    }
+    flash($(CMD_BTN[cmd]));
+    return true;
+  }
+
+  function openDeck() {
+    var n = state && state.slide ? state.slide : 1;
+    var target = DECK + "#" + n;
+    if (window.opener && !window.opener.closed) {
+      try { window.opener.focus(); return; } catch (e) {}
+    }
+    var w = null;
+    try { w = window.open("", "lumina-deck"); } catch (e) {}
+    if (w) {
+      var href = "";
+      try { href = String(w.location.href || ""); } catch (e) {}
+      if (href && href.indexOf(DECK) >= 0) { try { w.focus(); } catch (e) {} return; }
+      try { w.location.href = target; w.focus(); return; } catch (e) {}
+    }
+    var w2 = null;
+    try { w2 = window.open(target, "lumina-deck"); } catch (e) {}
+    if (!w2) toast("Popup blocked — open " + DECK + " manually.");
+  }
+
+  function bind(id, cmd) {
+    var b = $(id);
+    b.addEventListener("click", function (e) {
+      send(cmd);
+      if (e.detail > 0) b.blur();
+    });
+  }
+  bind("btnPrev", "prev");
+  bind("btnNext", "next");
+  bind("btnBlackout", "blackout");
+  bind("btnAuto", "autoplay");
+  bind("btnNotes", "notes");
+  el.openDeck.addEventListener("click", function (e) { openDeck(); if (e.detail > 0) el.openDeck.blur(); });
+  el.openDeckWait.addEventListener("click", function (e) { openDeck(); if (e.detail > 0) el.openDeckWait.blur(); });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target || {};
+    var tag = String(t.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select" || t.isContentEditable) return;
+    var k = e.key;
+    if ((k === " " || k === "Enter") && tag === "button") return;
+    if (k === "ArrowRight" || k === "PageDown" || (k === " " && !e.shiftKey)) { e.preventDefault(); send("next"); }
+    else if (k === "ArrowLeft" || k === "PageUp" || (k === " " && e.shiftKey)) { e.preventDefault(); send("prev"); }
+    else if (k === "Home") { e.preventDefault(); send("goto", 1); }
+    else if (k === "End") { e.preventDefault(); send("goto", Number(state && state.total) || 15); }
+    else if (k === "b" || k === "B") { if (e.repeat) return; e.preventDefault(); send("blackout"); }
+    else if (k === "p" || k === "P") { if (e.repeat) return; e.preventDefault(); send("autoplay"); }
+    else if (k === "n" || k === "N") { if (e.repeat) return; e.preventDefault(); send("notes"); }
+  });
+
+  window.addEventListener("storage", function (e) {
+    if (e.key === STATE_KEY || e.key === null) readState();
+  });
+  window.addEventListener("focus", readState);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) readState(); });
+
+  showWaiting();
+  readState();
+  setInterval(readState, POLL_MS);
+  setInterval(tick, 250);
+})();
+</script>
+</body>
+</html>

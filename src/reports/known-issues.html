@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LuminaOS 1.1 — Known Issues &amp; Limitations</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", "Segoe UI Variable Text", Arial, sans-serif;
+  font-size: 9.3pt; line-height: 1.42; color: #171a22;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  font-variant-numeric: tabular-nums;
+}
+p { margin: 0 0 2.1mm; }
+strong { font-weight: 650; color: #0f1118; }
+em { font-style: italic; }
+.mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.93em; letter-spacing: -0.01em; }
+.small { font-size: 7.8pt; color: #5b6170; }
+.muted { color: #5b6170; }
+.dim { color: #8a90a0; }
+.nowrap { white-space: nowrap; }
+h1, h2, h3, h4 { color: #0f1118; margin: 0; font-weight: 650; }
+h2.sec {
+  font-size: 15pt; letter-spacing: -0.012em; line-height: 1.15;
+  margin: 0 0 1.6mm; padding-top: 1.6mm; border-top: 1.5pt solid #171a22;
+  break-after: avoid;
+}
+h2.sec .num { color: #d92b50; font-size: 9.5pt; font-weight: 700; letter-spacing: .06em; margin-right: 2.2mm; }
+h2.sec + .lede { margin-top: 0; }
+.lede { color: #4c5262; font-size: 9.4pt; margin: 0 0 2.8mm; }
+h3 { font-size: 10pt; margin: 3.2mm 0 1.3mm; break-after: avoid; }
+h3 .tag { font-size: 7pt; font-weight: 700; letter-spacing: .06em; color: #d92b50; margin-left: 1.6mm; text-transform: uppercase; }
+h4 { font-size: 7.4pt; text-transform: uppercase; letter-spacing: .08em; color: #6a7080; margin: 2.4mm 0 1.1mm; break-after: avoid; }
+.section { break-before: page; }
+.keep { break-inside: avoid; }
+
+table { width: 100%; border-collapse: collapse; margin: 1mm 0 2.8mm; font-size: 8pt; line-height: 1.32; }
+thead { display: table-header-group; }
+th { text-align: left; font-size: 6.7pt; text-transform: uppercase; letter-spacing: .07em; color: #565c6c; font-weight: 700; padding: 1.3mm 1.5mm; border-bottom: 1.1pt solid #171a22; background: #f2f3f7; }
+td { padding: 1.15mm 1.5mm; border-bottom: 0.5pt solid #dfe2ea; vertical-align: top; }
+tr { break-inside: avoid; }
+tbody tr:nth-child(even) td { background: #fafbfc; }
+td.r, th.r { text-align: right; white-space: nowrap; }
+td.c, th.c { text-align: center; }
+table.compact { font-size: 7.3pt; line-height: 1.28; margin-bottom: 2.2mm; }
+table.compact td { padding: 0.78mm 1.3mm; }
+table.compact th { padding: 1.0mm 1.3mm; font-size: 6.3pt; }
+table.kv { font-size: 8.2pt; }
+table.kv td:first-child { width: 34mm; color: #565c6c; font-weight: 600; }
+table.kv tbody tr:nth-child(even) td { background: transparent; }
+table.kv td { border-bottom: 0.5pt solid #e6e8ee; }
+table.kv td.k { width: 34mm; color: #565c6c; font-weight: 600; }
+table.kv4 td.k { width: 22mm; color: #565c6c; font-weight: 600; }
+table.kv4 td { border-bottom: 0.5pt solid #e6e8ee; }
+table.kv4 tbody tr:nth-child(even) td { background: transparent; }
+
+.badge { display: inline-block; font-size: 6.3pt; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 0.3mm 1.2mm; border-radius: 1.1mm; white-space: nowrap; line-height: 1.35; }
+.b-ok { background: #e2f3ea; color: #12603b; }
+.b-pend { background: #fdf0d2; color: #855600; }
+.b-fail { background: #fbe7e5; color: #9e2119; }
+.b-src { background: #eceef3; color: #4b5161; }
+.b-rt { background: #e5effa; color: #1a568f; }
+.b-branch { background: #edeafb; color: #4b38b8; }
+.b-iso { background: #fdebed; color: #ad1f40; }
+.b-neutral { background: #eceef3; color: #4b5161; }
+
+.callout { border: 0.6pt solid #dfe2ea; border-left: 2.2pt solid #d92b50; background: #fbfbfc; padding: 2.1mm 2.8mm; margin: 1.8mm 0 2.8mm; break-inside: avoid; font-size: 8.4pt; line-height: 1.4; }
+.callout.warn { border-left-color: #c4860f; background: #fffaf0; }
+.callout.good { border-left-color: #1b8555; background: #f3faf6; }
+.callout.info { border-left-color: #2a6aa8; background: #f4f8fc; }
+.callout .t { font-weight: 700; font-size: 6.9pt; text-transform: uppercase; letter-spacing: .08em; color: #5b6170; display: block; margin-bottom: 0.7mm; }
+.callout p:last-child { margin-bottom: 0; }
+
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4mm; margin: 2.2mm 0 3.2mm; }
+.kpi { border: 0.6pt solid #dfe2ea; border-top: 2pt solid #d92b50; padding: 2.4mm 2.8mm 2.2mm; background: #fff; break-inside: avoid; }
+.kpi .v { font-size: 18.5pt; font-weight: 700; letter-spacing: -0.025em; line-height: 1.02; color: #0f1118; }
+.kpi .v small { font-size: 9.5pt; font-weight: 600; color: #5b6170; letter-spacing: 0; }
+.kpi .l { font-size: 7.5pt; color: #4c5262; margin-top: 1mm; line-height: 1.32; }
+
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.cols2.g3 { gap: 3.5mm; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3.4mm; }
+.cols4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.6mm; }
+.gap-s { margin-bottom: 2mm; }
+
+ul.tight { margin: 0 0 2mm; padding-left: 4mm; }
+ul.tight li { margin: 0 0 0.85mm; }
+ul.tight li::marker { color: #d92b50; }
+ol.tight { margin: 0 0 2mm; padding-left: 4.6mm; }
+ol.tight li { margin: 0 0 0.85mm; }
+ul.plain { list-style: none; margin: 0; padding: 0; }
+ul.plain li { margin: 0 0 1mm; }
+
+.card { border: 0.6pt solid #dfe2ea; background: #fff; padding: 2.4mm 2.8mm; break-inside: avoid; }
+.card h4 { margin-top: 0; }
+.card p:last-child, .card ul:last-child { margin-bottom: 0; }
+.card.accent { border-top: 2pt solid #d92b50; }
+.card.good { border-top: 2pt solid #1b8555; }
+.card.warn { border-top: 2pt solid #c4860f; }
+.card.info { border-top: 2pt solid #2a6aa8; }
+
+.pill { display: inline-block; font-size: 7pt; font-weight: 600; padding: 0.5mm 1.8mm; border-radius: 3mm; background: #f0f1f5; color: #3d4352; margin: 0 1mm 1mm 0; }
+.pill.red { background: #fdebed; color: #ad1f40; }
+.pill.amber { background: #fdf0d2; color: #855600; }
+.pill.green { background: #e2f3ea; color: #12603b; }
+.pill.blue { background: #e5effa; color: #1a568f; }
+.pill.violet { background: #edeafb; color: #4b38b8; }
+
+/* cover */
+.cover { page: cover; height: 296mm; overflow: hidden; position: relative; background: #09090f; color: #f5f5f8; padding: 24mm 20mm 18mm; }
+.cover .glow { position: absolute; border-radius: 50%; }
+.cover .g1 { width: 170mm; height: 170mm; right: -55mm; top: -55mm; background: radial-gradient(circle, rgba(255,55,95,.46) 0%, rgba(255,55,95,0) 68%); }
+.cover .g2 { width: 150mm; height: 150mm; left: -50mm; bottom: 8mm; background: radial-gradient(circle, rgba(34,211,238,.20) 0%, rgba(34,211,238,0) 68%); }
+.cover .g3 { width: 130mm; height: 130mm; right: 10mm; bottom: -40mm; background: radial-gradient(circle, rgba(167,139,250,.24) 0%, rgba(167,139,250,0) 68%); }
+.cover .inner { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; }
+.cover .top { display: flex; justify-content: space-between; align-items: baseline; font-size: 7.6pt; letter-spacing: .16em; text-transform: uppercase; color: #b9bac8; }
+.cover .top b { color: #ff6b8e; font-weight: 700; }
+.cover .mid { margin-top: 34mm; }
+.cover .kicker { font-size: 9pt; letter-spacing: .18em; text-transform: uppercase; color: #ff6b8e; font-weight: 700; margin-bottom: 4mm; }
+.cover h1 { color: #fff; font-size: 46pt; line-height: 0.98; letter-spacing: -0.035em; font-weight: 700; margin: 0 0 3mm; }
+.cover h1 span { color: #ff375f; }
+.cover .sub { font-size: 21pt; font-weight: 300; color: #e6e6ee; letter-spacing: -0.01em; margin-bottom: 5mm; }
+.cover .tag { font-size: 10.5pt; color: #b9bac8; max-width: 130mm; line-height: 1.45; }
+.cover .meta { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2.2mm 8mm; border-top: 0.6pt solid rgba(255,255,255,.18); padding-top: 4.5mm; }
+.cover .meta .k { font-size: 6.8pt; letter-spacing: .12em; text-transform: uppercase; color: #8f90a4; margin-bottom: 0.5mm; }
+.cover .meta .v { font-size: 9pt; color: #f0f0f5; line-height: 1.35; }
+.cover .meta .v.mono { font-size: 8pt; word-break: break-all; }
+.cover .foot { margin-top: 4.5mm; display: flex; justify-content: space-between; align-items: center; font-size: 7.4pt; color: #8f90a4; }
+.cover .chip { display: inline-block; border: 0.6pt solid rgba(255,255,255,.28); border-radius: 3mm; padding: 0.9mm 2.6mm; font-size: 6.4pt; letter-spacing: .05em; text-transform: uppercase; color: #f0f0f5; white-space: nowrap; }
+.cover .chip.red { border-color: rgba(255,55,95,.7); color: #ff8fa8; }
+
+/* TOC */
+.toc { margin: 0 0 3mm; }
+.toc ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 7mm; }
+.toc li { display: flex; align-items: baseline; gap: 1.6mm; font-size: 8.4pt; padding: 0.75mm 0; border-bottom: 0.4pt dotted #cfd3dc; break-inside: avoid; }
+.toc .n { color: #d92b50; font-weight: 700; font-size: 7.4pt; width: 5.5mm; flex: none; }
+.toc .t { flex: 1; }
+.toc .p { color: #565c6c; font-weight: 600; font-size: 7.8pt; }
+
+/* stack diagram */
+.stack { display: flex; flex-direction: column; gap: 1.6mm; margin: 1.6mm 0 3mm; }
+.layer { display: grid; grid-template-columns: 34mm 1fr; gap: 3mm; align-items: center; border: 0.6pt solid #dfe2ea; border-left: 3pt solid #d92b50; padding: 2.2mm 3mm; background: #fff; break-inside: avoid; }
+.layer .ln { font-size: 7pt; text-transform: uppercase; letter-spacing: .09em; font-weight: 700; color: #565c6c; }
+.layer .ln b { display: block; font-size: 9.4pt; letter-spacing: 0; text-transform: none; color: #0f1118; margin-top: 0.4mm; }
+.layer .ld { font-size: 8.2pt; color: #2a2e3a; line-height: 1.38; }
+.layer.l1 { border-left-color: #ff375f; }
+.layer.l2 { border-left-color: #a78bfa; }
+.layer.l3 { border-left-color: #22b8d4; }
+.layer.l4 { border-left-color: #1b8555; }
+.layer.l5 { border-left-color: #c4860f; }
+
+/* pipeline */
+.pipe { display: grid; grid-template-columns: 1fr 5mm 1fr 5mm 1fr 5mm 1fr; align-items: stretch; margin: 1.8mm 0 3mm; }
+.pipe .node { border: 0.6pt solid #dfe2ea; border-top: 2pt solid #d92b50; padding: 2.4mm 2.6mm; background: #fff; break-inside: avoid; }
+.pipe .node .k { font-size: 6.6pt; text-transform: uppercase; letter-spacing: .09em; color: #6a7080; font-weight: 700; }
+.pipe .node .t { font-size: 9.6pt; font-weight: 700; margin: 0.6mm 0 0.8mm; }
+.pipe .node .d { font-size: 7.4pt; color: #4c5262; line-height: 1.32; }
+.pipe .arrow { display: flex; align-items: center; justify-content: center; color: #d92b50; font-size: 12pt; font-weight: 700; }
+
+/* speaker notes */
+.note { break-inside: avoid; border: 0.6pt solid #dfe2ea; border-left: 2.4pt solid #d92b50; background: #fff; padding: 2.2mm 2.8mm 2.0mm; margin: 0 0 2.5mm; }
+.note .nh { display: flex; align-items: baseline; gap: 2.2mm; border-bottom: 0.5pt solid #e6e8ee; padding-bottom: 1.1mm; margin-bottom: 1.1mm; }
+.note .nh .n { font-size: 12pt; font-weight: 700; color: #d92b50; letter-spacing: -0.02em; min-width: 7mm; }
+.note .nh .t { font-size: 10.2pt; font-weight: 650; flex: 1; }
+.note .nh .k { font-size: 6.6pt; text-transform: uppercase; letter-spacing: .08em; color: #6a7080; font-weight: 700; }
+.note .nh .time { font-size: 8pt; font-weight: 700; color: #0f1118; background: #f0f1f5; border-radius: 2.4mm; padding: 0.4mm 2mm; white-space: nowrap; }
+.note .row { display: grid; grid-template-columns: 16.5mm 1fr; gap: 2mm; margin-top: 0.9mm; }
+.note .lab { font-size: 6.5pt; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: #6a7080; padding-top: 0.55mm; }
+.note .row p { margin: 0; font-size: 8.9pt; line-height: 1.38; }
+.note .row.cav .lab { color: #9a6400; }
+.note .row.trn .lab { color: #1a568f; }
+.note .row.trn p { color: #3d4352; font-style: italic; }
+
+/* exec summary */
+.exec h1 { font-size: 23pt; letter-spacing: -0.025em; line-height: 1.08; margin: 0 0 1.6mm; }
+.exec .sub { font-size: 10.2pt; color: #3d4352; margin: 0 0 3mm; max-width: 170mm; }
+.exec .verdict { display: flex; gap: 3mm; align-items: center; border: 0.6pt solid #dfe2ea; border-left: 3pt solid #c4860f; background: #fffaf0; padding: 2.4mm 3mm; margin: 0 0 3mm; }
+.exec .verdict .vt { font-size: 7pt; text-transform: uppercase; letter-spacing: .09em; font-weight: 700; color: #855600; white-space: nowrap; }
+.exec .verdict .vb { font-size: 8.8pt; line-height: 1.38; }
+.exec .kpi { border-top-color: #d92b50; padding: 2.6mm 3mm 2.4mm; }
+.exec .kpi .v { font-size: 22pt; }
+.exec .kpi .l { font-size: 7.8pt; }
+.exec h3 { font-size: 9.6pt; margin: 0 0 1.4mm; padding-bottom: 0.9mm; border-bottom: 1pt solid #171a22; }
+.exec ul.tight li { font-size: 8.5pt; line-height: 1.36; margin-bottom: 0.75mm; }
+.exec .next { border: 0.6pt solid #dfe2ea; border-top: 2pt solid #d92b50; background: #fff; padding: 2.4mm 2.8mm; margin-top: 2.6mm; }
+.exec .next .big { font-size: 10.5pt; font-weight: 700; margin-bottom: 0.8mm; }
+.exec .src { margin-top: 2.6mm; padding-top: 1.6mm; border-top: 0.5pt solid #dfe2ea; font-size: 7.1pt; color: #6a7080; line-height: 1.35; }
+
+@page {
+  size: A4;
+  margin: 18mm 15mm 16mm 15mm;
+  @top-left { content: "LuminaOS 1.1 — Known Issues & Limitations"; font: 600 6.9pt "Segoe UI", sans-serif; letter-spacing: .09em; text-transform: uppercase; color: #7a8090; vertical-align: bottom; padding-bottom: 2.2mm; }
+  @top-right { content: "26 December 2026"; font: 500 6.9pt "Segoe UI", sans-serif; letter-spacing: .04em; color: #7a8090; vertical-align: bottom; padding-bottom: 2.2mm; }
+  @bottom-left { content: "ISO 795b7ae8…0993 · 2,653,388,800 bytes · 2,069 packages · 65 apps"; font: 500 6.6pt "Segoe UI", sans-serif; color: #8a90a0; vertical-align: top; padding-top: 2.4mm; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 600 6.9pt "Segoe UI", sans-serif; color: #565c6c; vertical-align: top; padding-top: 2.4mm; }
+}
+
+.ki-head { border-top: 1.5pt solid #171a22; padding-top: 2mm; margin-bottom: 2.2mm; }
+.ki-head .k { font-size: 7.4pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #d92b50; }
+.ki-head h1 { font-size: 23pt; letter-spacing: -0.025em; line-height: 1.08; margin: 1mm 0 1.4mm; }
+.ki-head .sub { font-size: 9.6pt; color: #3d4352; max-width: 170mm; }
+.verdict { display: flex; gap: 3mm; align-items: center; border: 0.6pt solid #dfe2ea; border-left: 3pt solid #c4860f; background: #fffaf0; padding: 2.0mm 3mm; margin: 0 0 2.4mm; }
+.verdict .vt { font-size: 7pt; text-transform: uppercase; letter-spacing: .09em; font-weight: 700; color: #855600; white-space: nowrap; }
+.verdict .vb { font-size: 8.6pt; line-height: 1.38; }
+.lim { border: 0.6pt solid #dfe2ea; border-left: 2.4pt solid #d92b50; background: #fff; padding: 2.3mm 2.8mm; break-inside: avoid; margin-bottom: 2.4mm; }
+.lim h4 { margin: 0 0 1mm; font-size: 8.4pt; text-transform: none; letter-spacing: 0; color: #0f1118; }
+.lim p { font-size: 8.2pt; line-height: 1.4; margin: 0; }
+.lim.warn { border-left-color: #c4860f; }
+.lim.info { border-left-color: #2a6aa8; }
+</style>
+</head>
+<body>
+
+<div class="ki-head">
+  <div class="k">LuminaOS 1.1 · Release briefing companion</div>
+  <h1>Known Issues &amp; Limitations</h1>
+  <div class="sub">The honest register: what is wrong in the shipped 1.1 ISO, what is fixed on branch 1.1.1 but not yet shipped, which checks are pending, and what has never been tested.</div>
+</div>
+<div class="verdict"><span class="vt">Verdict</span><span class="vb"><b>NOT READY FOR STABLE</b> — 69 of 71 gate checks evidenced (97.18%), 0 failed, 2 pending on real hardware. The shipped 1.1 ISO has one functional defect (Task Manager Processes page blank) plus two minor log issues; all are fixed on branch 1.1.1, none are in the ISO.</span></div>
+
+<h2 class="sec"><span class="num">01</span>Defect register — 6 findings</h2>
+<p class="lede">Findings from the static and runtime deep tests, with the branch-1.1.1 commit that addresses each one. The eighth commit on the branch, <span class="mono">a56ac72</span>, updates release test assertions for the final ISO docs and is not a defect fix.</p>
+<table class="compact">
+<colgroup><col style="width:6mm"><col style="width:56mm"><col style="width:27mm"><col style="width:25mm"><col style="width:66mm"></colgroup>
+<thead><tr>
+<th class="r">#</th>
+<th class="">Finding (deep test)</th>
+<th class="">Category</th>
+<th class="">Commit(s)</th>
+<th class="">Status</th>
+</tr></thead><tbody>
+<tr>
+<td class="r">1</td>
+<td class=""><b>Task Manager → Processes page blank</b></td>
+<td class="">Functional defect</td>
+<td class=""><span class="mono">a3356de</span></td>
+<td class="">Fixed on branch 1.1.1 — still present in the shipped 1.1 ISO</td>
+</tr>
+<tr>
+<td class="r">2</td>
+<td class=""><b>About 72 UI strings not translated to Urdu</b></td>
+<td class="">Localisation</td>
+<td class=""><span class="mono">5e6d425</span></td>
+<td class="">Fixed on branch 1.1.1 — not in the 1.1 ISO</td>
+</tr>
+<tr>
+<td class="r">3</td>
+<td class=""><b>Some failures silently ignored (6 backend sites)</b></td>
+<td class="">Reliability</td>
+<td class=""><span class="mono">24f6ca4</span></td>
+<td class="">Fixed on branch 1.1.1 — not in the 1.1 ISO</td>
+</tr>
+<tr>
+<td class="r">4</td>
+<td class=""><b>Kali Terminal wrote sudo errors to the log (+ greeter CRITICAL line)</b></td>
+<td class="">Permissions / logging</td>
+<td class=""><span class="mono">07465fc</span></td>
+<td class="">Fixed on branch 1.1.1 — not in the 1.1 ISO</td>
+</tr>
+<tr>
+<td class="r">5</td>
+<td class=""><b>Widget cards looked like one block in the light theme</b></td>
+<td class="">Visual</td>
+<td class=""><span class="mono">535681f · 4fd59e6</span></td>
+<td class="">Fixed on branch 1.1.1 — not in the 1.1 ISO</td>
+</tr>
+<tr>
+<td class="r">6</td>
+<td class=""><b>This PC and Trash icons looked plain</b></td>
+<td class="">Visual</td>
+<td class=""><span class="mono">e630481</span></td>
+<td class="">Redesigned on branch 1.1.1 — not in the 1.1 ISO</td>
+</tr>
+</tbody></table>
+<div class="callout warn"><span class="t">Status of every fix</span>A fix in the source branch is not a verified release fix. Branch 1.1.1 is at <span class="mono">4fd59e6</span> (8 commits); master is the release state at <span class="mono">09c92d1</span>; docs commit <span class="mono">edaf574</span> lists all 8. None of them are inside ISO 795b7ae8 (git revision 226bf53). Shipping them needs a new build (~2 h) and a re-test (~2.5 h).</div>
+
+<h2 class="sec"><span class="num">02</span>Known issues in the shipped 1.1 ISO</h2>
+<table class="compact">
+<colgroup><col style="width:36mm"><col style="width:86mm"><col style="width:22mm"><col style="width:36mm"></colgroup>
+<thead><tr>
+<th class="">Issue in the shipped 1.1 ISO</th>
+<th class="">Detail</th>
+<th class="">Fixed on 1.1.1</th>
+<th class="">In 1.1 ISO?</th>
+</tr></thead><tbody>
+<tr>
+<td class=""><b>Task Manager → Processes page is blank</b></td>
+<td class="">The row renderer inside <span class="mono">R.proc</span> in <span class="mono">src/ui/apps/taskmgr.html</span> was named <span class="mono">tr</span>, shadowing the <span class="mono">tr()</span> translation helper, so every poll threw a TypeError and no process rows rendered.</td>
+<td class=""><span class="mono">a3356de</span></td>
+<td class=""><span class="badge b-iso">Yes</span></td>
+</tr>
+<tr>
+<td class=""><b>Kali Terminal first-run sudo journal noise</b></td>
+<td class=""><span class="mono">lumina-terminal --kali</span> ran sudo without a TTY to install <span class="mono">/usr/local/bin/kali-tools</span>, adding <span class="mono">pam_unix(sudo:auth)</span> error lines to the journal on first launch (6 new err lines).</td>
+<td class=""><span class="mono">07465fc</span></td>
+<td class=""><span class="badge b-iso">Yes</span></td>
+</tr>
+<tr>
+<td class=""><b>Greeter CRITICAL log line</b></td>
+<td class="">A misplaced <span class="mono">lightdm_greeter_set_resettable()</span> call in <span class="mono">system/usr/libexec/lumina/lumina-greeter.py</span> logged a CRITICAL on every greeter start.</td>
+<td class=""><span class="mono">07465fc</span></td>
+<td class=""><span class="badge b-iso">Yes</span></td>
+</tr>
+</tbody></table>
+
+<h2 class="sec"><span class="num">03</span>Observations from the deep test — not defects</h2>
+<ul class="tight">
+  <li><b>Live Settings → Sound page logged a WebKit internal error (minor).</b> Pass B: the page opened (2.4 s) and rendered, but <span class="mono">app-settings.log</span> gained two “WebKit encountered an internal error” lines, so the harness marked the page FAIL. Not reproduced on the installed system (28/28).</li>
+  <li><b>The 2 GB live session is slow and can freeze after a long app sweep.</b> It is 5–10× slower than the installed system (built-in apps 2–46 s vs 0.6–3 s; heavy apps 20–60 s). After 64 apps in one boot (pass A) the shell froze at app 65 (Wireshark); a fresh boot (pass B) works. The live root is a tmpfs overlay with no swap — a live-session limit on 2 GB, not an app crash.</li>
+  <li><b>Idle lock starts a new session on unlock — investigated; lock path works.</b> The 20:33:20 UTC event in LUMI-63 was a session exit after a cancelled Calamares polkit prompt, not an idle lock; the suspend/resume lock returned to the existing session 2.</li>
+</ul>
+
+<div class="section">
+<h2 class="sec"><span class="num">04</span>Pending gate checks — 2</h2>
+<p class="lede">These are the only two checks without evidence. They are not failures: pending means the evidence does not exist yet, and both need real hardware.</p>
+<table class="compact">
+<colgroup><col style="width:11mm"><col style="width:36mm"><col style="width:72mm"><col style="width:61mm"></colgroup>
+<thead><tr>
+<th class="">ID</th>
+<th class="">Requirement</th>
+<th class="">Why it is pending</th>
+<th class="">What would close it</th>
+</tr></thead><tbody>
+<tr>
+<td class=""><b class="mono">A-08</b></td>
+<td class=""><b>Physical installation verified</b></td>
+<td class="">Requires physical hardware test — the install has only been exercised in VirtualBox (BIOS, 20 GB VDI).</td>
+<td class="">Install the ISO on a physical PC and record the log/screenshot with iso_sha256.</td>
+</tr>
+<tr>
+<td class=""><b class="mono">C-11</b></td>
+<td class=""><b>Battery behavior tested</b></td>
+<td class="">Pending physical laptop test — the VM has no battery; battery/AC events and backlight keys are untested.</td>
+<td class="">Measure battery drain and AC behaviour on a laptop with evidence.</td>
+</tr>
+</tbody></table>
+
+<h2 class="sec"><span class="num">05</span>Untested hardware areas</h2>
+<p class="lede">Never exercised on real hardware — the VirtualBox VM has no touchpad (only a tablet/mouse), no cpufreq driver and no hardware backlight.</p>
+<div style="margin-bottom:2mm"><span class="pill red">Physical graphics</span><span class="pill red">Wi-Fi</span><span class="pill red">Audio</span><span class="pill red">Bluetooth</span><span class="pill red">Multi-display</span><span class="pill red">USB peripherals</span><span class="pill red">Battery / AC events</span><span class="pill red">Backlight keys</span><span class="pill red">Suspend / hibernate on a real laptop</span><span class="pill red">Touchpad gestures</span><span class="pill red">Printers / scanners</span><span class="pill red">Secure Boot</span></div>
+<p class="small"><b>Firmware not shipped</b> (install from Debian non-free-firmware if a device needs it): firmware-qcom-soc (~305 MB installed, ARM laptops), firmware-nvidia-tesla-535-gsp (server GPUs), firmware-b43-installer (needs network during install), printer/scanner firmware and TV-capture firmware. Shipped firmware includes firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-sof-signed, firmware-intel-graphics/sound/misc, firmware-mediatek, firmware-cirrus, firmware-nvidia-gsp, intel-microcode and amd64-microcode.</p>
+
+<h2 class="sec"><span class="num">06</span>Source-evidenced only — runtime verification pending (29)</h2>
+<p class="lede">These checks pass from the repository tree but have no runtime record on the final ISO. With the 2 pending checks above, the gate reports 31 runtimePending.</p>
+<div style="margin-bottom:2mm"><span class="pill">A-02 Build manifest recorded</span><span class="pill">A-03 Release artifacts authenticated</span><span class="pill">A-11 Live-session defaults absent from installed system</span><span class="pill">A-12 Correct personal account created</span><span class="pill">B-02 Sensitive system operations appropriately authorized</span><span class="pill">B-04 Session isolation reviewed</span><span class="pill">B-05 WebKit security configuration verified</span><span class="pill">B-06 Login protection verified</span><span class="pill">B-07 Screen locking verified</span><span class="pill">B-08 Installed credentials protected</span><span class="pill">B-10 Security update delivery established</span><span class="pill">C-04 Independent measurement corroborates results</span><span class="pill">C-09 Wallpaper memory evaluated</span><span class="pill">D-01 Application failure handling verified</span><span class="pill">D-02 Shell recovery tested</span><span class="pill">D-03 Settings recovery tested</span><span class="pill">D-04 Unsaved document recovery tested</span><span class="pill">D-05 Interrupted file operation behavior tested</span><span class="pill">D-06 Low storage tested</span><span class="pill">D-10 Safe graphics tested</span><span class="pill">D-11 Minimal desktop tested</span><span class="pill">E-01 Desktop packages versioned</span><span class="pill">E-04 Failed update recovery tested</span><span class="pill">E-08 Backup restoration verified</span><span class="pill">E-09 Software inventory recorded</span><span class="pill">F-01 No misleading placeholder features</span><span class="pill">F-03 Files operations reliable</span><span class="pill">F-06 Task Manager accurately reports supported statistics</span><span class="pill">F-07 Accessibility basics verified</span></div>
+<p class="small"><b>LuminaBench families still pending:</b> BootBench, LoginBench, LaunchBench, FrameBench, SearchBench, StoreBench, RecoveryBench, BatteryBench, SuspendBench, StabilityBench — reported Pending until measured on a declared reference machine.</p>
+
+<h2 class="sec"><span class="num">07</span>Not exercised on the final ISO, not signed, not reproducible</h2>
+<div style="margin-bottom:1.6mm"><span class="pill amber">LUKS</span><span class="pill amber">btrfs snapshots</span><span class="pill amber">Orca screen reader</span><span class="pill amber">Waydroid</span><span class="pill amber">CUPS printing</span><span class="pill amber">Bluetooth pairing</span><span class="pill amber">Audio output switching</span><span class="pill amber">User creation</span><span class="pill amber">Wine</span><span class="pill amber">Daily-driver application launch flows</span></div>
+<ul class="tight">
+  <li><b>No GPG-signed ISO.</b> A-03 records that signing/verification tooling exists but no signed ISO has been built; there is no detached <span class="mono">.iso.asc</span>. Checksums prove file consistency, not who built it.</li>
+  <li><b>Reproducible builds are not verified.</b> Manifests record source revision, build time and SBOM for comparison only.</li>
+  <li><b>Endurance milestones 8 h / 24 h / 72 h were not reached.</b> Only the 2 h run exists (see §08).</li>
+  <li><b>Physical hardware performance is not measured.</b> Every performance number is from VirtualBox with software rendering (llvmpipe).</li>
+</ul>
+</div>
+
+<div class="section">
+<h2 class="sec"><span class="num">08</span>Honest limitations</h2>
+<p class="lede">The caveats that matter most when reading the numbers — stated plainly so they are not lost behind the headline figures.</p>
+<div class="lim warn">
+  <h4>VM numbers, not hardware numbers</h4>
+  <p>Every performance figure was measured on the installed 1.1 system in VirtualBox 7.2.22 — 2 vCPU, 2048 MB RAM, VBoxSVGA 128 MB, llvmpipe software rendering, 1024×768 — on an Intel Core i7-7500U host. Physical hardware performance has not been measured. The 1.0 baseline ran live from the ISO (tmpfs overlay) while 1.1 ran from an installed ext4 disk, so FileBench is not like-for-like, and the 1.0 PSS probe under-counted WebKit processes.</p>
+</div>
+<div class="lim warn">
+  <h4>2 h endurance is not proof of no leak</h4>
+  <p>The run lasted 2 h with 241 samples every 30 s. The quiet window (18:00–19:14Z, 149 samples) shows memory oscillating in a band — 914.2 → 983.2 MiB, min 905.7, max 987.2, median 951.3 — with no monotonic climb, and processes 140–144, FDs 4,480–4,640. The tool’s verdict is “observed”; it never certifies a pass automatically. The early window included the performance suite and UX probes (memory max 1,681.2 MiB, CPU max 91.44%), background network was 0 bytes per sample except while a leftover Firefox window was open (max 37.9 MB), and the 8 h / 24 h / 72 h milestones were not reached. Two hours shows no leak appeared in this run — not that none exists.</p>
+</div>
+<div class="lim warn">
+  <h4>The 1.1 ISO lacks the 1.1.1 fixes</h4>
+  <p>All 8 commits on branch 1.1.1 (head 4fd59e6) are post-ISO: the Task Manager Processes page fix (a3356de), ~72 Urdu strings and accessibility/UI error handling (5e6d425), swallowed backend errors (24f6ca4), Kali Terminal sudo noise and the greeter CRITICAL line (07465fc), widget cards (535681f, 4fd59e6), desktop icons (e630481), and release test assertions (a56ac72). The shipped ISO 795b7ae8 (git revision 226bf53) still has the blank Processes page. Shipping them needs a rebuild (~2 h) and a re-test (~2.5 h).</p>
+</div>
+<div class="lim info">
+  <h4>Offline scope</h4>
+  <p>The operating-system install is offline: Calamares completed 37/37 jobs in 14 min 29 s with the VM network adapter removed (only <span class="mono">lo</span>, no route), and the installed system booted with no network. Store and updates need a connection to fetch new packages; the offline case covered is the archived previous release (E-06). Offline, Update Centre returns gracefully (ok true, count 0, 2.79 s) and Store serves the local catalogue — it cannot install new packages.</p>
+</div>
+<div class="lim info">
+  <h4>Memory footprint grew</h4>
+  <p>Idle RAM use is 72.8% on 1.1 vs 57.2% on 1.0 (1,436.5 MiB of 1,973.6 MiB; 537.2 MiB available), with 315 MiB swapped on the 2 GB VM. Lumina PSS is 1,136.7 MiB across 23 processes (shell + WebKit). The low-memory test survived with 196.7 MiB free and no OOM lines, but 1.1 keeps a bigger cache and leans on swap on a 2 GB machine.</p>
+</div>
+<div class="lim info">
+  <h4>Evidence coverage is not readiness</h4>
+  <p>69 of 71 checks evidenced (97.18%), 0 failed, 2 pending — the gate verdict is NOT READY FOR STABLE. 28 checks are runtime-evidenced, 41 are source-evidenced (29 of them still runtimePending), and 2 have no evidence level. Source evidence is not a runtime pass.</p>
+</div>
+<div class="lim">
+  <h4>Security and architecture limits</h4>
+  <p>Native X11/GTK apps are not sandboxed and per-app camera/mic permissions are not enforceable; Wayland is not implemented (X11 + XRender compositing is the supported path); Secure Boot is not claimed as tested; Android (Waydroid) is experimental; Wine is best-effort; AI Assistant needs a user-supplied key; full-screen magnification is partial; native GTK/X11 apps stay English; and the API token bootstrap is not a local-process boundary — any same-user process (or a forged same-origin header) can fetch the session token.</p>
+</div>
+<div class="lim">
+  <h4>Live-session limits</h4>
+  <p>The 2 GB live session is 5–10× slower than the installed system and froze after 64 apps in one boot (pass A); a fresh boot (pass B) works. The live Sound page logged a WebKit internal error once (installed: 28/28). The live run needed two passes to cover all 65 apps and the Settings pages.</p>
+</div>
+<div class="callout good"><span class="t">What would change the verdict</span>Ship 1.1.1 (rebuild ~2 h + re-test ~2.5 h); validate A-08 (physical install) and C-11 (battery) on real hardware; run the 8 h / 24 h / 72 h endurance milestones; sign the ISO; and clear the 29 source-only checks with runtime evidence on the final image.</div>
+</div>
+
+</body>
+</html>

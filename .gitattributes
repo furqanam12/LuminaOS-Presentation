@@ -1,0 +1,15 @@
+* text=auto eol=lf
+
+# binary deliverables
+*.pptx binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary
+
+# the evidence pack is hashed by manifest.sha256 — store it byte-for-byte
+presentation/evidence-pack/** -text
+
+# built artifacts (sources live in src/)
+presentation/*.html linguist-generated=true

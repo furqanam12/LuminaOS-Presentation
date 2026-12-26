@@ -1,0 +1,20 @@
+{
+  "name": "luminaos-presentation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive 15-slide briefing deck, 40-slide master deck, presenter window, reading edition, PDF/PPTX exports, reports and evidence pack for LuminaOS 1.1.",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "data": "cd src/deck && node gen-data.mjs",
+    "build": "cd src/deck && node build.mjs",
+    "verify": "node tools/verify-deck.mjs src/deck/deck.html build/renders --notes 3",
+    "pdf": "node tools/pdf.mjs",
+    "shots": "node tools/shot.mjs build/shots",
+    "pptx": "python tools/build_pptx.py",
+    "master": "cd src/master && node make-master.mjs && node build.mjs",
+    "reports": "cd src/reports && python build_reports.py && node render.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

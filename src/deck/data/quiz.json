@@ -1,0 +1,22 @@
+[
+ [
+  "How many gate checks passed — and how many are pending?",
+  "71 checks: 69 evidenced, 2 pending (A-08 install, C-11 battery), 0 failed — 97.18% evidence coverage."
+ ],
+ [
+  "Which functional defect did the deep test catch?",
+  "Task Manager's Processes page went blank — a tr shadowing bug, fixed in commit a3356de on branch 1.1.1."
+ ],
+ [
+  "How big is the ISO and how many packages ride inside?",
+  "2.65 GB with 2,069 packages (Debian 13 plus LuminaOS)."
+ ],
+ [
+  "Are the 1.1.1 fixes inside the ISO you ship?",
+  "No — they sit on branch 1.1.1; shipping them needs a ~2 h build and a ~2.5 h re-test."
+ ],
+ [
+  "What does a friend need to try LuminaOS?",
+  "Only the ISO file — in VirtualBox: Debian 64-bit, 4 GB RAM, 20 GB disk."
+ ]
+]

@@ -1,0 +1,780 @@
+{
+  "format": "luminaos-evidence-pack",
+  "version": 1,
+  "release": "LuminaOS 1.1",
+  "generated": "2026-12-26T14:47:34Z",
+  "iso": {
+    "file": "LuminaOS-1.1-amd64.iso",
+    "bytes": 2653388800,
+    "sha256": "795b7ae8a3d0d2522d0d298500c66be047e2dddc68dc1acc414f4c3bf8160993",
+    "gitRevision": "226bf53",
+    "gitRevisionFull": "226bf531f3c5fbeed9d32e916b1178b696ef0e1c",
+    "built": "2026-12-25T21:33:18+05:00"
+  },
+  "sourceRoot": "E:\\LuminaOS\\Source\\LuminaOS-1.1-tree\\release\\evidence",
+  "statusLegend": {
+    "evidenced": "Value is present in a file under release/evidence (sourceFile is relative to release/evidence).",
+    "pending": "Gate check with no evidence yet; requires physical hardware.",
+    "reported": "Value is not directly stated in release/evidence (it comes from deck data, the deep-test report, repo docs, or is derived); sourceNote or limitations names the source."
+  },
+  "records": [
+    {
+      "id": "iso-size",
+      "title": "ISO size",
+      "value": 2653388800,
+      "unit": "bytes",
+      "baseline": null,
+      "sourceFile": "records/iso-build-2026-12-25.json",
+      "verificationStatus": "evidenced",
+      "limitations": "Reconstruction build from the patched 8916ec5 rootfs, not a fresh debootstrap (record notes). Size also stated in release-gate.json A-01 and boot/README.md.",
+      "displayValue": "2,653,388,800 bytes (2.65 GB)",
+      "relatedFiles": [
+        "iso-build.log",
+        "release-gate.json",
+        "boot/README.md"
+      ],
+      "gateCheck": "A-01"
+    },
+    {
+      "id": "iso-sha256",
+      "title": "ISO SHA-256",
+      "value": "795b7ae8a3d0d2522d0d298500c66be047e2dddc68dc1acc414f4c3bf8160993",
+      "unit": "sha256 hex",
+      "baseline": null,
+      "sourceFile": "records/iso-build-2026-12-25.json",
+      "verificationStatus": "evidenced",
+      "limitations": "Gate matched this hash to the ISO found at ../../Artifacts/LuminaOS-1.1-amd64.iso (release-gate.json gateEvidence.isos); sha256sum -c OK per A-01.",
+      "displayValue": "795b7ae8a3d0d2522d0d298500c66be047e2dddc68dc1acc414f4c3bf8160993",
+      "relatedFiles": [
+        "release-gate.json",
+        "boot/README.md"
+      ],
+      "gateCheck": "A-01"
+    },
+    {
+      "id": "iso-git-revision",
+      "title": "ISO git revision",
+      "value": "226bf53",
+      "unit": "git commit (short)",
+      "baseline": null,
+      "sourceFile": "records/iso-build-2026-12-25.json",
+      "verificationStatus": "evidenced",
+      "limitations": "Full revision 226bf531f3c5fbeed9d32e916b1178b696ef0e1c in record source.gitRevision; guest build-info.json built 2026-12-25T14:10:11Z.",
+      "displayValue": "226bf53 (226bf531f3c5fbeed9d32e916b1178b696ef0e1c)",
+      "relatedFiles": [
+        "release-gate.json"
+      ],
+      "gateCheck": "A-01"
+    },
+    {
+      "id": "iso-build-time",
+      "title": "ISO build time",
+      "value": "2026-12-25T21:33:18+05:00",
+      "unit": "ISO-8601 timestamp",
+      "baseline": null,
+      "sourceFile": "boot/README.md",
+      "verificationStatus": "evidenced",
+      "limitations": "Manifest built timestamp (25 Dec 2026, 21:33 PKT). Record generated 2026-12-25T16:34:58Z; mksquashfs 14:10:17-16:09:34 UTC and grub-mkrescue 16:17:35-16:18:12 UTC (A-01); mksquashfs wall clock includes ~57 min device offline/VM suspended (~62 min effective).",
+      "displayValue": "25 Dec 2026, 21:33 PKT",
+      "relatedFiles": [
+        "records/iso-build-2026-12-25.json",
+        "iso-build.log"
+      ],
+      "gateCheck": "A-01"
+    },
+    {
+      "id": "packages",
+      "title": "Packages in the ISO",
+      "value": 2069,
+      "unit": "packages",
+      "baseline": null,
+      "sourceFile": "records/iso-build-2026-12-25.json",
+      "verificationStatus": "evidenced",
+      "limitations": "Manifest package count; release-gate.json A-01 also states 2069 packages.",
+      "displayValue": "2,069 packages",
+      "relatedFiles": [
+        "release-gate.json"
+      ],
+      "gateCheck": "A-01"
+    },
+    {
+      "id": "apps-total",
+      "title": "Apps in the menu",
+      "value": 65,
+      "unit": "apps",
+      "baseline": null,
+      "sourceFile": "boot/bios-validate-guest.json",
+      "verificationStatus": "evidenced",
+      "limitations": "validate-guest.py check '65 apps' in the BIOS and UEFI live sessions; LUMI-63 deep test read the same 65-app catalogue from GET /api/apps.",
+      "displayValue": "65 apps",
+      "relatedFiles": [
+        "boot/uefi-validate-guest.json",
+        "boot/validate-guest-live.json"
+      ],
+      "gateCheck": "A-06"
+    },
+    {
+      "id": "apps-built-in",
+      "title": "Built-in LuminaOS apps",
+      "value": 23,
+      "unit": "apps",
+      "baseline": null,
+      "sourceFile": null,
+      "verificationStatus": "reported",
+      "limitations": "From deck data apps.json origin column (not stated in release/evidence). Counts the 23 lumina-* app ids in the LUMI-63 live catalogue: the 20 regular built-in apps plus lumina-android (Android apps), lumina-install (Install System) and lumina-setup (First-run setup).",
+      "displayValue": "23 built-in apps",
+      "sourceNote": "data/apps.json (deck data) origin column; LUMI-63.md live table for lumina-* ids"
+    },
+    {
+      "id": "apps-debian",
+      "title": "Debian apps",
+      "value": 42,
+      "unit": "apps",
+      "baseline": null,
+      "sourceFile": null,
+      "verificationStatus": "reported",
+      "limitations": "From deck data apps.json origin column (not stated in release/evidence); 23 + 42 = 65.",
+      "displayValue": "42 from Debian",
+      "sourceNote": "data/apps.json (deck data) origin column"
+    },
+    {
+      "id": "translation-keys",
+      "title": "Translation keys per language",
+      "value": 2374,
+      "unit": "keys per language",
+      "baseline": null,
+      "sourceFile": null,
+      "verificationStatus": "reported",
+      "limitations": "Not in release/evidence. Counted in the release-state tree: src/data/i18n/en.json and ur.json each have 2374 keys. Branch 1.1.1 adds 62 keys (LUMI-60: 2436 keys each) - not in the 1.1 ISO.",
+      "displayValue": "2,374 keys each (English and Urdu)",
+      "sourceNote": "src/data/i18n/en.json and ur.json in the release tree (counted: 2374 keys each); LUMI-59 report"
+    },
+    {
+      "id": "gate-total",
+      "title": "Release gate checks",
+      "value": 71,
+      "unit": "checks",
+      "baseline": null,
+      "sourceFile": "release-gate.json",
+      "verificationStatus": "evidenced",
+      "limitations": "Generated 2026-12-26T10:31:44+0500; 41 source-verifiable + 30 runtime/installation/hardware checks per release/evidence/README.md.",
+      "displayValue": "71 checks",
+      "relatedFiles": [
+        "release-gate.md"
+      ]
+    },
+    {
+      "id": "gate-evidenced",
+      "title": "Gate checks evidenced",
+      "value": 69,
+      "unit": "checks",
+      "baseline": null,
+      "sourceFile": "release-gate.json",
+      "verificationStatus": "evidenced",
+      "limitations": "28 valid gate-evidence entries + 1 valid record; 0 problems (release-gate.json gateEvidence / evidence).",
+      "displayValue": "69 evidenced",
+      "relatedFiles": [
+        "gate-evidence.json",
+        "records/iso-build-2026-12-25.json"
+      ]
+    },
+    {
+      "id": "gate-pending",
+      "title": "Gate checks pending",
+      "value": 2,
+      "unit": "checks",
+      "baseline": null,
+      "sourceFile": "release-gate.json",
+      "verificationStatus": "evidenced",
+      "limitations": "A-08 Physical installation verified; C-11 Battery behavior tested. Pending means the evidence does not yet exist, not a failure.",
+      "displayValue": "2 pending (A-08, C-11)"
+    },
+    {
+      "id": "gate-failed",
+      "title": "Gate checks failed",
+      "value": 0,
+      "unit": "checks",
+      "baseline": null,
+      "sourceFile": "release-gate.json",
+      "verificationStatus": "evidenced",
+      "limitations": "Verdict: NOT READY FOR STABLE (see pending/failed checks).",
+      "displayValue": "0 failed"
+    },
+    {
+      "id": "gate-coverage",
+      "title": "Gate evidence coverage",
+      "value": 97.18,
+      "unit": "%",
+      "baseline": null,
+      "sourceFile": "release-gate.json",
+      "verificationStatus": "evidenced",
+      "limitations": "Derived: 69/71 = 97.183% rounded to 97.18%; release-gate.json reports counts, not the percentage. Evidence coverage is not the same as release readiness (verdict NOT READY FOR STABLE).",
+      "displayValue": "97.18% (69/71)"
+    },
+    {
+      "id": "gate-runtime-pending",
+      "title": "Gate checks source-evidenced with runtime pending",
+      "value": 31,
+      "unit": "checks",
+      "baseline": null,
+      "sourceFile": "release-gate.json",
+      "verificationStatus": "evidenced",
+      "limitations": "Checks flagged runtimePending: true (source-evidenced only; runtime confirmation not yet attached).",
+      "displayValue": "31 runtimePending"
+    },
+    {
+      "id": "gate-sections",
+      "title": "Gate checks by section",
+      "value": "A 13/14, B 12/12, C 11/12, D 12/12, E 9/9, F 12/12",
+      "unit": "checks evidenced/total",
+      "baseline": null,
+      "sourceFile": "release-gate.json",
+      "verificationStatus": "evidenced",
+      "limitations": "From release-gate.json groups: A. Build and installation 13/14; B. Security 12/12; C. Performance 11/12; D. Reliability 12/12; E. Updates and maintenance 9/9; F. User experience 12/12.",
+      "displayValue": "A 13/14, B 12/12, C 11/12, D 12/12, E 9/9, F 12/12"
+    },
+    {
+      "id": "deep-installed",
+      "title": "Deep test: apps opened on installed system",
+      "value": "58/65",
+      "unit": "apps passed",
+      "baseline": null,
+      "sourceFile": null,
+      "verificationStatus": "reported",
+      "limitations": "Not in release/evidence. 7 fails: Android apps, GParted, Install System, Krita, Onboard, Thunderbird, Winetricks - polkit prompts cancelled, no window in 25 s, or window disappeared; none a crash.",
+      "displayValue": "58/65 installed",
+      "sourceNote": "~/.capy/artifacts/captain-captain/reports/LUMI-63.md (runtime deep test report)"
+    },
+    {
+      "id": "deep-live",
+      "title": "Deep test: apps opened on live session",
+      "value": "53/65",
+      "unit": "apps passed",
+      "baseline": null,
+      "sourceFile": null,
+      "verificationStatus": "reported",
+      "limitations": "Not in release/evidence. Run in two passes on the 2 GB live VM (pass A 52/65 + Wireshark pass B 17.5 s); 12 fails are slow-start / harness-limit cases, none a crash.",
+      "displayValue": "53/65 live",
+      "sourceNote": "~/.capy/artifacts/captain-captain/reports/LUMI-63.md"
+    },
+    {
+      "id": "deep-settings",
+      "title": "Deep test: Settings pages",
+      "value": "28/28",
+      "unit": "Settings pages passed",
+      "baseline": null,
+      "sourceFile": null,
+      "verificationStatus": "reported",
+      "limitations": "Not in release/evidence. Installed 28/28; live pass B 27/28 (sound page logged a WebKit internal error).",
+      "displayValue": "28/28 Settings pages",
+      "sourceNote": "~/.capy/artifacts/captain-captain/reports/LUMI-63.md"
+    },
+    {
+      "id": "idle-cpu",
+      "title": "Idle CPU (60 s /proc/stat probe)",
+      "value": 1.01,
+      "unit": "% CPU median",
+      "baseline": "1.0 baseline: median 0.5%, mean 3.38%, p95 30.1%, max 39.5% (perf/idle_mem_1.0.json)",
+      "sourceFile": "perf/idle_mem_balanced.json",
+      "verificationStatus": "evidenced",
+      "limitations": "60 s /proc/stat probe, 60 samples, 2 vCPU, 1024x768, terminal open, endurance sampler running; mean 1.77%, p95 8.12%, max 9.69%; low-power 30 s median 0.98%, mean 1.24%, p95 4.12%; VM with software rendering (llvmpipe).",
+      "displayValue": "1.01% median (mean 1.77%, p95 8.12%, max 9.69%)",
+      "relatedFiles": [
+        "perf/idle_mem_lowpower.json",
+        "perf/comparison-1.0-vs-1.1.md"
+      ],
+      "gateCheck": "C-05"
+    },
+    {
+      "id": "luminabench-idle",
+      "title": "LuminaBench IdleBench CPU",
+      "value": "0.0% median / 1.3% mean / 7.1% p95",
+      "unit": "% CPU",
+      "baseline": "1.0-default: median 1.0%, p95 18.2%",
+      "sourceFile": "perf/luminabench-balanced.json",
+      "verificationStatus": "evidenced",
+      "limitations": "IdleBench, 60 samples, 63.07 s, 1.05 s interval; low-power median 1.0%, p95 5.2%; idle disk write 0.0 B/s; VM with software rendering.",
+      "displayValue": "0.0% median, 1.3% mean, 7.1% p95 (60 samples)",
+      "relatedFiles": [
+        "perf/luminabench-lowpower.json"
+      ],
+      "gateCheck": "C-02"
+    },
+    {
+      "id": "luminabench-memory",
+      "title": "LuminaBench MemoryBench used",
+      "value": 72.7,
+      "unit": "% used",
+      "baseline": "1.0-default: 57.5% (880 MB available)",
+      "sourceFile": "perf/luminabench-balanced.json",
+      "verificationStatus": "evidenced",
+      "limitations": "MemoryBench; low-power 72.2% (575 MB available); totalBytes 2069516288, availableBytes 565846016.",
+      "displayValue": "72.7% used (566 MB available)",
+      "relatedFiles": [
+        "perf/luminabench-lowpower.json"
+      ],
+      "gateCheck": "C-02"
+    },
+    {
+      "id": "luminabench-file",
+      "title": "LuminaBench FileBench",
+      "value": "100 files create 6.3 ms / list 0.08 ms; 1000 files 67.0 / 0.72 ms; 5000 files 220.2 / 2.64 ms",
+      "unit": "ms",
+      "baseline": "1.0-default: 3.3/0.06, 30.7/0.52, 154.9/3.17 ms (not like-for-like: 1.0 wrote to tmpfs, 1.1 to ext4 VDI)",
+      "sourceFile": "perf/luminabench-balanced.json",
+      "verificationStatus": "evidenced",
+      "limitations": "FileBench; low-power 100/1000/5000 create 5.4/142.2/499.2 ms, list 0.09/0.76/8.56 ms; not comparable across 1.0/1.1 because storage differs.",
+      "displayValue": "100/1000/5000 files create 6.3/67.0/220.2 ms, list 0.08/0.72/2.64 ms",
+      "relatedFiles": [
+        "perf/comparison-1.0-vs-1.1.md"
+      ],
+      "gateCheck": "C-02"
+    },
+    {
+      "id": "api-latency",
+      "title": "API latency (60 s probe)",
+      "value": 5.12,
+      "unit": "ms median",
+      "baseline": "1.0: 4.06 ms median / 5.96 ms p95",
+      "sourceFile": "perf/idle_mem_balanced.json",
+      "verificationStatus": "evidenced",
+      "limitations": "30 API stats samples; mean 6.52 ms, min 1.8 ms, max 28.51 ms, p95 12.79 ms; low-power median 6.25 ms / p95 11.3 ms.",
+      "displayValue": "5.12 ms median (p95 12.79 ms)",
+      "relatedFiles": [
+        "perf/comparison-1.0-vs-1.1.md"
+      ],
+      "gateCheck": "C-05"
+    },
+    {
+      "id": "app-process-visible",
+      "title": "App process visible",
+      "value": "20-152",
+      "unit": "ms",
+      "baseline": null,
+      "sourceFile": "perf/launch.json",
+      "verificationStatus": "evidenced",
+      "limitations": "8 built-in apps, 2 rounds each (cold/warm); exact range 20.4-151.7 ms; process = first /proc/<pid>/cmdline containing lumina-app <id>.",
+      "displayValue": "20-152 ms",
+      "relatedFiles": [
+        "perf/launch.log"
+      ],
+      "gateCheck": "C-07"
+    },
+    {
+      "id": "window-mapped",
+      "title": "Window mapped (cold launch)",
+      "value": "992-4617",
+      "unit": "ms",
+      "baseline": null,
+      "sourceFile": "perf/launch.json",
+      "verificationStatus": "evidenced",
+      "limitations": "Cold launch range across 8 built-in apps (992.1-4616.6 ms); warm 11.7-4217.2 ms; 'cold' is first launch by the probe in this session with page cache partly warm from the UX run; API response 4.3-68.1 ms in launch.json (gate evidence text says 2.9-68.1 ms).",
+      "displayValue": "0.99-4.62 s cold (992.1-4616.6 ms)",
+      "relatedFiles": [
+        "perf/launch.log"
+      ],
+      "gateCheck": "C-07"
+    },
+    {
+      "id": "shell-startup",
+      "title": "Shell startup (zygote launcher)",
+      "value": "1.55 -> 0.77",
+      "unit": "s",
+      "baseline": "1.55 s before (zygote launcher)",
+      "sourceFile": null,
+      "verificationStatus": "reported",
+      "limitations": "Not in release/evidence. 50.3% = (1.55-0.77)/1.55; Captain NOTES.md gives 0.77-1.33 s; LUMI-47 reports app launch via zygote 769-955 ms vs 855-1389 ms direct in an earlier quiet run and 1140-1332 ms pre-reboot.",
+      "displayValue": "1.55 s -> 0.77 s (50.3% faster)",
+      "sourceNote": "~/.capy/artifacts/captain-captain/NOTES.md history ('zygote launcher (1.55 s -> 0.77-1.33 s)'); reports/LUMI-47.md"
+    },
+    {
+      "id": "endurance-samples",
+      "title": "Endurance run samples",
+      "value": 241,
+      "unit": "samples",
+      "baseline": null,
+      "sourceFile": "reliability/endurance-2h.json",
+      "verificationStatus": "evidenced",
+      "limitations": "Duration 7200.01 s, 30 s interval; verdict 'observed' (tool never auto-passes); first ~45 min included perf/launch/frame/UX runs; quiet window 149 samples memory 914.2->983.2 MiB (min 905.7, max 987.2, median 951.3), no monotonic climb; 8/24/72 h milestones not reached.",
+      "displayValue": "241 samples over 2 h (30 s interval)",
+      "relatedFiles": [
+        "reliability/endurance-summary.md",
+        "reliability/endurance-summary.json"
+      ],
+      "gateCheck": "C-10 / D-12"
+    },
+    {
+      "id": "endurance-duration",
+      "title": "Endurance run duration",
+      "value": 2,
+      "unit": "hours",
+      "baseline": null,
+      "sourceFile": "reliability/endurance-2h.json",
+      "verificationStatus": "evidenced",
+      "limitations": "Duration 7200.01 s; milestones 8 h, 24 h, 72 h reached: false.",
+      "displayValue": "2.00 h (7200.01 s)",
+      "relatedFiles": [
+        "reliability/endurance-summary.md"
+      ],
+      "gateCheck": "C-10 / D-12"
+    },
+    {
+      "id": "low-memory-free",
+      "title": "Low memory: MemAvailable at pressure",
+      "value": 196.7,
+      "unit": "MiB",
+      "baseline": "baseline MemAvailable 1170.9 MiB (40.7% used)",
+      "sourceFile": "reliability/lowmem.json",
+      "verificationStatus": "evidenced",
+      "limitations": "memhog allocated 1056 MiB; 90.0% used, swap used 906.9 MiB; API answered 2.0-3.5 ms under pressure; Calculator launched 880.5 ms; shell survived; recovered (MemAvailable 1364.0 MiB after release).",
+      "displayValue": "196.7 MiB MemAvailable (196 MiB)",
+      "relatedFiles": [
+        "reliability/lowmem.log"
+      ],
+      "gateCheck": "D-07"
+    },
+    {
+      "id": "install-duration",
+      "title": "Offline install time",
+      "value": 869,
+      "unit": "s",
+      "baseline": null,
+      "sourceFile": "install/install-validation.json",
+      "verificationStatus": "evidenced",
+      "limitations": "Calamares offline install at 2048 MB RAM, 16:44:46Z-16:59:15Z; unpackfs ~12 min vs ~7.5 min at 4096 MB on ea06af85.",
+      "displayValue": "14 min 29 s (869 s)",
+      "relatedFiles": [
+        "install/install-timing.log"
+      ],
+      "gateCheck": "A-07"
+    },
+    {
+      "id": "install-jobs",
+      "title": "Install jobs completed",
+      "value": "37/37",
+      "unit": "jobs",
+      "baseline": null,
+      "sourceFile": "install/install-validation.json",
+      "verificationStatus": "evidenced",
+      "limitations": "lumina-live-cleanup ran as job 36/37 before umount (job 37/37); offline (nic1=none).",
+      "displayValue": "37/37 jobs completed",
+      "relatedFiles": [
+        "install/calamares-session.log"
+      ],
+      "gateCheck": "A-07"
+    },
+    {
+      "id": "boot-bios",
+      "title": "BIOS boot to desktop",
+      "value": 140,
+      "unit": "s",
+      "baseline": null,
+      "sourceFile": "boot/README.md",
+      "verificationStatus": "evidenced",
+      "limitations": "Wall-clock from startvm to desktop fully painted (screenshot > 800 KB); shell + API 200 at 106 s; probe interval ~5 s; host also running another 2 GB validation VM.",
+      "displayValue": "~140 s to desktop (BIOS)",
+      "relatedFiles": [
+        "boot/bios-run.log"
+      ],
+      "gateCheck": "A-04"
+    },
+    {
+      "id": "boot-uefi",
+      "title": "UEFI boot to desktop",
+      "value": 130,
+      "unit": "s",
+      "baseline": null,
+      "sourceFile": "boot/README.md",
+      "verificationStatus": "evidenced",
+      "limitations": "Wall-clock from startvm to desktop fully painted; shell + API 200 at 91 s; probe interval ~5 s.",
+      "displayValue": "~130 s to desktop (UEFI)",
+      "relatedFiles": [
+        "boot/uefi-run.log"
+      ],
+      "gateCheck": "A-05"
+    },
+    {
+      "id": "bios-checks",
+      "title": "BIOS validate-guest checks",
+      "value": "38/38",
+      "unit": "checks",
+      "baseline": null,
+      "sourceFile": "boot/bios-validate-guest.json",
+      "verificationStatus": "evidenced",
+      "limitations": "Live session, BIOS, DVD-only VM, 2048 MB / 2 vCPU.",
+      "displayValue": "38/38 checks passed",
+      "relatedFiles": [
+        "boot/validate-guest-live.json"
+      ],
+      "gateCheck": "A-04 / A-06"
+    },
+    {
+      "id": "uefi-checks",
+      "title": "UEFI validate-guest checks",
+      "value": "38/38",
+      "unit": "checks",
+      "baseline": null,
+      "sourceFile": "boot/uefi-validate-guest.json",
+      "verificationStatus": "evidenced",
+      "limitations": "Live session, EFI firmware, DVD-only VM, 2048 MB / 2 vCPU.",
+      "displayValue": "38/38 checks passed",
+      "relatedFiles": [
+        "boot/validate-guest-live.json"
+      ],
+      "gateCheck": "A-05 / A-06"
+    },
+    {
+      "id": "ux-checks",
+      "title": "UX checks",
+      "value": "7/7",
+      "unit": "checks",
+      "baseline": null,
+      "sourceFile": "ux/795b7ae8/ux-evidence.json",
+      "verificationStatus": "evidenced",
+      "limitations": "E-02, F-02, F-05, F-08, F-09, F-10, F-11 all pass on the installed system from ISO 795b7ae8.",
+      "displayValue": "7/7 UX checks pass",
+      "relatedFiles": [
+        "ux/795b7ae8/ux-evidence.log"
+      ]
+    },
+    {
+      "id": "memory-pss",
+      "title": "Lumina PSS total",
+      "value": 1136.7,
+      "unit": "MiB",
+      "baseline": "1.0: 159.5 MiB across 6 processes (probe under-counted WebKit due to 15-char comm truncation)",
+      "sourceFile": "perf/idle_mem_balanced.json",
+      "verificationStatus": "evidenced",
+      "limitations": "Sum of pssMiB over 23 lumina/WebKit processes (full cmdline); low-power 1137.4 MiB across 23 processes; 1.0 baseline not like-for-like (probe fix).",
+      "displayValue": "1,136.7 MiB PSS across 23 processes",
+      "relatedFiles": [
+        "perf/comparison-1.0-vs-1.1.md"
+      ],
+      "gateCheck": "C-06"
+    },
+    {
+      "id": "memory-pss-procs",
+      "title": "Lumina processes counted in PSS",
+      "value": 23,
+      "unit": "processes",
+      "baseline": null,
+      "sourceFile": "perf/idle_mem_balanced.json",
+      "verificationStatus": "evidenced",
+      "limitations": "Includes lumina-shell, 5 WebKitWebProcess, WebKitNetworkProcess, xfwm4, VBoxClient, lumina-session, lightdm, Xorg, ssh-agent.",
+      "displayValue": "23 processes",
+      "gateCheck": "C-06"
+    },
+    {
+      "id": "idle-mem-1.0",
+      "title": "Idle memory used (1.0 baseline)",
+      "value": 57.2,
+      "unit": "% used",
+      "baseline": null,
+      "sourceFile": "perf/idle_mem_1.0.json",
+      "verificationStatus": "evidenced",
+      "limitations": "Live 1.0 session (published 1.0 ISO, sha256 16a8802f...), 2048 MB / 2 vCPU; 1121 MiB of 1973 MiB, no swap; 1.0 probe under-counted WebKit PSS.",
+      "displayValue": "57.2% used (1121 MiB of 1973 MiB, no swap)",
+      "relatedFiles": [
+        "perf/baseline-1.0-notes.md"
+      ],
+      "gateCheck": "C-01 / C-06"
+    },
+    {
+      "id": "idle-mem-1.1",
+      "title": "Idle memory used (1.1)",
+      "value": 72.8,
+      "unit": "% used",
+      "baseline": "57.2% on 1.0 (perf/idle_mem_1.0.json)",
+      "sourceFile": "perf/idle_mem_balanced.json",
+      "verificationStatus": "evidenced",
+      "limitations": "Installed 1.1, 2048 MB RAM + 1973 MiB swap; 1436.5 MiB of 1973.6 MiB, 537.2 MiB available; 315 MiB swapped at environment snapshot; low-power 74.0% (1460.1 MiB); LuminaBench MemoryBench 72.7% balanced / 72.2% low-power.",
+      "displayValue": "72.8% used (1436.5 MiB of 1973.6 MiB, 537.2 MiB available)",
+      "relatedFiles": [
+        "perf/idle_mem_lowpower.json",
+        "perf/comparison-1.0-vs-1.1.md"
+      ],
+      "gateCheck": "C-06"
+    },
+    {
+      "id": "idle-mem-delta",
+      "title": "Idle memory delta 1.0 -> 1.1",
+      "value": 15.6,
+      "unit": "percentage points",
+      "baseline": "57.2% (1.0)",
+      "sourceFile": "perf/comparison-1.0-vs-1.1.md",
+      "verificationStatus": "reported",
+      "limitations": "Derived: 72.8 - 57.2 = 15.6 pp; comparison doc states 1.1 uses ~315 MiB more RAM at idle (72.7% vs 57.5% MemoryBench) and has started swapping (315 MiB).",
+      "displayValue": "+15.6 pp (57.2% -> 72.8%)",
+      "relatedFiles": [
+        "perf/idle_mem_1.0.json",
+        "perf/idle_mem_balanced.json"
+      ],
+      "sourceNote": "Derived from perf/idle_mem_1.0.json (57.2%) and perf/idle_mem_balanced.json (72.8%); comparison doc states ~315 MiB more RAM at idle (72.7% vs 57.5% MemoryBench)."
+    },
+    {
+      "id": "frames-balanced",
+      "title": "Frame consistency: balanced shell combined",
+      "value": "17.6-35.5",
+      "unit": "fps",
+      "baseline": null,
+      "sourceFile": "perf/frame-summary.json",
+      "verificationStatus": "evidenced",
+      "limitations": "XDamage probe, 1024x768, 2 vCPU VM, llvmpipe software rendering; per-scenario shellCombined fps 29.1/30.7/35.5/21.7/20.3/17.6; terminal window excluded from combined timeline.",
+      "displayValue": "balanced shell combined 17.6-35.5 fps (6 scenarios)",
+      "relatedFiles": [
+        "perf/frame-balanced.json",
+        "perf/frame-summary.md"
+      ],
+      "gateCheck": "C-08"
+    },
+    {
+      "id": "frames-balanced-overlay",
+      "title": "Frame consistency: balanced overlay main burst",
+      "value": "21.6-30.1",
+      "unit": "fps",
+      "baseline": null,
+      "sourceFile": "perf/frame-summary.json",
+      "verificationStatus": "evidenced",
+      "limitations": "Start/Control Centre/notifications/Launchpad main bursts; dock hover burst 21.0 fps; File Explorer burst 25.9 fps; software rendering.",
+      "displayValue": "balanced overlay main burst 21.6-30.1 fps",
+      "relatedFiles": [
+        "perf/frame-balanced.json",
+        "perf/frame-summary.md"
+      ],
+      "gateCheck": "C-08"
+    },
+    {
+      "id": "frames-lowpower",
+      "title": "Frame consistency: low-power shell combined",
+      "value": "7.8-28.7",
+      "unit": "fps",
+      "baseline": "balanced 17.6-35.5 fps",
+      "sourceFile": "perf/frame-summary.json",
+      "verificationStatus": "evidenced",
+      "limitations": "Per-scenario shellCombined fps 14.3/11.3/13.0/9.7/28.7/7.8; software rendering.",
+      "displayValue": "low-power shell combined 7.8-28.7 fps (6 scenarios)",
+      "relatedFiles": [
+        "perf/frame-lowpower.json",
+        "perf/frame-summary.md"
+      ],
+      "gateCheck": "C-08"
+    },
+    {
+      "id": "frames-lowpower-overlay",
+      "title": "Frame consistency: low-power overlay main burst",
+      "value": "17.7-28.9",
+      "unit": "fps",
+      "baseline": "balanced overlay 21.6-30.1 fps",
+      "sourceFile": "perf/frame-summary.json",
+      "verificationStatus": "evidenced",
+      "limitations": "Dock hover burst 89.8 fps (106 frames, 1169 ms); File Explorer burst 31.2 fps; software rendering.",
+      "displayValue": "low-power overlay main burst 17.7-28.9 fps; dock hover burst 89.8 fps",
+      "relatedFiles": [
+        "perf/frame-lowpower.json",
+        "perf/frame-summary.md"
+      ],
+      "gateCheck": "C-08"
+    },
+    {
+      "id": "pending-a08",
+      "title": "Gate check A-08: Physical installation verified",
+      "value": "pending",
+      "unit": "gate check",
+      "baseline": null,
+      "sourceFile": "release-gate.json",
+      "verificationStatus": "pending",
+      "limitations": "Evidence text: 'Requires physical hardware test'. Needs a physical PC install.",
+      "displayValue": "A-08 Physical installation verified - pending",
+      "relatedFiles": [
+        "release-gate.md"
+      ]
+    },
+    {
+      "id": "pending-c11",
+      "title": "Gate check C-11: Battery behavior tested",
+      "value": "pending",
+      "unit": "gate check",
+      "baseline": null,
+      "sourceFile": "release-gate.json",
+      "verificationStatus": "pending",
+      "limitations": "Evidence text: 'Pending physical laptop test'. Needs a physical laptop battery measurement.",
+      "displayValue": "C-11 Battery behavior tested - pending",
+      "relatedFiles": [
+        "release-gate.md"
+      ]
+    },
+    {
+      "id": "untested-areas",
+      "title": "Untested hardware areas",
+      "value": "physical graphics, Wi-Fi, audio, Bluetooth, multi-display, USB peripherals",
+      "unit": "areas",
+      "baseline": null,
+      "sourceFile": null,
+      "verificationStatus": "reported",
+      "limitations": "Deck data lists these as not tested; KNOWN-ISSUES.md states Wi-Fi, Bluetooth, suspend/resume, battery/AC events, backlight keys and printers have not been exercised on real laptops and no physical hardware or battery testing has been performed.",
+      "displayValue": "Not tested: physical graphics, Wi-Fi, audio, Bluetooth, multi-display, USB peripherals",
+      "sourceNote": "data/appendix.json and data/notes.json (deck data); release/RELEASE_STATUS.md and KNOWN-ISSUES.md confirm physical hardware validation pending"
+    },
+    {
+      "id": "branch-1.1.1",
+      "title": "Post-ISO fixes on branch 1.1.1",
+      "value": 8,
+      "unit": "commits",
+      "baseline": null,
+      "sourceFile": null,
+      "verificationStatus": "reported",
+      "limitations": "Commits: 24f6ca4, a56ac72, 5e6d425, a3356de, 07465fc, 535681f, e630481, 4fd59e6; branch HEAD 4fd59e6; master HEAD 09c92d1, docs commit edaf574; none are in the shipped 1.1 ISO (gitRevision 226bf53).",
+      "displayValue": "branch 1.1.1: 8 commits, HEAD 4fd59e6 (not in the 1.1 ISO)",
+      "sourceNote": "data/release.json, data/appendix.json, NOTES.md, repo docs (KNOWN-ISSUES.md / release/RELEASE_STATUS.md)"
+    },
+    {
+      "id": "next-rebuild",
+      "title": "Next step: rebuild + re-test estimate",
+      "value": "~2 h build + ~2.5 h re-test",
+      "unit": "hours (estimate)",
+      "baseline": null,
+      "sourceFile": null,
+      "verificationStatus": "reported",
+      "limitations": "Estimate, not a promise; hardware testing can add time.",
+      "displayValue": "rebuild ~2 h + re-test ~2.5 h",
+      "sourceNote": "data/release.json next, data/appendix.json (deck data); NOTES.md"
+    },
+    {
+      "id": "test-vm",
+      "title": "Test VM environment",
+      "value": "VirtualBox 7.2.22, 2048 MB RAM, 2 vCPU, VBoxSVGA 128 MB, 1024x768, llvmpipe",
+      "unit": "environment",
+      "baseline": null,
+      "sourceFile": "perf/README.md",
+      "verificationStatus": "evidenced",
+      "limitations": "Installed VM LuminaOS-1.1-InstallTest; live VM 2048 MB / 2 vCPU; all perf numbers are VM numbers with software rendering - physical hardware performance not measured.",
+      "displayValue": "VirtualBox 7.2.22, 2 vCPU, 2 GB RAM, VBoxSVGA, llvmpipe",
+      "relatedFiles": [
+        "perf/environment-1.1-installed.txt"
+      ]
+    },
+    {
+      "id": "gate-verdict",
+      "title": "Release gate verdict",
+      "value": "NOT READY FOR STABLE (see pending/failed checks)",
+      "unit": "verdict",
+      "baseline": null,
+      "sourceFile": "release-gate.json",
+      "verificationStatus": "evidenced",
+      "limitations": "readyForStable: false; 69 evidenced, 2 pending, 0 failed, 31 runtimePending.",
+      "displayValue": "NOT READY FOR STABLE"
+    },
+    {
+      "id": "deep-findings",
+      "title": "Deep-test findings",
+      "value": 6,
+      "unit": "findings",
+      "baseline": null,
+      "sourceFile": null,
+      "verificationStatus": "reported",
+      "limitations": "6 findings: Task Manager Processes page blank (functional defect, a3356de); ~72 untranslated strings (5e6d425); swallowed error-handling failures (24f6ca4); Kali Terminal sudo journal noise (07465fc); widget cards read as one block in light theme (535681f + 4fd59e6); plain desktop icons (e630481). All fixed on branch 1.1.1, none in the 1.1 ISO. See known-issues.md.",
+      "displayValue": "6 deep-test findings (all fixed on branch 1.1.1, not in the 1.1 ISO)",
+      "sourceNote": "data/notes.json slide 12, data/appendix.json; LUMI-59 / LUMI-63 reports; repo KNOWN-ISSUES.md"
+    }
+  ]
+}

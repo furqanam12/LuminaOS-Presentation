@@ -1,0 +1,652 @@
+[
+{
+"n": 1,
+"name": "About LuminaOS",
+"method": "app/open",
+"inst": "PASS",
+"instMs": "1259",
+"live": "PASS",
+"liveMs": "1985.8",
+"note": "About LuminaOS"
+},
+{
+"n": 2,
+"name": "AI Assistant",
+"method": "app/open",
+"inst": "PASS",
+"instMs": "866",
+"live": "PASS",
+"liveMs": "7133.8",
+"note": "AI Assistant"
+},
+{
+"n": 3,
+"name": "AisleRiot Solitaire",
+"method": "launch",
+"inst": "PASS",
+"instMs": "706",
+"live": "PASS",
+"liveMs": "3527.7",
+"note": "Klondike"
+},
+{
+"n": 4,
+"name": "Android apps",
+"method": "launch",
+"inst": "FAIL",
+"instMs": "-",
+"live": "FAIL",
+"liveMs": "-",
+"note": "no window within 25s; process not alive"
+},
+{
+"n": 5,
+"name": "Audacity",
+"method": "launch",
+"inst": "PASS",
+"instMs": "4470",
+"live": "PASS",
+"liveMs": "12026.4",
+"note": "Audacity"
+},
+{
+"n": 6,
+"name": "Blender",
+"method": "launch",
+"inst": "PASS",
+"instMs": "4421",
+"live": "PASS",
+"liveMs": "39712.9",
+"note": "* (Unsaved) - Blender 4.3.2"
+},
+{
+"n": 7,
+"name": "Calculator",
+"method": "app/open",
+"inst": "PASS",
+"instMs": "3061",
+"live": "PASS",
+"liveMs": "27631.9",
+"note": "Calculator"
+},
+{
+"n": 8,
+"name": "Chromium Web Browser",
+"method": "launch",
+"inst": "PASS",
+"instMs": "3966",
+"live": "FAIL",
+"liveMs": "52591.6",
+"note": "New Tab - Chromium"
+},
+{
+"n": 9,
+"name": "Compatibility Wizard",
+"method": "app/open",
+"inst": "PASS",
+"instMs": "1564",
+"live": "PASS",
+"liveMs": "25608.2",
+"note": "Compatibility wizard"
+},
+{
+"n": 10,
+"name": "Darktable",
+"method": "launch",
+"inst": "PASS",
+"instMs": "1387",
+"live": "PASS",
+"liveMs": "5095.5",
+"note": "darktable starting"
+},
+{
+"n": 11,
+"name": "Disks",
+"method": "launch",
+"inst": "PASS",
+"instMs": "1078",
+"live": "PASS",
+"liveMs": "3054.7",
+"note": "Disks"
+},
+{
+"n": 12,
+"name": "Document Scanner",
+"method": "launch",
+"inst": "PASS",
+"instMs": "2113",
+"live": "PASS",
+"liveMs": "4781.7",
+"note": "Document Scanner"
+},
+{
+"n": 13,
+"name": "Document Viewer",
+"method": "launch",
+"inst": "PASS",
+"instMs": "867",
+"live": "PASS",
+"liveMs": "5722.1",
+"note": "Recent Documents"
+},
+{
+"n": 14,
+"name": "File Explorer",
+"method": "app/open",
+"inst": "PASS",
+"instMs": "641",
+"live": "PASS",
+"liveMs": "8655.6",
+"note": "Home - Files"
+},
+{
+"n": 15,
+"name": "File Roller",
+"method": "launch",
+"inst": "PASS",
+"instMs": "2104",
+"live": "PASS",
+"liveMs": "6229.2",
+"note": "File Roller"
+},
+{
+"n": 16,
+"name": "FileZilla",
+"method": "launch",
+"inst": "PASS",
+"instMs": "1285",
+"live": "PASS",
+"liveMs": "4173.9",
+"note": "FileZilla"
+},
+{
+"n": 17,
+"name": "Firefox ESR",
+"method": "launch",
+"inst": "PASS",
+"instMs": "4680",
+"live": "PASS",
+"liveMs": "21436.7",
+"note": "Mozilla Firefox"
+},
+{
+"n": 18,
+"name": "First-run setup",
+"method": "app/open",
+"inst": "PASS",
+"instMs": "1705",
+"live": "PASS",
+"liveMs": "40139.2",
+"note": "LuminaOS setup"
+},
+{
+"n": 19,
+"name": "GNU Image Manipulation Program",
+"method": "launch",
+"inst": "PASS",
+"instMs": "20190",
+"live": "FAIL",
+"liveMs": "-",
+"note": "GNU Image Manipulation Program"
+},
+{
+"n": 20,
+"name": "GParted",
+"method": "launch",
+"inst": "FAIL",
+"instMs": "-",
+"live": "PASS",
+"liveMs": "17912.1",
+"note": "no window within 25s; polkit authentication prompt (root) - cancelled; process not alive; polkit prompt cancelled"
+},
+{
+"n": 21,
+"name": "Hardware Locality lstopo",
+"method": "launch",
+"inst": "PASS",
+"instMs": "240",
+"live": "PASS",
+"liveMs": "1216.7",
+"note": "lstopo"
+},
+{
+"n": 22,
+"name": "Htop",
+"method": "launch",
+"inst": "PASS",
+"instMs": "682",
+"live": "PASS",
+"liveMs": "2303.8",
+"note": "Terminal"
+},
+{
+"n": 23,
+"name": "ImageMagick (color depth=q16)",
+"method": "launch",
+"inst": "PASS",
+"instMs": "260",
+"live": "PASS",
+"liveMs": "1207.3",
+"note": "ImageMagick:"
+},
+{
+"n": 24,
+"name": "Inkscape",
+"method": "launch",
+"inst": "PASS",
+"instMs": "3770",
+"live": "PASS",
+"liveMs": "9359.5",
+"note": "Inkscape 1.4 (e7c3feb100, 2024-10-09)"
+},
+{
+"n": 25,
+"name": "Install System",
+"method": "launch",
+"inst": "FAIL",
+"instMs": "-",
+"live": "FAIL",
+"liveMs": "6562.2",
+"note": "no window within 25s; polkit authentication prompt (root) - cancelled; process not alive; polkit prompt cancelled"
+},
+{
+"n": 26,
+"name": "Kali Terminal",
+"method": "launch",
+"inst": "PASS",
+"instMs": "451",
+"live": "PASS",
+"liveMs": "6234.1",
+"note": "Kali Linux Terminal (Security Suite)"
+},
+{
+"n": 27,
+"name": "Kdenlive",
+"method": "launch",
+"inst": "PASS",
+"instMs": "10206",
+"live": "FAIL",
+"liveMs": "-",
+"note": "Untitled / HD 1080p 29.97 fps - Kdenlive"
+},
+{
+"n": 28,
+"name": "Krita",
+"method": "launch",
+"inst": "FAIL",
+"instMs": "-",
+"live": "FAIL",
+"liveMs": "-",
+"note": "no window within 25s"
+},
+{
+"n": 29,
+"name": "LibreOffice",
+"method": "launch",
+"inst": "PASS",
+"instMs": "3594",
+"live": "PASS",
+"liveMs": "30455.8",
+"note": "LibreOffice"
+},
+{
+"n": 30,
+"name": "LibreOffice Calc",
+"method": "launch",
+"inst": "PASS",
+"instMs": "1785",
+"live": "PASS",
+"liveMs": "42122.4",
+"note": "Untitled 1 - LibreOffice Calc"
+},
+{
+"n": 31,
+"name": "LibreOffice Draw",
+"method": "launch",
+"inst": "PASS",
+"instMs": "1527",
+"live": "FAIL",
+"liveMs": "-",
+"note": "Untitled 1 - LibreOffice Draw"
+},
+{
+"n": 32,
+"name": "LibreOffice Impress",
+"method": "launch",
+"inst": "PASS",
+"instMs": "1334",
+"live": "FAIL",
+"liveMs": "-",
+"note": "Untitled 1 - LibreOffice Impress"
+},
+{
+"n": 33,
+"name": "LibreOffice Writer",
+"method": "launch",
+"inst": "PASS",
+"instMs": "1534",
+"live": "PASS",
+"liveMs": "34071.7",
+"note": "Untitled 1 - LibreOffice Writer"
+},
+{
+"n": 34,
+"name": "Lumina Rescue",
+"method": "app/open",
+"inst": "PASS",
+"instMs": "2076",
+"live": "PASS",
+"liveMs": "40706.0",
+"note": "Lumina Rescue"
+},
+{
+"n": 35,
+"name": "Lumina Store",
+"method": "app/open",
+"inst": "PASS",
+"instMs": "999",
+"live": "PASS",
+"liveMs": "23112.7",
+"note": "Lumina Store"
+},
+{
+"n": 36,
+"name": "Maintenance & Recovery",
+"method": "app/open",
+"inst": "PASS",
+"instMs": "629",
+"live": "PASS",
+"liveMs": "13761.7",
+"note": "Maintenance & Recovery"
+},
+{
+"n": 37,
+"name": "Mines",
+"method": "launch",
+"inst": "PASS",
+"instMs": "1911",
+"live": "PASS",
+"liveMs": "10461.3",
+"note": "Mines"
+},
+{
+"n": 38,
+"name": "Notepad",
+"method": "app/open",
+"inst": "PASS",
+"instMs": "641",
+"live": "PASS",
+"liveMs": "24695.3",
+"note": "Untitled - Notepad"
+},
+{
+"n": 39,
+"name": "OBS Studio",
+"method": "launch",
+"inst": "PASS",
+"instMs": "2824",
+"live": "PASS",
+"liveMs": "38202.3",
+"note": "OBS 30.2.3.1-3 - Profile: Untitled - Scenes: Untitled"
+},
+{
+"n": 40,
+"name": "Onboard",
+"method": "launch",
+"inst": "FAIL",
+"instMs": "-",
+"live": "FAIL",
+"liveMs": "-",
+"note": "no window within 25s"
+},
+{
+"n": 41,
+"name": "Onboard Settings",
+"method": "launch",
+"inst": "PASS",
+"instMs": "3818",
+"live": "PASS",
+"liveMs": "2932.4",
+"note": "Onboard Preferences"
+},
+{
+"n": 42,
+"name": "Performance",
+"method": "app/open",
+"inst": "PASS",
+"instMs": "655",
+"live": "PASS",
+"liveMs": "27141.3",
+"note": "Performance"
+},
+{
+"n": 43,
+"name": "Photos",
+"method": "app/open",
+"inst": "PASS",
+"instMs": "669",
+"live": "PASS",
+"liveMs": "19970.4",
+"note": "Photos"
+},
+{
+"n": 44,
+"name": "Power Manager",
+"method": "launch",
+"inst": "PASS",
+"instMs": "1081",
+"live": "PASS",
+"liveMs": "19603.5",
+"note": "Power Manager"
+},
+{
+"n": 45,
+"name": "Print Settings",
+"method": "launch",
+"inst": "PASS",
+"instMs": "2197",
+"live": "PASS",
+"liveMs": "20394.0",
+"note": "Print Settings - localhost"
+},
+{
+"n": 46,
+"name": "Remmina",
+"method": "launch",
+"inst": "PASS",
+"instMs": "1094",
+"live": "PASS",
+"liveMs": "6378.5",
+"note": "Remmina Remote Desktop Client"
+},
+{
+"n": 47,
+"name": "Rhythmbox",
+"method": "launch",
+"inst": "PASS",
+"instMs": "4245",
+"live": "PASS",
+"liveMs": "42994.0",
+"note": "Rhythmbox"
+},
+{
+"n": 48,
+"name": "Security Centre",
+"method": "app/open",
+"inst": "PASS",
+"instMs": "649",
+"live": "PASS",
+"liveMs": "46093.0",
+"note": "Security Centre"
+},
+{
+"n": 49,
+"name": "Settings",
+"method": "app/open",
+"inst": "PASS",
+"instMs": "640",
+"live": "PASS",
+"liveMs": "40902.3",
+"note": "Settings"
+},
+{
+"n": 50,
+"name": "Shotcut",
+"method": "launch",
+"inst": "PASS",
+"instMs": "4685",
+"live": "FAIL",
+"liveMs": "-",
+"note": "Untitled - 1920x1080 25fps 2ch - Shotcut"
+},
+{
+"n": 51,
+"name": "Snip",
+"method": "app/open",
+"inst": "PASS",
+"instMs": "674",
+"live": "PASS",
+"liveMs": "24803.0",
+"note": "Snipping Tool"
+},
+{
+"n": 52,
+"name": "SuperTux 2",
+"method": "launch",
+"inst": "PASS",
+"instMs": "466",
+"live": "PASS",
+"liveMs": "14778.2",
+"note": "SuperTux v0.6.3"
+},
+{
+"n": 53,
+"name": "System Check",
+"method": "app/open",
+"inst": "PASS",
+"instMs": "652",
+"live": "PASS",
+"liveMs": "23069.8",
+"note": "System Check"
+},
+{
+"n": 54,
+"name": "Task Manager",
+"method": "app/open",
+"inst": "PASS",
+"instMs": "662",
+"live": "PASS",
+"liveMs": "11947.5",
+"note": "Task Manager"
+},
+{
+"n": 55,
+"name": "Terminal",
+"method": "launch",
+"inst": "PASS",
+"instMs": "664",
+"live": "PASS",
+"liveMs": "17589.9",
+"note": "\"Terminal\""
+},
+{
+"n": 56,
+"name": "Terminal Emulator",
+"method": "launch",
+"inst": "PASS",
+"instMs": "468",
+"live": "PASS",
+"liveMs": "1434.7",
+"note": "\"Terminal\""
+},
+{
+"n": 57,
+"name": "Thunderbird",
+"method": "launch",
+"inst": "FAIL",
+"instMs": "5945",
+"live": "FAIL",
+"liveMs": "-",
+"note": "window disappeared before check"
+},
+{
+"n": 58,
+"name": "Transmission",
+"method": "launch",
+"inst": "PASS",
+"instMs": "2357",
+"live": "PASS",
+"liveMs": "28800.4",
+"note": "Transmission"
+},
+{
+"n": 59,
+"name": "Update Centre",
+"method": "app/open",
+"inst": "PASS",
+"instMs": "1689",
+"live": "PASS",
+"liveMs": "46577.0",
+"note": "Update Centre"
+},
+{
+"n": 60,
+"name": "Vim",
+"method": "launch",
+"inst": "PASS",
+"instMs": "702",
+"live": "PASS",
+"liveMs": "12648.4",
+"note": "Terminal"
+},
+{
+"n": 61,
+"name": "VLC media player",
+"method": "launch",
+"inst": "PASS",
+"instMs": "896",
+"live": "PASS",
+"liveMs": "24988.6",
+"note": "VLC media player"
+},
+{
+"n": 62,
+"name": "Volume Control",
+"method": "launch",
+"inst": "PASS",
+"instMs": "1105",
+"live": "PASS",
+"liveMs": "14912.3",
+"note": "Volume Control"
+},
+{
+"n": 63,
+"name": "Welcome",
+"method": "app/open",
+"inst": "PASS",
+"instMs": "858",
+"live": "PASS",
+"liveMs": "23279.0",
+"note": "Welcome"
+},
+{
+"n": 64,
+"name": "Winetricks",
+"method": "launch",
+"inst": "FAIL",
+"instMs": "-",
+"live": "FAIL",
+"liveMs": "-",
+"note": "no window within 25s"
+},
+{
+"n": 65,
+"name": "Wireshark",
+"method": "launch",
+"inst": "PASS",
+"instMs": "3488",
+"live": "PASS",
+"liveMs": "17516.1",
+"note": "The Wireshark Network Analyzer"
+}
+]

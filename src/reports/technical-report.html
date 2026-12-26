@@ -1,0 +1,1894 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LuminaOS 1.1 — Technical Report</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", "Segoe UI Variable Text", Arial, sans-serif;
+  font-size: 9.3pt; line-height: 1.42; color: #171a22;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  font-variant-numeric: tabular-nums;
+}
+p { margin: 0 0 2.1mm; }
+strong { font-weight: 650; color: #0f1118; }
+em { font-style: italic; }
+.mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.93em; letter-spacing: -0.01em; }
+.small { font-size: 7.8pt; color: #5b6170; }
+.muted { color: #5b6170; }
+.dim { color: #8a90a0; }
+.nowrap { white-space: nowrap; }
+h1, h2, h3, h4 { color: #0f1118; margin: 0; font-weight: 650; }
+h2.sec {
+  font-size: 15pt; letter-spacing: -0.012em; line-height: 1.15;
+  margin: 0 0 1.6mm; padding-top: 1.6mm; border-top: 1.5pt solid #171a22;
+  break-after: avoid;
+}
+h2.sec .num { color: #d92b50; font-size: 9.5pt; font-weight: 700; letter-spacing: .06em; margin-right: 2.2mm; }
+h2.sec + .lede { margin-top: 0; }
+.lede { color: #4c5262; font-size: 9.4pt; margin: 0 0 2.8mm; }
+h3 { font-size: 10pt; margin: 3.2mm 0 1.3mm; break-after: avoid; }
+h3 .tag { font-size: 7pt; font-weight: 700; letter-spacing: .06em; color: #d92b50; margin-left: 1.6mm; text-transform: uppercase; }
+h4 { font-size: 7.4pt; text-transform: uppercase; letter-spacing: .08em; color: #6a7080; margin: 2.4mm 0 1.1mm; break-after: avoid; }
+.section { break-before: page; }
+.keep { break-inside: avoid; }
+
+table { width: 100%; border-collapse: collapse; margin: 1mm 0 2.8mm; font-size: 8pt; line-height: 1.32; }
+thead { display: table-header-group; }
+th { text-align: left; font-size: 6.7pt; text-transform: uppercase; letter-spacing: .07em; color: #565c6c; font-weight: 700; padding: 1.3mm 1.5mm; border-bottom: 1.1pt solid #171a22; background: #f2f3f7; }
+td { padding: 1.15mm 1.5mm; border-bottom: 0.5pt solid #dfe2ea; vertical-align: top; }
+tr { break-inside: avoid; }
+tbody tr:nth-child(even) td { background: #fafbfc; }
+td.r, th.r { text-align: right; white-space: nowrap; }
+td.c, th.c { text-align: center; }
+table.compact { font-size: 7.3pt; line-height: 1.28; margin-bottom: 2.2mm; }
+table.compact td { padding: 0.78mm 1.3mm; }
+table.compact th { padding: 1.0mm 1.3mm; font-size: 6.3pt; }
+table.kv { font-size: 8.2pt; }
+table.kv td:first-child { width: 34mm; color: #565c6c; font-weight: 600; }
+table.kv tbody tr:nth-child(even) td { background: transparent; }
+table.kv td { border-bottom: 0.5pt solid #e6e8ee; }
+table.kv td.k { width: 34mm; color: #565c6c; font-weight: 600; }
+table.kv4 td.k { width: 22mm; color: #565c6c; font-weight: 600; }
+table.kv4 td { border-bottom: 0.5pt solid #e6e8ee; }
+table.kv4 tbody tr:nth-child(even) td { background: transparent; }
+
+.badge { display: inline-block; font-size: 6.3pt; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 0.3mm 1.2mm; border-radius: 1.1mm; white-space: nowrap; line-height: 1.35; }
+.b-ok { background: #e2f3ea; color: #12603b; }
+.b-pend { background: #fdf0d2; color: #855600; }
+.b-fail { background: #fbe7e5; color: #9e2119; }
+.b-src { background: #eceef3; color: #4b5161; }
+.b-rt { background: #e5effa; color: #1a568f; }
+.b-branch { background: #edeafb; color: #4b38b8; }
+.b-iso { background: #fdebed; color: #ad1f40; }
+.b-neutral { background: #eceef3; color: #4b5161; }
+
+.callout { border: 0.6pt solid #dfe2ea; border-left: 2.2pt solid #d92b50; background: #fbfbfc; padding: 2.1mm 2.8mm; margin: 1.8mm 0 2.8mm; break-inside: avoid; font-size: 8.4pt; line-height: 1.4; }
+.callout.warn { border-left-color: #c4860f; background: #fffaf0; }
+.callout.good { border-left-color: #1b8555; background: #f3faf6; }
+.callout.info { border-left-color: #2a6aa8; background: #f4f8fc; }
+.callout .t { font-weight: 700; font-size: 6.9pt; text-transform: uppercase; letter-spacing: .08em; color: #5b6170; display: block; margin-bottom: 0.7mm; }
+.callout p:last-child { margin-bottom: 0; }
+
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4mm; margin: 2.2mm 0 3.2mm; }
+.kpi { border: 0.6pt solid #dfe2ea; border-top: 2pt solid #d92b50; padding: 2.4mm 2.8mm 2.2mm; background: #fff; break-inside: avoid; }
+.kpi .v { font-size: 18.5pt; font-weight: 700; letter-spacing: -0.025em; line-height: 1.02; color: #0f1118; }
+.kpi .v small { font-size: 9.5pt; font-weight: 600; color: #5b6170; letter-spacing: 0; }
+.kpi .l { font-size: 7.5pt; color: #4c5262; margin-top: 1mm; line-height: 1.32; }
+
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.cols2.g3 { gap: 3.5mm; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3.4mm; }
+.cols4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.6mm; }
+.gap-s { margin-bottom: 2mm; }
+
+ul.tight { margin: 0 0 2mm; padding-left: 4mm; }
+ul.tight li { margin: 0 0 0.85mm; }
+ul.tight li::marker { color: #d92b50; }
+ol.tight { margin: 0 0 2mm; padding-left: 4.6mm; }
+ol.tight li { margin: 0 0 0.85mm; }
+ul.plain { list-style: none; margin: 0; padding: 0; }
+ul.plain li { margin: 0 0 1mm; }
+
+.card { border: 0.6pt solid #dfe2ea; background: #fff; padding: 2.4mm 2.8mm; break-inside: avoid; }
+.card h4 { margin-top: 0; }
+.card p:last-child, .card ul:last-child { margin-bottom: 0; }
+.card.accent { border-top: 2pt solid #d92b50; }
+.card.good { border-top: 2pt solid #1b8555; }
+.card.warn { border-top: 2pt solid #c4860f; }
+.card.info { border-top: 2pt solid #2a6aa8; }
+
+.pill { display: inline-block; font-size: 7pt; font-weight: 600; padding: 0.5mm 1.8mm; border-radius: 3mm; background: #f0f1f5; color: #3d4352; margin: 0 1mm 1mm 0; }
+.pill.red { background: #fdebed; color: #ad1f40; }
+.pill.amber { background: #fdf0d2; color: #855600; }
+.pill.green { background: #e2f3ea; color: #12603b; }
+.pill.blue { background: #e5effa; color: #1a568f; }
+.pill.violet { background: #edeafb; color: #4b38b8; }
+
+/* cover */
+.cover { page: cover; height: 296mm; overflow: hidden; position: relative; background: #09090f; color: #f5f5f8; padding: 24mm 20mm 18mm; }
+.cover .glow { position: absolute; border-radius: 50%; }
+.cover .g1 { width: 170mm; height: 170mm; right: -55mm; top: -55mm; background: radial-gradient(circle, rgba(255,55,95,.46) 0%, rgba(255,55,95,0) 68%); }
+.cover .g2 { width: 150mm; height: 150mm; left: -50mm; bottom: 8mm; background: radial-gradient(circle, rgba(34,211,238,.20) 0%, rgba(34,211,238,0) 68%); }
+.cover .g3 { width: 130mm; height: 130mm; right: 10mm; bottom: -40mm; background: radial-gradient(circle, rgba(167,139,250,.24) 0%, rgba(167,139,250,0) 68%); }
+.cover .inner { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; }
+.cover .top { display: flex; justify-content: space-between; align-items: baseline; font-size: 7.6pt; letter-spacing: .16em; text-transform: uppercase; color: #b9bac8; }
+.cover .top b { color: #ff6b8e; font-weight: 700; }
+.cover .mid { margin-top: 34mm; }
+.cover .kicker { font-size: 9pt; letter-spacing: .18em; text-transform: uppercase; color: #ff6b8e; font-weight: 700; margin-bottom: 4mm; }
+.cover h1 { color: #fff; font-size: 46pt; line-height: 0.98; letter-spacing: -0.035em; font-weight: 700; margin: 0 0 3mm; }
+.cover h1 span { color: #ff375f; }
+.cover .sub { font-size: 21pt; font-weight: 300; color: #e6e6ee; letter-spacing: -0.01em; margin-bottom: 5mm; }
+.cover .tag { font-size: 10.5pt; color: #b9bac8; max-width: 130mm; line-height: 1.45; }
+.cover .meta { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2.2mm 8mm; border-top: 0.6pt solid rgba(255,255,255,.18); padding-top: 4.5mm; }
+.cover .meta .k { font-size: 6.8pt; letter-spacing: .12em; text-transform: uppercase; color: #8f90a4; margin-bottom: 0.5mm; }
+.cover .meta .v { font-size: 9pt; color: #f0f0f5; line-height: 1.35; }
+.cover .meta .v.mono { font-size: 8pt; word-break: break-all; }
+.cover .foot { margin-top: 4.5mm; display: flex; justify-content: space-between; align-items: center; font-size: 7.4pt; color: #8f90a4; }
+.cover .chip { display: inline-block; border: 0.6pt solid rgba(255,255,255,.28); border-radius: 3mm; padding: 0.9mm 2.6mm; font-size: 6.4pt; letter-spacing: .05em; text-transform: uppercase; color: #f0f0f5; white-space: nowrap; }
+.cover .chip.red { border-color: rgba(255,55,95,.7); color: #ff8fa8; }
+
+/* TOC */
+.toc { margin: 0 0 3mm; }
+.toc ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 7mm; }
+.toc li { display: flex; align-items: baseline; gap: 1.6mm; font-size: 8.4pt; padding: 0.75mm 0; border-bottom: 0.4pt dotted #cfd3dc; break-inside: avoid; }
+.toc .n { color: #d92b50; font-weight: 700; font-size: 7.4pt; width: 5.5mm; flex: none; }
+.toc .t { flex: 1; }
+.toc .p { color: #565c6c; font-weight: 600; font-size: 7.8pt; }
+
+/* stack diagram */
+.stack { display: flex; flex-direction: column; gap: 1.6mm; margin: 1.6mm 0 3mm; }
+.layer { display: grid; grid-template-columns: 34mm 1fr; gap: 3mm; align-items: center; border: 0.6pt solid #dfe2ea; border-left: 3pt solid #d92b50; padding: 2.2mm 3mm; background: #fff; break-inside: avoid; }
+.layer .ln { font-size: 7pt; text-transform: uppercase; letter-spacing: .09em; font-weight: 700; color: #565c6c; }
+.layer .ln b { display: block; font-size: 9.4pt; letter-spacing: 0; text-transform: none; color: #0f1118; margin-top: 0.4mm; }
+.layer .ld { font-size: 8.2pt; color: #2a2e3a; line-height: 1.38; }
+.layer.l1 { border-left-color: #ff375f; }
+.layer.l2 { border-left-color: #a78bfa; }
+.layer.l3 { border-left-color: #22b8d4; }
+.layer.l4 { border-left-color: #1b8555; }
+.layer.l5 { border-left-color: #c4860f; }
+
+/* pipeline */
+.pipe { display: grid; grid-template-columns: 1fr 5mm 1fr 5mm 1fr 5mm 1fr; align-items: stretch; margin: 1.8mm 0 3mm; }
+.pipe .node { border: 0.6pt solid #dfe2ea; border-top: 2pt solid #d92b50; padding: 2.4mm 2.6mm; background: #fff; break-inside: avoid; }
+.pipe .node .k { font-size: 6.6pt; text-transform: uppercase; letter-spacing: .09em; color: #6a7080; font-weight: 700; }
+.pipe .node .t { font-size: 9.6pt; font-weight: 700; margin: 0.6mm 0 0.8mm; }
+.pipe .node .d { font-size: 7.4pt; color: #4c5262; line-height: 1.32; }
+.pipe .arrow { display: flex; align-items: center; justify-content: center; color: #d92b50; font-size: 12pt; font-weight: 700; }
+
+/* speaker notes */
+.note { break-inside: avoid; border: 0.6pt solid #dfe2ea; border-left: 2.4pt solid #d92b50; background: #fff; padding: 2.2mm 2.8mm 2.0mm; margin: 0 0 2.5mm; }
+.note .nh { display: flex; align-items: baseline; gap: 2.2mm; border-bottom: 0.5pt solid #e6e8ee; padding-bottom: 1.1mm; margin-bottom: 1.1mm; }
+.note .nh .n { font-size: 12pt; font-weight: 700; color: #d92b50; letter-spacing: -0.02em; min-width: 7mm; }
+.note .nh .t { font-size: 10.2pt; font-weight: 650; flex: 1; }
+.note .nh .k { font-size: 6.6pt; text-transform: uppercase; letter-spacing: .08em; color: #6a7080; font-weight: 700; }
+.note .nh .time { font-size: 8pt; font-weight: 700; color: #0f1118; background: #f0f1f5; border-radius: 2.4mm; padding: 0.4mm 2mm; white-space: nowrap; }
+.note .row { display: grid; grid-template-columns: 16.5mm 1fr; gap: 2mm; margin-top: 0.9mm; }
+.note .lab { font-size: 6.5pt; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: #6a7080; padding-top: 0.55mm; }
+.note .row p { margin: 0; font-size: 8.9pt; line-height: 1.38; }
+.note .row.cav .lab { color: #9a6400; }
+.note .row.trn .lab { color: #1a568f; }
+.note .row.trn p { color: #3d4352; font-style: italic; }
+
+/* exec summary */
+.exec h1 { font-size: 23pt; letter-spacing: -0.025em; line-height: 1.08; margin: 0 0 1.6mm; }
+.exec .sub { font-size: 10.2pt; color: #3d4352; margin: 0 0 3mm; max-width: 170mm; }
+.exec .verdict { display: flex; gap: 3mm; align-items: center; border: 0.6pt solid #dfe2ea; border-left: 3pt solid #c4860f; background: #fffaf0; padding: 2.4mm 3mm; margin: 0 0 3mm; }
+.exec .verdict .vt { font-size: 7pt; text-transform: uppercase; letter-spacing: .09em; font-weight: 700; color: #855600; white-space: nowrap; }
+.exec .verdict .vb { font-size: 8.8pt; line-height: 1.38; }
+.exec .kpi { border-top-color: #d92b50; padding: 2.6mm 3mm 2.4mm; }
+.exec .kpi .v { font-size: 22pt; }
+.exec .kpi .l { font-size: 7.8pt; }
+.exec h3 { font-size: 9.6pt; margin: 0 0 1.4mm; padding-bottom: 0.9mm; border-bottom: 1pt solid #171a22; }
+.exec ul.tight li { font-size: 8.5pt; line-height: 1.36; margin-bottom: 0.75mm; }
+.exec .next { border: 0.6pt solid #dfe2ea; border-top: 2pt solid #d92b50; background: #fff; padding: 2.4mm 2.8mm; margin-top: 2.6mm; }
+.exec .next .big { font-size: 10.5pt; font-weight: 700; margin-bottom: 0.8mm; }
+.exec .src { margin-top: 2.6mm; padding-top: 1.6mm; border-top: 0.5pt solid #dfe2ea; font-size: 7.1pt; color: #6a7080; line-height: 1.35; }
+
+@page {
+  size: A4;
+  margin: 17mm 14mm 15mm 14mm;
+  @top-left { content: "LuminaOS 1.1 — Technical Report"; font: 600 6.9pt "Segoe UI", sans-serif; letter-spacing: .09em; text-transform: uppercase; color: #7a8090; vertical-align: bottom; padding-bottom: 2.2mm; }
+  @top-right { content: "26 December 2026"; font: 500 6.9pt "Segoe UI", sans-serif; letter-spacing: .04em; color: #7a8090; vertical-align: bottom; padding-bottom: 2.2mm; }
+  @bottom-left { content: "ISO 795b7ae8…0993 · 2,653,388,800 bytes · 2,069 packages · 65 apps"; font: 500 6.6pt "Segoe UI", sans-serif; color: #8a90a0; vertical-align: top; padding-top: 2.4mm; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 600 6.9pt "Segoe UI", sans-serif; color: #565c6c; vertical-align: top; padding-top: 2.4mm; }
+}
+
+@page cover {
+  margin: 0;
+  @top-left { content: none; } @top-right { content: none; }
+  @bottom-left { content: none; } @bottom-right { content: none; }
+}
+
+.toc-wrap { border-top: 1.2pt solid #171a22; margin-top: 3mm; padding-top: 1.4mm; }
+.toc-h { font-size: 7.2pt; text-transform: uppercase; letter-spacing: .09em; color: #6a7080; font-weight: 700; margin-bottom: 0.8mm; }
+.toc ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 7mm; }
+.toc li { display: flex; align-items: baseline; gap: 1.6mm; font-size: 7.9pt; padding: 0.55mm 0; border-bottom: 0.4pt dotted #cfd3dc; break-inside: avoid; }
+.toc .n { color: #d92b50; font-weight: 700; font-size: 7pt; width: 5mm; flex: none; }
+.toc .t { flex: 1; }
+.toc .t b { font-weight: 650; }
+.toc .t .small { font-size: 6.9pt; color: #6a7080; }
+.toc .p { color: #565c6c; font-weight: 700; font-size: 7.4pt; }
+.kpis.tight { margin: 1.6mm 0 2.4mm; gap: 2.2mm; }
+.kpis.tight .kpi { padding: 1.8mm 2.4mm 1.7mm; }
+.kpis.tight .kpi .v { font-size: 16pt; }
+.kpis.tight .kpi .l { font-size: 7.2pt; margin-top: 0.7mm; }
+table.gate { font-size: 6.7pt; line-height: 1.22; margin-bottom: 1.6mm; }
+table.gate td { padding: 0.42mm 1.1mm; }
+table.gate th { padding: 0.75mm 1.1mm; font-size: 5.9pt; }
+table.gate .badge { font-size: 5.6pt; padding: 0.15mm 0.9mm; }
+table.tight-t td { padding: 0.55mm 1.2mm; }
+table.tight-t th { padding: 0.85mm 1.2mm; }
+.subsec { margin-top: 4.2mm; }
+.subsec h3 { margin-top: 2.2mm; }
+.srclist { columns: 2; column-gap: 3mm; margin-bottom: 1.4mm; }
+.srclist .si { font-size: 6.5pt; line-height: 1.24; padding: 0.2mm 0; break-inside: avoid; color: #2a2e3a; }
+.srclist .si b { color: #1a568f; font-weight: 700; margin-right: 0.8mm; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="inner">
+    <div class="top"><span><b>LuminaOS</b> · Release briefing companion</span><span>26 December 2026</span></div>
+    <div class="mid">
+      <div class="kicker">Technical Report</div>
+      <h1>LuminaOS <span>1.1</span></h1>
+      <div class="sub">A familiar desktop. Built on Debian. In English and Urdu.</div>
+      <div class="tag">One installation image, a custom desktop experience and an evidence-driven release process — what was built, how it was tested, what the numbers are, and what is still open.</div>
+    </div>
+    <div class="meta">
+      <div><div class="k">Version</div><div class="v">LuminaOS 1.1 “Aurora” · <span class="mono">LuminaOS-1.1-amd64.iso</span></div></div>
+      <div><div class="k">Size</div><div class="v">2,653,388,800 bytes (2.65 GB)</div></div>
+      <div><div class="k">Built</div><div class="v">25 Dec 2026, 21:33 PKT · git revision <span class="mono">226bf53</span></div></div>
+      <div><div class="k">Contents</div><div class="v">2,069 packages · 65 apps (23 built-in + 42 Debian) · 2,374 keys each (English, Urdu)</div></div>
+      <div style="grid-column: 1 / -1"><div class="k">SHA-256</div><div class="v mono">795b7ae8a3d0d2522d0d298500c66be047e2dddc68dc1acc414f4c3bf8160993</div></div>
+      <div><div class="k">Release gate</div><div class="v">71 checks — 69 evidenced · 2 pending · 0 failed (97.18%)</div></div>
+      <div><div class="k">Post-ISO branch</div><div class="v">1.1.1 — 8 commits, head <span class="mono">4fd59e6</span> (not in the 1.1 ISO)</div></div>
+    </div>
+    <div class="foot"><span>Prepared for the LuminaOS project · Evidence: release/evidence · Gate report 2026-12-26</span><span class="chip red">VM-validated · NOT READY FOR STABLE</span></div>
+  </div>
+</div>
+
+<div class="section">
+<h2 class="sec"><span class="num">01</span>What LuminaOS is</h2>
+<p class="lede">A complete Linux desktop built on Debian 13, shipped as one 2.65 GB installation image — with its own shell, its own apps, and English and Urdu built in.</p>
+<p>LuminaOS 1.1 is an operating system you can try from a USB stick or a virtual machine, and install on a disk. Debian 13 supplies the kernel (6.12), 2,069 packages, systemd, polkit, APT and the Calamares installer base, so normal Linux programs work. On top sits LuminaOS’s own desktop: top bar, dock, widgets, Start menu, search, notifications, control centre and lock screen. It speaks two languages — English and Urdu, with a full right-to-left layout — and adds 23 built-in entries (20 apps plus Android apps, Install System and First-run setup), a Python backend with a local API on port 7700, the build pipeline and the 71-check release gate.</p>
+<p>The release is validated in VirtualBox: BIOS and UEFI live sessions, an offline install to a 20 GB disk, first boot, user-experience checks, performance and reliability probes, and a deep test of every app and Settings page. Every runtime check is tied to this exact file by its SHA-256 fingerprint. Physical hardware validation is still pending, and the post-ISO fixes live on branch 1.1.1 — neither is inside the 1.1 image.</p>
+<div class="callout info"><span class="t">What it is not</span>LuminaOS is not a new kernel or a new package manager. It is a desktop experience and a release process built on Debian 13.</div>
+<h3>Release identity</h3>
+<table class="kv kv4"><tbody>
+<tr><td class="k">Product / version</td><td>LuminaOS 1.1 “Aurora”</td><td class="k">ISO file</td><td><span class="mono">LuminaOS-1.1-amd64.iso</span></td></tr>
+<tr><td class="k">Size</td><td>2,653,388,800 bytes (2.65 GB)</td><td class="k">Built</td><td>25 Dec 2026, 21:33 PKT (2026-12-25T21:33:18+05:00)</td></tr>
+<tr><td class="k">Git revision</td><td><span class="mono">226bf53</span> (manifest <span class="mono">226bf531f3c5…</span>)</td><td class="k">Packages</td><td>2,069 (Debian 13 base + LuminaOS)</td></tr>
+<tr><td class="k">Apps</td><td>65 (23 built-in + 42 Debian)</td><td class="k">Translation keys</td><td>2,374 each — English and Urdu</td></tr>
+<tr><td class="k">Release gate</td><td>71 checks — 69 evidenced, 2 pending, 0 failed (97.18%)</td><td class="k">Gate verdict</td><td>NOT READY FOR STABLE (pending checks)</td></tr>
+<tr><td class="k">Branch 1.1.1</td><td>8 commits, head <span class="mono">4fd59e6</span> — not in the 1.1 ISO</td><td class="k">Master / docs</td><td><span class="mono">09c92d1</span> / <span class="mono">edaf574</span> lists all 8 fixes</td></tr>
+<tr><td class="k">Next</td><td>Rebuild ~2 h + re-test ~2.5 h ships 1.1.1</td><td class="k">Evidence</td><td>release/evidence — 206 files, tied to the ISO sha256</td></tr>
+</tbody></table>
+<div class="toc-wrap"><div class="toc-h">Contents</div><div class="toc"><ol>
+<li><span class="n">01</span><span class="t"><b>What LuminaOS is</b> <span class="small">— Release identity and the one-paragraph answer</span></span><span class="p">2</span></li>
+<li><span class="n">02</span><span class="t"><b>What we built vs Debian</b> <span class="small">— Which layers come from Debian 13 and which are LuminaOS</span></span><span class="p">3</span></li>
+<li><span class="n">03</span><span class="t"><b>Architecture</b> <span class="small">— Five layers, the shell, the local API and the boundaries</span></span><span class="p">4</span></li>
+<li><span class="n">04</span><span class="t"><b>Build pipeline</b> <span class="small">— Source → root filesystem → squashfs → ISO, and the build record</span></span><span class="p">5</span></li>
+<li><span class="n">05</span><span class="t"><b>Testing methodology</b> <span class="small">— VM configuration, probes, sample counts and evidence rules</span></span><span class="p">6</span></li>
+<li><span class="n">06</span><span class="t"><b>Performance results</b> <span class="small">— Idle CPU, launch times, shell startup, memory, frames, endurance</span></span><span class="p">7</span></li>
+<li><span class="n">07</span><span class="t"><b>Reliability</b> <span class="small">— Low memory, sleep and resume, network disconnection</span></span><span class="p">9</span></li>
+<li><span class="n">08</span><span class="t"><b>Release gate</b> <span class="small">— All 71 checks with status, evidence level and summary</span></span><span class="p">10</span></li>
+<li><span class="n">09</span><span class="t"><b>Deep test</b> <span class="small">— 65-app summary and the installed / live not-opened lists</span></span><span class="p">12</span></li>
+<li><span class="n">10</span><span class="t"><b>1.1.1 fixes</b> <span class="small">— The 8 commits on branch 1.1.1 and the 6 findings they address</span></span><span class="p">13</span></li>
+<li><span class="n">11</span><span class="t"><b>What remains unverified</b> <span class="small">— Pending checks, untested hardware and honest limits</span></span><span class="p">13</span></li>
+<li><span class="n">12</span><span class="t"><b>How to try</b> <span class="small">— The ready VM, the ISO file and giving it to a friend</span></span><span class="p">14</span></li>
+<li><span class="n">13</span><span class="t"><b>Evidence manifest summary</b> <span class="small">— ISO manifest, evidence directory and the evidence chain</span></span><span class="p">14</span></li>
+</ol></div></div>
+</div>
+
+<div class="section">
+<h2 class="sec"><span class="num">02</span>What we built vs Debian</h2>
+<p class="lede">Debian 13 supplies the base; LuminaOS adds the desktop, the apps, the languages and the release process.</p>
+<table class="">
+<colgroup><col style="width:27mm"><col style="width:55mm"><col style="width:100mm"></colgroup>
+<thead><tr>
+<th class="">Layer</th>
+<th class="">From Debian 13</th>
+<th class="">Built by LuminaOS</th>
+</tr></thead><tbody>
+<tr>
+<td class=""><b>Kernel &amp; system</b></td>
+<td class="">kernel 6.12, 2,069 packages, systemd, polkit, APT, Calamares installer base</td>
+<td class="">—</td>
+</tr>
+<tr>
+<td class=""><b>Desktop shell</b></td>
+<td class="">—</td>
+<td class="">top bar, dock, widgets, Start menu, search, notifications, lock screen, control centre; drawn by WebKitGTK</td>
+</tr>
+<tr>
+<td class=""><b>Backend</b></td>
+<td class="">—</td>
+<td class="">Python backend + local API on 127.0.0.1:7700 (token-protected)</td>
+</tr>
+<tr>
+<td class=""><b>Apps</b></td>
+<td class="">42 Debian apps in the menu</td>
+<td class="">23 built-in entries: 20 LuminaOS apps (About LuminaOS, AI Assistant, Calculator, Compatibility Wizard, File Explorer, Kali Terminal, Lumina Rescue, Lumina Store, Maintenance &amp; Recovery, Notepad, Performance, Photos, Security Centre, Settings, Snip, System Check, Task Manager, Terminal, Update Centre, Welcome) + Android apps, Install System, First-run setup</td>
+</tr>
+<tr>
+<td class=""><b>Store &amp; updates</b></td>
+<td class="">APT + polkit machinery</td>
+<td class="">Lumina Store (install, remove, restore) and Update Centre (check, install, history)</td>
+</tr>
+<tr>
+<td class=""><b>Language</b></td>
+<td class="">—</td>
+<td class="">English + Urdu, 2,374 keys each, right-to-left layout, Urdu keyboard, localized backend text</td>
+</tr>
+<tr>
+<td class=""><b>Security &amp; privacy</b></td>
+<td class="">polkit, LightDM, light-locker</td>
+<td class="">Security Centre, Privacy Centre (Data Saver, token API), polkit rules, backups, snapshots, rescue mode</td>
+</tr>
+<tr>
+<td class=""><b>Accessibility</b></td>
+<td class="">Orca, AT-SPI</td>
+<td class="">keyboard navigation with skip links, high contrast, UI scale 80–150%, reduced motion</td>
+</tr>
+<tr>
+<td class=""><b>Build &amp; release</b></td>
+<td class="">—</td>
+<td class="">build.sh pipeline (rootfs → squashfs → ISO), manifest + SHA-256, 71-check release gate, evidence system</td>
+</tr>
+</tbody></table>
+<div class="kpis">
+  <div class="kpi"><div class="v">2,069</div><div class="l">packages in the ISO — Debian 13 base plus the LuminaOS parts</div></div>
+  <div class="kpi"><div class="v">65 <small>apps</small></div><div class="l">23 built by LuminaOS + 42 from Debian, in one menu</div></div>
+  <div class="kpi"><div class="v">2,374</div><div class="l">translation keys in each language — English and Urdu</div></div>
+</div>
+<div class="callout info"><span class="t">The short version</span>Debian gives us the kernel, 2,069 packages, systemd, polkit and APT. LuminaOS adds the desktop shell, the Python backend and local API, 23 built-in entries, the English and Urdu interface, the build pipeline and the 71-check release gate.</div>
+<div class="cols2 g3">
+  <div class="card"><h4>What Debian keeps doing</h4><p>Kernel and drivers, package management (APT), service management (systemd), privilege policy (polkit), the installer base (Calamares), and the 42 Debian applications in the menu — standard machinery, no forks to maintain.</p></div>
+  <div class="card"><h4>What LuminaOS owns</h4><p>The shell and its surfaces, the local API, the 23 built-in entries, the bilingual catalogue and RTL layout, the Store and Update Centre experience, the build pipeline, the release gate and the evidence system.</p></div>
+</div>
+</div>
+
+<div class="section">
+<h2 class="sec"><span class="num">03</span>Architecture</h2>
+<p class="lede">Five layers: you, the LuminaOS apps, the shell, the Debian base, and the hardware or VM.</p>
+<div class="stack"><div class="layer l1"><div class="ln">Layer 1<b>You</b></div><div class="ld">apps, files, settings, search, notifications · English · اردو</div></div>
+<div class="layer l2"><div class="ln">Layer 2<b>LuminaOS apps</b></div><div class="ld">23 built-in entries: 20 apps (Store, Files, Settings, Task Manager, …) + Android apps, Install System, First-run setup · 65 apps in the menu</div></div>
+<div class="layer l3"><div class="ln">Layer 3<b>LuminaOS shell</b></div><div class="ld">top bar, dock, widgets, Start menu, lock screen, notifications · drawn by WebKitGTK · Python backend + local API on :7700</div></div>
+<div class="layer l4"><div class="ln">Layer 4<b>Debian 13 base</b></div><div class="ld">2,069 packages · kernel 6.12 · systemd · polkit · APT · Calamares installer base</div></div>
+<div class="layer l5"><div class="ln">Layer 5<b>Hardware or VM</b></div><div class="ld">BIOS / UEFI PC · VirtualBox (2 vCPU, 4 GB RAM) · 1024×768 up to 2560×1600</div></div></div>
+<div class="cols3">
+  <div class="card accent"><h4>Shell &amp; local API</h4><p>The shell is drawn by WebKitGTK and talks to a Python backend over a local API on <span class="mono">127.0.0.1:7700</span>, protected by a token. API latency is <b>5.1 ms median</b> (60 s probe, 30 samples; p95 12.79 ms). Per-session port/token isolation is documented; the two-session runtime test is still pending.</p></div>
+  <div class="card info"><h4>Motion &amp; display</h4><p>Motion tiers are fixed at <b>110 / 170 / 240 / 380 / 460 ms</b> — every animation picks one. Screens are tested from <b>1024×768 up to 2560×1600</b>. X11 + XRender compositing is the supported path; Wayland is not implemented.</p></div>
+  <div class="card warn"><h4>Boundaries</h4><p>Native X11/GTK apps are not sandboxed and keep their own English interface. Android (Waydroid) is experimental, Wine is best-effort, and AI Assistant needs a user-supplied key. The API token bootstrap is not a local-process boundary.</p></div>
+</div>
+<div class="callout"><span class="t">Reading the stack</span>The shell is a set of WebKitGTK surfaces (top bar, dock, desktop, overlay, app windows) backed by one Python service. Built-in apps are local pages served by that service; Debian apps are ordinary X11/GTK programs launched through the same API. Nothing in the stack replaces Debian’s kernel, package manager or service manager.</div>
+</div>
+
+<div class="section">
+<h2 class="sec"><span class="num">04</span>Build pipeline</h2>
+<p class="lede">Source code becomes a root filesystem, then squashfs, then one ISO file that can be tried live or installed to disk.</p>
+<div class="pipe" style="grid-template-columns: 1fr 4mm 1fr 4mm 1fr 4mm 1fr 4mm 1fr">
+  <div class="node"><div class="k">Step 1</div><div class="t">Source code</div><div class="d">git repository · build.sh orchestrates the build</div></div>
+  <div class="arrow">→</div>
+  <div class="node"><div class="k">Step 2</div><div class="t">Root filesystem</div><div class="d">the whole system: Debian 13 base + LuminaOS packages and files</div></div>
+  <div class="arrow">→</div>
+  <div class="node"><div class="k">Step 3</div><div class="t">squashfs</div><div class="d">compressed, read-only, rebuilt fresh every image · xz, 1M blocks</div></div>
+  <div class="arrow">→</div>
+  <div class="node"><div class="k">Step 4</div><div class="t">ISO file</div><div class="d">2.65 GB · grub-mkrescue · BIOS + UEFI boot · manifest + SHA-256</div></div>
+  <div class="arrow">→</div>
+  <div class="node"><div class="k">Step 5</div><div class="t">Try or install</div><div class="d">live session from the ISO, or Calamares install to disk → first boot</div></div>
+</div>
+<h3>Build record <span class="tag">iso-build-2026-12-25</span></h3>
+<table class="kv"><tbody>
+<tr><td class="k">Build type</td><td>Reconstruction build — the rootfs is the 8916ec5 debootstrap/customize tree patched with the 900f37a + 226bf53 files, re-squashed and re-packed with build.sh’s exact flags; not a fresh debootstrap</td></tr>
+<tr><td class="k">Git revision</td><td><span class="mono">226bf53</span> — build-info.json built 2026-12-25T14:10:11Z</td></tr>
+<tr><td class="k">Fixes included</td><td>GRUB_GFXMODE=1920x1080,1280x800,1024x768,auto + GRUB_GFXPAYLOAD_LINUX=keep; lumina-live-cleanup removes /home/*/Desktop/Install LuminaOS.desktop; org.luminaos.pkg polkit action allow_gui=true</td></tr>
+<tr><td class="k">mksquashfs</td><td>14:10:17–16:09:34 UTC · xz, 1M blocks, 4 vCPUs · SQUASH_RC=0 · wall clock 1 h 59 min incl. ~57 min device offline / VM suspended (~62 min effective)</td></tr>
+<tr><td class="k">grub-mkrescue</td><td>16:17:35–16:18:12 UTC · GRUB_RC=0 · 37 s</td></tr>
+<tr><td class="k">ISO</td><td>2,653,388,800 bytes · SHA-256 <span class="mono">795b7ae8…0993</span> · 2,069 packages · manifest gitRevision <span class="mono">226bf53</span></td></tr>
+<tr><td class="k">Verification</td><td>sha256sum -c OK; manifest gitRevision 226bf53; build record iso-build-2026-12-25 (pass)</td></tr>
+<tr><td class="k">Artifacts</td><td>LuminaOS-1.1-amd64.iso + .sha256 + .manifest.json next to the ISO; archive holds the previous 2025-11-20 release and earlier 1.1 builds (1fe92a0, 42ed9f86, ea06af85)</td></tr>
+<tr><td class="k">Why 226bf53</td><td>polkit 126 pkexec strips DISPLAY/XAUTHORITY unless the action has org.freedesktop.policykit.exec.allow_gui, so lumina-pkg’s desktop-session guard refused pkexec calls (exit 13) on ea06af85; fixed in 226bf53 (policy annotation + regression test)</td></tr>
+</tbody></table>
+<div class="cols2 g3">
+  <div class="callout info"><span class="t">Replay vs rebuild</span>The deck’s “Run the build” button replays the pipeline; a real rebuild takes about two hours. Shipping the 1.1.1 fixes needs a new build (~2 h) and a re-test (~2.5 h).</div>
+  <div class="callout warn"><span class="t">Signing</span>The manifest note says checksums prove file consistency; verify the detached GPG signature (.iso.asc) with the published release key to establish who built it. No .iso.asc is present, and A-03 records that no signed ISO has been built yet.</div>
+</div>
+</div>
+
+<div class="section">
+<h2 class="sec"><span class="num">05</span>Testing methodology</h2>
+<p class="lede">Every run is on the final ISO 795b7ae8 — evidence files sit in release/evidence, tied to the SHA-256. The host is an Intel Core i7-7500U (4 host threads visible to the VM as 2 vCPU) with 7.3 GB RAM.</p>
+<h3>VM configuration</h3>
+<table class="compact">
+<colgroup><col style="width:20mm"><col style="width:64mm"><col style="width:50mm"><col style="width:48mm"></colgroup>
+<thead><tr>
+<th class=""></th>
+<th class="">Installed test VM</th>
+<th class="">Live VM</th>
+<th class="">1.0 baseline VM</th>
+</tr></thead><tbody>
+<tr>
+<td class=""><b>Hypervisor</b></td>
+<td class="">VirtualBox 7.2.22</td>
+<td class="">VirtualBox 7.2.22</td>
+<td class="">VirtualBox 7.2.22</td>
+</tr>
+<tr>
+<td class=""><b>RAM</b></td>
+<td class="">2048 MB + 1973 MiB swap file</td>
+<td class="">2048 MB</td>
+<td class="">2048 MB</td>
+</tr>
+<tr>
+<td class=""><b>vCPU</b></td>
+<td class="">2</td>
+<td class="">2</td>
+<td class="">2</td>
+</tr>
+<tr>
+<td class=""><b>Graphics</b></td>
+<td class="">VBoxSVGA 128 MB · llvmpipe (LLVM 19.1.7, 256 bits) · Mesa 25.0.7</td>
+<td class="">same</td>
+<td class="">same</td>
+</tr>
+<tr>
+<td class=""><b>Display</b></td>
+<td class="">1024×768 (UX checks also 1366×768, 1920×1080, 2560×1600)</td>
+<td class="">1024×768</td>
+<td class="">1024×768</td>
+</tr>
+<tr>
+<td class=""><b>Storage</b></td>
+<td class="">20 GB ext4 VDI (installed)</td>
+<td class="">DVD-only · squashfs + tmpfs overlay</td>
+<td class="">live ISO</td>
+</tr>
+<tr>
+<td class=""><b>User</b></td>
+<td class="">furqan</td>
+<td class="">lumina (auto-login)</td>
+<td class="">lumina (auto-login)</td>
+</tr>
+<tr>
+<td class=""><b>Kernel</b></td>
+<td class="">6.12.122+deb13-amd64</td>
+<td class="">6.12.122+deb13-amd64</td>
+<td class="">6.12.117+deb13-amd64</td>
+</tr>
+</tbody></table>
+<p class="small">The kept VM “LuminaOS 1.1” is 4096 MB / 2 vCPU, 20 GB disk, user furqan, with OpenSky installed at /opt/opensky. The 1.0 baseline ran from the published 1.0 ISO (sha256 16a8802f…) in a live VM, so its storage (tmpfs overlay) differs from the installed 1.1 ext4 disk.</p>
+<h3>Probes and sample counts</h3>
+<table class="compact">
+<colgroup><col style="width:27mm"><col style="width:80mm"><col style="width:40mm"><col style="width:35mm"></colgroup>
+<thead><tr>
+<th class="">Probe / tool</th>
+<th class="">What it measures</th>
+<th class="">Sample count</th>
+<th class="">Gate checks</th>
+</tr></thead><tbody>
+<tr>
+<td class=""><b>validate-guest.py</b></td>
+<td class="">Live session: local API 127.0.0.1:7700, settings schema, 65-app catalogue, system checks, files, GRUB, shortcuts</td>
+<td class="">38 checks × 2 boots (BIOS, UEFI)</td>
+<td class="">A-04, A-05, A-06</td>
+</tr>
+<tr>
+<td class=""><b>Calamares install</b></td>
+<td class="">Offline install to a blank 20 GB VDI (NIC removed); media removal; post-install boot</td>
+<td class="">37 jobs · 869 s (14 min 29 s)</td>
+<td class="">A-07, A-09, A-10, A-13</td>
+</tr>
+<tr>
+<td class=""><b>verify-installed-system.py</b></td>
+<td class="">Installed-system policy check (live-only paths absent, account, autologin)</td>
+<td class="">1 run · ok true · 0 violations</td>
+<td class="">A-11, A-12 (source)</td>
+</tr>
+<tr>
+<td class=""><b>UX evidence</b></td>
+<td class="">Shortcuts, keyboard navigation, themes, small screen, HiDPI, Store, updates</td>
+<td class="">7 checks</td>
+<td class="">F-02, F-05, F-08–F-11, E-02</td>
+</tr>
+<tr>
+<td class=""><b>Idle CPU /proc/stat probe</b></td>
+<td class="">busy = user+nice+system+irq+softirq+steal; iowait counted idle; 1 s samples</td>
+<td class="">60 (balanced) · 30 (low-power)</td>
+<td class="">C-05, C-06</td>
+</tr>
+<tr>
+<td class=""><b>LuminaBench</b></td>
+<td class="">IdleBench, MemoryBench, FileBench; 10 other families reported pending</td>
+<td class="">60 samples per profile (balanced, low-power)</td>
+<td class="">C-02, C-03</td>
+</tr>
+<tr>
+<td class=""><b>Launch probe</b></td>
+<td class="">POST /api/app/open → mapped X window (poll every 20 ms + IsViewable) and /proc process</td>
+<td class="">8 apps × 2 rounds = 16 launches</td>
+<td class="">C-07</td>
+</tr>
+<tr>
+<td class=""><b>Frame probe (XDamage)</b></td>
+<td class="">Every mapped top-level window + client child; burst = events ≤150 ms apart; >20 ms = dropped</td>
+<td class="">6 scenarios × 2 profiles</td>
+<td class="">C-08</td>
+</tr>
+<tr>
+<td class=""><b>Endurance</b></td>
+<td class="">/proc + API sample every 30 s; 11 signals</td>
+<td class="">241 samples over 7,200 s (149 quiet)</td>
+<td class="">C-10, D-12</td>
+</tr>
+<tr>
+<td class=""><b>Low memory</b></td>
+<td class="">memhog allocates 16 MiB chunks until MemAvailable &lt; 200 MiB, holds, releases</td>
+<td class="">1 run · 4 phases</td>
+<td class="">D-07</td>
+</tr>
+<tr>
+<td class=""><b>Sleep / resume</b></td>
+<td class="">POST /api/power suspend → key press → lock screen → unlock → after-probe</td>
+<td class="">1 run · before / after</td>
+<td class="">D-08</td>
+</tr>
+<tr>
+<td class=""><b>Network off</b></td>
+<td class="">Host toggles the VM NIC link (setlinkstate1 off/on) between three phases</td>
+<td class="">3 phases</td>
+<td class="">D-09</td>
+</tr>
+<tr>
+<td class=""><b>Deep test</b></td>
+<td class="">65 apps via API, 28 Settings pages, notifications, search, shell surfaces, journal + app logs</td>
+<td class="">65 installed + 65 live (2 passes) · 28 settings</td>
+<td class="">post-gate deep test</td>
+</tr>
+<tr>
+<td class=""><b>Release gate</b></td>
+<td class="">71 checks; 30 runtime checks are never inferred from source; evidence entries need iso_sha256 + artifact + timestamp</td>
+<td class="">71 checks</td>
+<td class="">all</td>
+</tr>
+</tbody></table>
+<div class="cols2 g3">
+  <div class="callout good"><span class="t">Evidence rules</span>An entry counts only when status = evidenced, evidence is non-empty, the artifact exists, recorded is an ISO-8601 timestamp, and iso_sha256 matches a found ISO. Runtime checks are never inferred from source code. Pending means the evidence does not exist yet — it is not a failure.</div>
+  <div class="callout warn"><span class="t">What the gate counts</span><b>28</b> checks are runtime-evidenced, <b>41</b> are source-evidenced (29 of them still runtimePending), and <b>2</b> are pending with no evidence level. The gate reports 31 runtimePending in total and the verdict NOT READY FOR STABLE.</div>
+</div>
+</div>
+
+<div class="section">
+<h2 class="sec"><span class="num">06</span>Performance results</h2>
+<p class="lede">Measured on the installed 1.1 system from the final ISO 795b7ae8 — VirtualBox 7.2.22, 2 vCPU, 2048 MB RAM, VBoxSVGA 128 MB, llvmpipe software rendering, 1024×768 — unless noted. The 1.0 baseline was measured on the published 1.0 ISO in a live VM.</p>
+<h3>6.1 Idle CPU — both probes</h3>
+<table class="compact">
+<colgroup><col style="width:54mm"><col style="width:26mm"><col style="width:17mm"><col style="width:21mm"><col style="width:21mm"><col style="width:21mm"><col style="width:22mm"></colgroup>
+<thead><tr>
+<th class="">Probe</th>
+<th class="">Profile</th>
+<th class="r">Samples</th>
+<th class="r">Median</th>
+<th class="r">Mean</th>
+<th class="r">p95</th>
+<th class="r">Max</th>
+</tr></thead><tbody>
+<tr>
+<td class="">60 s /proc/stat probe (C-05)</td>
+<td class="">balanced</td>
+<td class="r">60</td>
+<td class="r">1.01%</td>
+<td class="r">1.77%</td>
+<td class="r">8.12%</td>
+<td class="r">9.69%</td>
+</tr>
+<tr>
+<td class="">60 s /proc/stat probe (C-05)</td>
+<td class="">low-power</td>
+<td class="r">30</td>
+<td class="r">0.98%</td>
+<td class="r">1.24%</td>
+<td class="r">4.12%</td>
+<td class="r">4.12%</td>
+</tr>
+<tr>
+<td class="">LuminaBench IdleBench (C-02)</td>
+<td class="">balanced</td>
+<td class="r">60</td>
+<td class="r">0.0%</td>
+<td class="r">1.3%</td>
+<td class="r">7.1%</td>
+<td class="r">15.3%</td>
+</tr>
+<tr>
+<td class="">LuminaBench IdleBench (C-03)</td>
+<td class="">low-power</td>
+<td class="r">60</td>
+<td class="r">1.0%</td>
+<td class="r">1.6%</td>
+<td class="r">5.2%</td>
+<td class="r">22.3%</td>
+</tr>
+<tr>
+<td class="">60 s /proc/stat probe (C-01)</td>
+<td class="">1.0 default</td>
+<td class="r">60</td>
+<td class="r">0.5%</td>
+<td class="r">3.38%</td>
+<td class="r">30.1%</td>
+<td class="r">39.5%</td>
+</tr>
+<tr>
+<td class="">LuminaBench IdleBench (C-01)</td>
+<td class="">1.0 default</td>
+<td class="r">60</td>
+<td class="r">1.0%</td>
+<td class="r">3.07%</td>
+<td class="r">18.2%</td>
+<td class="r">58.2%</td>
+</tr>
+</tbody></table>
+<ul class="tight">
+  <li><b>1.1 balanced:</b> 1.01% median, 1.77% mean, 8.12% p95 over a 60 s /proc/stat probe (60 samples). LuminaBench’s separate 60-sample run agrees: 0.0% median, 1.3% mean, 7.1% p95.</li>
+  <li><b>1.0 vs 1.1:</b> the 1.0 desktop showed periodic 30–39% CPU bursts roughly every 15 s (Xorg ~26%); 1.1 raises the median slightly (0.5% → 1.01%) but removes the bursts (p95 30.1% → 8.12%).</li>
+  <li><b>Low-power:</b> 0.98% median / 1.24% mean / 4.12% p95 (30 samples); LuminaBench 1.0% median / 5.2% p95.</li>
+</ul>
+<h3>6.2 Application launch times <span class="tag">8 built-in apps · 16 launches</span></h3>
+<table class="compact">
+<colgroup><col style="width:48mm"><col style="width:30mm"><col style="width:32mm"><col style="width:36mm"><col style="width:36mm"></colgroup>
+<thead><tr>
+<th class="">Built-in app</th>
+<th class="r">API response</th>
+<th class="r">Process visible</th>
+<th class="r">Window mapped — cold</th>
+<th class="r">Window mapped — warm</th>
+</tr></thead><tbody>
+<tr>
+<td class=""><b>Photos</b></td>
+<td class="r">5.2 ms</td>
+<td class="r">25.7 ms</td>
+<td class="r">992.1 ms</td>
+<td class="r">77.4 ms</td>
+</tr>
+<tr>
+<td class=""><b>Lumina Store</b></td>
+<td class="r">68.1 ms</td>
+<td class="r">138.9 ms</td>
+<td class="r">1,212.7 ms</td>
+<td class="r">4,085.9 ms</td>
+</tr>
+<tr>
+<td class=""><b>Calculator</b></td>
+<td class="r">13.6 ms</td>
+<td class="r">31.7 ms</td>
+<td class="r">1,336.4 ms</td>
+<td class="r">46.1 ms</td>
+</tr>
+<tr>
+<td class=""><b>Settings</b></td>
+<td class="r">9.9 ms</td>
+<td class="r">26.3 ms</td>
+<td class="r">1,383.4 ms</td>
+<td class="r">4,217.2 ms</td>
+</tr>
+<tr>
+<td class=""><b>Notepad</b></td>
+<td class="r">4.6 ms</td>
+<td class="r">105.6 ms</td>
+<td class="r">2,053.5 ms</td>
+<td class="r">3,858.9 ms</td>
+</tr>
+<tr>
+<td class=""><b>File Explorer</b></td>
+<td class="r">13.4 ms</td>
+<td class="r">39.5 ms</td>
+<td class="r">2,617.1 ms</td>
+<td class="r">3,561.8 ms</td>
+</tr>
+<tr>
+<td class=""><b>Task Manager</b></td>
+<td class="r">16.9 ms</td>
+<td class="r">28.0 ms</td>
+<td class="r">4,054.4 ms</td>
+<td class="r">11.7 ms</td>
+</tr>
+<tr>
+<td class=""><b>Update Centre</b></td>
+<td class="r">62.4 ms</td>
+<td class="r">151.7 ms</td>
+<td class="r">4,616.6 ms</td>
+<td class="r">34.8 ms</td>
+</tr>
+</tbody></table>
+<p class="small">Cold = first launch by the probe in this session (the VM had already run UX checks, so the page cache was partly warm); warm = relaunch after close. Ranges across all 16 launches: API response <b>4.3–68.1 ms</b>; process visible <b>20.4–151.7 ms</b> (20–152 ms); window mapped <b>992.1–4,616.6 ms</b> cold (0.99–4.62 s) and <b>11.7–4,217.2 ms</b> warm (0.01–4.22 s). Launch times were measured on the balanced profile only; low-power launch times are not measured.</p>
+<h3>6.3 Shell startup</h3>
+<div class="callout good"><span class="t">Shell startup</span><b>1.55 s → 0.77 s — 50.3% faster (2.01×)</b> with the zygote launcher (a pre-warmed app process that forks a ready child per launch). Source: release data (data/release.json); the zygote launcher is described in LUMI-47.</div>
+<h3>6.4 Memory</h3>
+<table class="compact">
+<colgroup><col style="width:42mm"><col style="width:42mm"><col style="width:54mm"><col style="width:44mm"></colgroup>
+<thead><tr>
+<th class="">Metric</th>
+<th class="">1.0 default</th>
+<th class="">1.1 balanced</th>
+<th class="">1.1 low-power</th>
+</tr></thead><tbody>
+<tr>
+<td class=""><b>Memory used (60 s probe)</b></td>
+<td class="">57.2% (1,121 MiB)</td>
+<td class="">72.8% (1,436.5 MiB of 1,973.6 MiB)</td>
+<td class="">74.0% (1,460.1 MiB)</td>
+</tr>
+<tr>
+<td class=""><b>Available</b></td>
+<td class="">845.6 MiB (probe) · 880 MB (LuminaBench)</td>
+<td class="">537.2 MiB</td>
+<td class="">513.5 MiB</td>
+</tr>
+<tr>
+<td class=""><b>lumina PSS total</b></td>
+<td class="">159.5 MiB* (6 processes)</td>
+<td class="">1,136.7 MiB (23 processes)</td>
+<td class="">1,137.4 MiB (23 processes)</td>
+</tr>
+<tr>
+<td class=""><b>Swap used</b></td>
+<td class="">0 (no swap)</td>
+<td class="">315 MiB of 1,973 MiB</td>
+<td class="">316 MiB of 1,973 MiB</td>
+</tr>
+<tr>
+<td class=""><b>LuminaBench MemoryBench</b></td>
+<td class="">57.5%</td>
+<td class="">72.7%</td>
+<td class="">72.2%</td>
+</tr>
+<tr>
+<td class=""><b>API latency median / p95</b></td>
+<td class="">4.06 / 5.96 ms</td>
+<td class="">5.12 / 12.79 ms</td>
+<td class="">6.25 / 11.3 ms</td>
+</tr>
+</tbody></table>
+<p class="small">* The 1.0 probe listed WebKit processes by truncated <span class="mono">comm</span> and under-counted them; the 1.1 probe reads full <span class="mono">cmdline</span> and includes all 23 lumina/WebKit processes. Honest note: 1.1 keeps a bigger cache and leans on swap on the 2 GB VM — idle RAM use is 72.8% on 1.1 vs 57.2% on 1.0, with 315 MiB swapped.</p>
+<h3>6.5 Frame consistency <span class="tag">XDamage probe · 6 animations</span></h3>
+<table class="compact">
+<colgroup><col style="width:50mm"><col style="width:34mm"><col style="width:32mm"><col style="width:34mm"><col style="width:32mm"></colgroup>
+<thead><tr>
+<th class="">Scenario (XDamage probe)</th>
+<th class="r">Balanced: shell combined</th>
+<th class="r">Balanced: main burst</th>
+<th class="r">Low-power: shell combined</th>
+<th class="r">Low-power: main burst</th>
+</tr></thead><tbody>
+<tr>
+<td class="">Start menu open/close</td>
+<td class="r">29.1 fps</td>
+<td class="r">30.1 fps</td>
+<td class="r">14.3 fps</td>
+<td class="r">28.9 fps</td>
+</tr>
+<tr>
+<td class="">Control Centre open/close</td>
+<td class="r">30.7 fps</td>
+<td class="r">22.1 fps</td>
+<td class="r">11.3 fps</td>
+<td class="r">17.7 fps</td>
+</tr>
+<tr>
+<td class="">Notifications open/close</td>
+<td class="r">35.5 fps</td>
+<td class="r">21.7 fps</td>
+<td class="r">13.0 fps</td>
+<td class="r">26.3 fps</td>
+</tr>
+<tr>
+<td class="">Launchpad open/close</td>
+<td class="r">21.7 fps</td>
+<td class="r">21.6 fps</td>
+<td class="r">9.7 fps</td>
+<td class="r">26.5 fps</td>
+</tr>
+<tr>
+<td class="">Dock hover sweep</td>
+<td class="r">20.3 fps</td>
+<td class="r">21.0 fps</td>
+<td class="r">28.7 fps</td>
+<td class="r">89.8 fps</td>
+</tr>
+<tr>
+<td class="">File Explorer open/close</td>
+<td class="r">17.6 fps</td>
+<td class="r">25.9 fps</td>
+<td class="r">7.8 fps</td>
+<td class="r">31.2 fps</td>
+</tr>
+</tbody></table>
+<p class="small">Shell combined timeline <b>17.6–35.5 fps</b> balanced / <b>7.8–28.7 fps</b> low-power. Overlay main burst <b>21.6–30.1 fps</b> balanced / 17.7–28.9 fps low-power; dock hover burst 21.0 fps balanced / <b>89.8 fps</b> low-power. Frame rates are software-rendered (llvmpipe) in a 2 vCPU VM; a frame over 20 ms is counted as dropped.</p>
+<h3>6.6 Endurance <span class="tag">2 h · 241 samples · every 30 s</span></h3>
+<table class="compact">
+<colgroup><col style="width:24mm"><col style="width:13mm"><col style="width:24mm"><col style="width:46mm"><col style="width:34mm"><col style="width:22mm"><col style="width:19mm"></colgroup>
+<thead><tr>
+<th class="">Window</th>
+<th class="r">Samples</th>
+<th class="">Time (UTC)</th>
+<th class="">Memory MiB start → end (min–max, median)</th>
+<th class="">CPU median / mean / p95 / max</th>
+<th class="">Processes</th>
+<th class="">Open FDs</th>
+</tr></thead><tbody>
+<tr>
+<td class=""><b>Whole run</b></td>
+<td class="r">241</td>
+<td class="">17:14:05–19:14:07</td>
+<td class="">1,413.3 → 983.2 (850.1–1,681.2, 956.3)</td>
+<td class="">1.85 / 7.71 / 48.23 / 91.44%</td>
+<td class="">144 → 141 (max 176)</td>
+<td class="">4,608 → 4,480 (max 9,248)</td>
+</tr>
+<tr>
+<td class=""><b>Early (with perf/probes)</b></td>
+<td class="r">92</td>
+<td class="">17:14:07–17:59:38</td>
+<td class="">1,413.3 → 914.3 (850.1–1,681.2, 1,448.8)</td>
+<td class="">5.29 / 16.64 / 64.53 / 91.44%</td>
+<td class="">141–176</td>
+<td class="">4,480–9,248</td>
+</tr>
+<tr>
+<td class=""><b>Quiet window</b></td>
+<td class="r">149</td>
+<td class="">18:00:08–19:14:07</td>
+<td class="">914.2 → 983.2 (905.7–987.2, 951.3)</td>
+<td class="">1.63 / 2.26 / 4.09 / 30.22%</td>
+<td class="">140–144</td>
+<td class="">4,480–4,640</td>
+</tr>
+</tbody></table>
+<p class="small">Verdict from the tool: <b>observed</b> (it never certifies a pass automatically). Quiet window 18:00–19:14Z (149 samples): memory oscillates in a band (905.7–987.2 MiB, median 951.3) with no monotonic climb; processes 140–144; FDs 4,480–4,640. Background network median 0 bytes per sample; the only large samples (2.8 / 13.2 / 37.9 MB at 17:36–17:37Z) happened while a leftover Firefox window was open. /tmp 22.1 → 30.1 MB; Lumina log volume 31 KB → 462 KB. Milestones 8 h / 24 h / 72 h were not reached.</p>
+</div>
+
+<div class="section">
+<h2 class="sec"><span class="num">07</span>Reliability</h2>
+<p class="lede">Three failure-mode probes on the installed 1.1 system from the final ISO 795b7ae8 (2048 MB + 1,973 MiB swap, 2 vCPU): low memory, sleep and resume, and network disconnection.</p>
+<h3>7.1 Low memory <span class="tag">D-07</span></h3>
+<p>A separate memhog process allocated and touched 16 MiB chunks until MemAvailable fell below 200 MiB, held the pressure, then released it. The probe checked the API, the shell process, a Calculator launch and OOM-kill lines at each phase.</p>
+<table class="compact">
+<colgroup><col style="width:24mm"><col style="width:50mm"><col style="width:32mm"><col style="width:20mm"><col style="width:56mm"></colgroup>
+<thead><tr>
+<th class="">Phase (D-07)</th>
+<th class="">Memory</th>
+<th class="">API</th>
+<th class="">Shell pid</th>
+<th class="">Calculator launch</th>
+</tr></thead><tbody>
+<tr>
+<td class=""><b>Baseline</b></td>
+<td class="">1170.9 MiB available (40.7% used)</td>
+<td class="">ok (78.2 / 11.3 / 2.0 ms)</td>
+<td class="">7787</td>
+<td class="">Calculator 1,256.5 ms</td>
+</tr>
+<tr>
+<td class=""><b>Pressure reached</b></td>
+<td class="">196.7 MiB available (90.0% used) · swap 906.9 MiB</td>
+<td class="">hog allocated 1056 MiB</td>
+<td class="">7787</td>
+<td class="">—</td>
+</tr>
+<tr>
+<td class=""><b>Under pressure</b></td>
+<td class="">299.7 MiB available</td>
+<td class="">ok (2.1 / 2.0 / 3.5 ms)</td>
+<td class="">7787 (alive)</td>
+<td class="">Calculator 880.5 ms; after launch API 117.0 / 193.7 ms; no OOM lines</td>
+</tr>
+<tr>
+<td class=""><b>After release</b></td>
+<td class="">1364.0 MiB available (30.9% used) · swap 1009.5 MiB</td>
+<td class="">ok (16.7 / 3.1 / 1.9 ms)</td>
+<td class="">7787 (alive)</td>
+<td class="">Calculator 1,518.2 ms</td>
+</tr>
+</tbody></table>
+<div class="callout good"><span class="t">Verdict</span>shellSurvived: true · apiAnsweredUnderPressure: true · recovered: true. At the tightest point MemAvailable was 196.7 MiB (90.0% used, swap 906.9 MiB); the API answered in 2.0–3.5 ms, the shell (pid 7787) stayed alive, Calculator still launched in 880.5 ms, and no OOM-kill lines were logged.</div>
+<h3>7.2 Sleep and resume <span class="tag">D-08</span></h3>
+<p><span class="mono">POST /api/power {"action":"suspend"}</span> returned <span class="mono">{"ok": true}</span>; the API locked the session through light-locker and ran <span class="mono">systemctl suspend</span>. The guest screen went black; a key press woke it to the LuminaOS lock screen (“Locked”), the password unlocked it, and the desktop came back with the terminal intact.</p>
+<table class="compact">
+<colgroup><col style="width:36mm"><col style="width:46mm"><col style="width:46mm"><col style="width:54mm"></colgroup>
+<thead><tr>
+<th class="">Check (D-08)</th>
+<th class="">Before suspend</th>
+<th class="">After resume</th>
+<th class="">Result</th>
+</tr></thead><tbody>
+<tr>
+<td class=""><b>Boot id</b></td>
+<td class="">be866f25…</td>
+<td class="">be866f25…</td>
+<td class="">same — no reboot</td>
+</tr>
+<tr>
+<td class=""><b>Uptime</b></td>
+<td class="">12227.2 s</td>
+<td class="">12323.2 s</td>
+<td class="">+96 s</td>
+</tr>
+<tr>
+<td class=""><b>Shell pid</b></td>
+<td class="">7787</td>
+<td class="">7787</td>
+<td class="">survived</td>
+</tr>
+<tr>
+<td class=""><b>API health / stats / settings</b></td>
+<td class="">29.7 / 3.5 / 3.2 ms</td>
+<td class="">32.7 / 3.4 / 2.0 ms</td>
+<td class="">ok before and after</td>
+</tr>
+<tr>
+<td class=""><b>Swap used</b></td>
+<td class="">980 MiB</td>
+<td class="">971 MiB</td>
+<td class="">—</td>
+</tr>
+</tbody></table>
+<p class="small">After resume Calculator launched in 739.5 ms; light-locker and xss-lock were still running; no shell crash log was written. VirtualBox kept the VM state “running” (guest S3 suspend does not change the VM state).</p>
+<h3>7.3 Network disconnection <span class="tag">D-09</span></h3>
+<p>The host toggled the VM NIC link (<span class="mono">VBoxManage controlvm … setlinkstate1 off/on</span>) between three probe phases.</p>
+<table class="compact">
+<colgroup><col style="width:30mm"><col style="width:26mm"><col style="width:24mm"><col style="width:24mm"><col style="width:20mm"><col style="width:30mm"><col style="width:28mm"></colgroup>
+<thead><tr>
+<th class="">Phase (D-09)</th>
+<th class="">enp0s3</th>
+<th class="c">curl gateway</th>
+<th class="c">curl internet</th>
+<th class="">DNS</th>
+<th class="">API health</th>
+<th class="">Shell pid</th>
+</tr></thead><tbody>
+<tr>
+<td class=""><b>Baseline</b></td>
+<td class="">up, carrier 1</td>
+<td class="c">200</td>
+<td class="c">200</td>
+<td class="">resolves</td>
+<td class="">ok (57.2 ms)</td>
+<td class="">7787</td>
+</tr>
+<tr>
+<td class=""><b>Offline (link off)</b></td>
+<td class="">down, carrier 0</td>
+<td class="c">000</td>
+<td class="c">000</td>
+<td class="">fails</td>
+<td class="">ok (30.1 ms)</td>
+<td class="">7787</td>
+</tr>
+<tr>
+<td class=""><b>Reconnect (link on)</b></td>
+<td class="">up, carrier 1</td>
+<td class="c">200</td>
+<td class="c">200</td>
+<td class="">resolves</td>
+<td class="">ok (33.9 ms)</td>
+<td class="">7787</td>
+</tr>
+</tbody></table>
+<p class="small">Offline: <span class="mono">ip route get 1.1.1.1</span> returned “Network is unreachable”; <span class="mono">/api/net</span> and <span class="mono">/api/stats</span> still answered; Update Centre check returned gracefully (ok true, count 0, 2.79 s); Store opened (ok true), <span class="mono">/api/store</span> served the local catalogue, the Store window mapped and closed; the shell survived (pid 7787) and no crash log was written. Reconnect: connectivity, DNS and API restored; Update Centre check ok (2.47 s); Store opened and closed again; shell pid unchanged.</p>
+</div>
+
+<div class="section">
+<h2 class="sec"><span class="num">08</span>Release gate</h2>
+<p class="lede">71 checks — 69 evidenced, 2 pending, 0 failed. That is 97.18% evidence coverage, tied to ISO 795b7ae8 by its SHA-256. The gate verdict is <b>NOT READY FOR STABLE</b> because two checks still have no evidence.</p>
+<div class="kpis tight">
+  <div class="kpi"><div class="v">71</div><div class="l">checks in the release gate across six sections</div></div>
+  <div class="kpi"><div class="v">69 <small>/ 71</small></div><div class="l">evidenced — 97.18% coverage · 0 failed</div></div>
+  <div class="kpi"><div class="v">2</div><div class="l">pending — A-08 physical install, C-11 battery · both need real hardware</div></div>
+</div>
+<div class="cols2 g3">
+  <div><table class="compact">
+<colgroup><col style="width:68mm"><col style="width:28mm"><col style="width:26mm"><col style="width:24mm"><col style="width:36mm"></colgroup>
+<thead><tr>
+<th class="">Section</th>
+<th class="r">Evidenced</th>
+<th class="r">Pending</th>
+<th class="r">Failed</th>
+<th class="r">Runtime pending</th>
+</tr></thead><tbody>
+<tr>
+<td class=""><b>A. Build and installation</b></td>
+<td class="r">13 / 14</td>
+<td class="r">1</td>
+<td class="r">0</td>
+<td class="r">5</td>
+</tr>
+<tr>
+<td class=""><b>B. Security</b></td>
+<td class="r">12 / 12</td>
+<td class="r">0</td>
+<td class="r">0</td>
+<td class="r">7</td>
+</tr>
+<tr>
+<td class=""><b>C. Performance</b></td>
+<td class="r">11 / 12</td>
+<td class="r">1</td>
+<td class="r">0</td>
+<td class="r">3</td>
+</tr>
+<tr>
+<td class=""><b>D. Reliability</b></td>
+<td class="r">12 / 12</td>
+<td class="r">0</td>
+<td class="r">0</td>
+<td class="r">8</td>
+</tr>
+<tr>
+<td class=""><b>E. Updates and maintenance</b></td>
+<td class="r">9 / 9</td>
+<td class="r">0</td>
+<td class="r">0</td>
+<td class="r">4</td>
+</tr>
+<tr>
+<td class=""><b>F. User experience</b></td>
+<td class="r">12 / 12</td>
+<td class="r">0</td>
+<td class="r">0</td>
+<td class="r">4</td>
+</tr>
+</tbody></table></div>
+  <div>
+    <div class="callout warn" style="margin-top:0"><span class="t">The 2 pending checks</span><b>A-08 Physical installation verified</b> — requires physical hardware test.<br><b>C-11 Battery behavior tested</b> — pending physical laptop test.</div>
+    <div class="callout info"><span class="t">How the evidence is counted</span>Gate report generated 2026-12-26T10:31:44+0500. gate-evidence.json: 30 entries, 28 valid, 0 problems, 2 ignored. Evidence records: 1 valid (iso-build-2026-12-25), 0 problems. Evidence levels: 28 runtime, 41 source, 2 none; 31 checks runtimePending.</div>
+  </div>
+</div>
+<p class="small" style="margin-bottom:1.4mm">Evidence coverage is not the same as being 97% ready: it means 69 of 71 defined checks have a recorded result on this build. <b>Runtime</b> = exercised on the final ISO; <b>Source</b> = verified from the repository tree, with runtime confirmation still pending for 29 of them; <b>None</b> = pending.</p>
+<h3 style="margin-top:1.6mm">All 71 checks</h3>
+<table class="compact gate">
+<colgroup><col style="width:8mm"><col style="width:41mm"><col style="width:14mm"><col style="width:12mm"><col style="width:107mm"></colgroup>
+<thead><tr>
+<th class="">ID</th>
+<th class="">Requirement</th>
+<th class="">Status</th>
+<th class="">Level</th>
+<th class="">Evidence summary</th>
+</tr></thead><tbody>
+<tr>
+<td class=""><b class="mono">A-01</b></td>
+<td class="">Clean build succeeds</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">ISO rebuilt from patched 8916ec5 rootfs (git 226bf53); mksquashfs + grub-mkrescue rc=0; sha256sum -c OK</td>
+</tr>
+<tr>
+<td class=""><b class="mono">A-02</b></td>
+<td class="">Build manifest recorded</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">tools/build-manifest.py wired into build.sh; no completed build manifest yet</td>
+</tr>
+<tr>
+<td class=""><b class="mono">A-03</b></td>
+<td class="">Release artifacts authenticated</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">Signing/verification tooling present; no signed ISO built yet</td>
+</tr>
+<tr>
+<td class=""><b class="mono">A-04</b></td>
+<td class="">BIOS boot verified</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">VirtualBox BIOS, DVD-only, 2048 MB / 2 vCPU: GRUB → live desktop; validate-guest 38/38; desktop at 140 s</td>
+</tr>
+<tr>
+<td class=""><b class="mono">A-05</b></td>
+<td class="">UEFI boot verified</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">VirtualBox EFI, DVD-only, 2048 MB / 2 vCPU: EFI GRUB → live desktop; validate-guest 38/38; desktop at 130 s</td>
+</tr>
+<tr>
+<td class=""><b class="mono">A-06</b></td>
+<td class="">Live desktop functional</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">Live session (BIOS + UEFI): validate-guest 38/38; Calculator opened via API; 65-app catalogue</td>
+</tr>
+<tr>
+<td class=""><b class="mono">A-07</b></td>
+<td class="">Installation to disposable disk verified</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">Calamares to blank 20 GB VDI (ext4, MSDOS, /dev/sda): 37/37 jobs, completion succeeded</td>
+</tr>
+<tr>
+<td class=""><b class="mono">A-08</b></td>
+<td class="">Physical installation verified</td>
+<td class=""><span class="badge b-pend">Pending</span></td>
+<td class=""><span class="badge b-src">None</span></td>
+<td class="">Requires physical hardware test</td>
+</tr>
+<tr>
+<td class=""><b class="mono">A-09</b></td>
+<td class="">Offline installation verified</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">Install with NIC removed (only lo, no route): Calamares 37/37 jobs offline; installed system booted</td>
+</tr>
+<tr>
+<td class=""><b class="mono">A-10</b></td>
+<td class="">Post-installation boot verified</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">As-installed GRUB booted from disk with ISO detached: greeter at 44 s, desktop at 1024×768</td>
+</tr>
+<tr>
+<td class=""><b class="mono">A-11</b></td>
+<td class="">Live-session defaults absent from installed system</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">Cleanup specification + Calamares shellprocess implemented; runtime check pending</td>
+</tr>
+<tr>
+<td class=""><b class="mono">A-12</b></td>
+<td class="">Correct personal account created</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">Calamares users.conf sets doAutologin: false; runtime install pending</td>
+</tr>
+<tr>
+<td class=""><b class="mono">A-13</b></td>
+<td class="">Installation media removal verified</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">ISO ejected (SATA-1-0=emptydrive); VM booted from disk to greeter and furqan desktop</td>
+</tr>
+<tr>
+<td class=""><b class="mono">A-14</b></td>
+<td class="">Unsupported installation scenarios documented</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">KNOWN-ISSUES.md</td>
+</tr>
+<tr>
+<td class=""><b class="mono">B-01</b></td>
+<td class="">Authorization model documented</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">docs/security/SECURITY-ARCHITECTURE.md</td>
+</tr>
+<tr>
+<td class=""><b class="mono">B-02</b></td>
+<td class="">Sensitive system operations appropriately authorized</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">polkit auth_admin + manage-units removed; runtime verification pending</td>
+</tr>
+<tr>
+<td class=""><b class="mono">B-03</b></td>
+<td class="">Privileged Store operations reviewed</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">lumina-pkg argument validation + core package protection</td>
+</tr>
+<tr>
+<td class=""><b class="mono">B-04</b></td>
+<td class="">Session isolation reviewed</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">Per-session port/token isolation documented; two-session runtime test pending</td>
+</tr>
+<tr>
+<td class=""><b class="mono">B-05</b></td>
+<td class="">WebKit security configuration verified</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">CSP + Referrer-Policy on HTML; runtime WebKit audit pending</td>
+</tr>
+<tr>
+<td class=""><b class="mono">B-06</b></td>
+<td class="">Login protection verified</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">LightDM greeter configured; runtime PAM test pending</td>
+</tr>
+<tr>
+<td class=""><b class="mono">B-07</b></td>
+<td class="">Screen locking verified</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">light-locker/LightDM lock implemented; crash/VT-switch test pending</td>
+</tr>
+<tr>
+<td class=""><b class="mono">B-08</b></td>
+<td class="">Installed credentials protected</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">Keyring or 0600 file, token 0600; runtime permission audit pending</td>
+</tr>
+<tr>
+<td class=""><b class="mono">B-09</b></td>
+<td class="">Software sources documented</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">Security Centre checks APT sources for insecure options</td>
+</tr>
+<tr>
+<td class=""><b class="mono">B-10</b></td>
+<td class="">Security update delivery established</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">Daily timer enabled in build; delivery test pending</td>
+</tr>
+<tr>
+<td class=""><b class="mono">B-11</b></td>
+<td class="">Security reporting process established</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">docs/security/INCIDENT-RESPONSE.md</td>
+</tr>
+<tr>
+<td class=""><b class="mono">B-12</b></td>
+<td class="">Private information excluded from routine diagnostics</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">Diagnostics omit audit/shell logs by default</td>
+</tr>
+<tr>
+<td class=""><b class="mono">C-01</b></td>
+<td class="">1.0 baseline recorded</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">1.0 baseline on published 1.0 ISO (16a8802f…) in VirtualBox live VM, 2048 MB / 2 vCPU</td>
+</tr>
+<tr>
+<td class=""><b class="mono">C-02</b></td>
+<td class="">1.1 Balanced benchmark recorded</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">LuminaBench 1.1-balanced on installed 1.1: IdleBench 0.0% median / 7.1% p95; MemoryBench 72.7%</td>
+</tr>
+<tr>
+<td class=""><b class="mono">C-03</b></td>
+<td class="">1.1 Low-power benchmark recorded</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">LuminaBench 1.1-low-power: IdleBench 1.0% median / 5.2% p95; MemoryBench 72.2%</td>
+</tr>
+<tr>
+<td class=""><b class="mono">C-04</b></td>
+<td class="">Independent measurement corroborates results</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">LuminaBench reads /proc independently; no measured report yet</td>
+</tr>
+<tr>
+<td class=""><b class="mono">C-05</b></td>
+<td class="">Idle CPU documented</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">60 s /proc/stat probe: balanced 1.01% median / 1.77% mean / 8.12% p95; low-power 0.98% / 1.24% / 4.12%</td>
+</tr>
+<tr>
+<td class=""><b class="mono">C-06</b></td>
+<td class="">Memory documented</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">60 s probe: 72.8% used (1,436.5 MiB of 1,973.6 MiB, 537.2 MiB free); PSS 1,136.7 MiB / 23 procs</td>
+</tr>
+<tr>
+<td class=""><b class="mono">C-07</b></td>
+<td class="">Application launch times measured</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">8 built-in apps via POST /api/app/open: process 20–152 ms; window 0.99–4.62 s cold; API 4.3–68.1 ms</td>
+</tr>
+<tr>
+<td class=""><b class="mono">C-08</b></td>
+<td class="">Frame consistency measured</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">XDamage probe, 6 animations: shell combined 17.6–35.5 fps balanced; overlay burst 21.6–30.1 fps</td>
+</tr>
+<tr>
+<td class=""><b class="mono">C-09</b></td>
+<td class="">Wallpaper memory evaluated</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">Arithmetic estimates in LuminaBench; actual pipeline profiling pending</td>
+</tr>
+<tr>
+<td class=""><b class="mono">C-10</b></td>
+<td class="">Long-duration memory behavior evaluated</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">2 h endurance, 241 samples: quiet window 914.2 → 983.2 MiB (905.7–987.2, median 951.3), no climb</td>
+</tr>
+<tr>
+<td class=""><b class="mono">C-11</b></td>
+<td class="">Battery behavior tested</td>
+<td class=""><span class="badge b-pend">Pending</span></td>
+<td class=""><span class="badge b-src">None</span></td>
+<td class="">Pending physical laptop test</td>
+</tr>
+<tr>
+<td class=""><b class="mono">C-12</b></td>
+<td class="">Performance claims supported by evidence</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">Compatibility matrix uses Pending rather than fabricated results</td>
+</tr>
+<tr>
+<td class=""><b class="mono">D-01</b></td>
+<td class="">Application failure handling verified</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">Five-state design + escaped errors; runtime failure injection pending</td>
+</tr>
+<tr>
+<td class=""><b class="mono">D-02</b></td>
+<td class="">Shell recovery tested</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">Bounded supervisor implemented; runtime crash injection pending</td>
+</tr>
+<tr>
+<td class=""><b class="mono">D-03</b></td>
+<td class="">Settings recovery tested</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">Atomic writes, corrupt backup, reversible revisions; restore test pending</td>
+</tr>
+<tr>
+<td class=""><b class="mono">D-04</b></td>
+<td class="">Unsaved document recovery tested</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">Notepad draft autosave/recovery implemented; runtime test pending</td>
+</tr>
+<tr>
+<td class=""><b class="mono">D-05</b></td>
+<td class="">Interrupted file operation behavior tested</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">Atomic .part finalisation + operation cancellation; runtime test pending</td>
+</tr>
+<tr>
+<td class=""><b class="mono">D-06</b></td>
+<td class="">Low storage tested</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">Pre-check implemented; low-storage runtime test pending</td>
+</tr>
+<tr>
+<td class=""><b class="mono">D-07</b></td>
+<td class="">Low memory tested</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">memhog 1,056 MiB → MemAvailable 196.7 MiB (90.0% used); API answered, shell alive, no OOM lines</td>
+</tr>
+<tr>
+<td class=""><b class="mono">D-08</b></td>
+<td class="">Sleep and resume tested</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">POST /api/power suspend → lock screen → unlock: same boot id, shell pid 7787 survived, API ok</td>
+</tr>
+<tr>
+<td class=""><b class="mono">D-09</b></td>
+<td class="">Network disconnection tested</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">NIC link off/on: offline curl 000, DNS fails, API ok 30.1 ms, shell alive; reconnect restored</td>
+</tr>
+<tr>
+<td class=""><b class="mono">D-10</b></td>
+<td class="">Safe graphics tested</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">GRUB safe-graphics entry implemented; boot test pending</td>
+</tr>
+<tr>
+<td class=""><b class="mono">D-11</b></td>
+<td class="">Minimal desktop tested</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">Minimal session implemented; boot test pending</td>
+</tr>
+<tr>
+<td class=""><b class="mono">D-12</b></td>
+<td class="">Extended endurance test passed</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">2 h endurance run completed (7,200 s, 241 samples, 17:14:05Z–19:14:07Z); verdict observed</td>
+</tr>
+<tr>
+<td class=""><b class="mono">E-01</b></td>
+<td class="">Desktop packages versioned</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">packaging/build-packages.sh defines versioned .deb set; 6 packages built; runtime install evidence pending</td>
+</tr>
+<tr>
+<td class=""><b class="mono">E-02</b></td>
+<td class="">Upgrade workflow tested</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">Update Centre: check job done (3 updates), install job done, 3 packages upgraded, history entries</td>
+</tr>
+<tr>
+<td class=""><b class="mono">E-03</b></td>
+<td class="">Update history available</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">api.py update history</td>
+</tr>
+<tr>
+<td class=""><b class="mono">E-04</b></td>
+<td class="">Failed update recovery tested</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">Journal + repair UI implemented; runtime interrupted-update test pending</td>
+</tr>
+<tr>
+<td class=""><b class="mono">E-05</b></td>
+<td class="">Release channels documented</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">ROADMAP.md + Update Centre channel info</td>
+</tr>
+<tr>
+<td class=""><b class="mono">E-06</b></td>
+<td class="">Previous release artifacts archived</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">Archive holds previous 2025-11-20 release + earlier 1.1 builds (1fe92a0, 42ed9f86, ea06af85)</td>
+</tr>
+<tr>
+<td class=""><b class="mono">E-07</b></td>
+<td class="">Support lifecycle documented</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">docs/security/SUPPORTED-RELEASES.md</td>
+</tr>
+<tr>
+<td class=""><b class="mono">E-08</b></td>
+<td class="">Backup restoration verified</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">Unit-tested staging/rollback; full restore on built ISO pending</td>
+</tr>
+<tr>
+<td class=""><b class="mono">E-09</b></td>
+<td class="">Software inventory recorded</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">SBOM generator wired into build; no built image inventory yet</td>
+</tr>
+<tr>
+<td class=""><b class="mono">F-01</b></td>
+<td class="">No misleading placeholder features</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">Unknown/0 distinction + honest errors; full UI audit pending</td>
+</tr>
+<tr>
+<td class=""><b class="mono">F-02</b></td>
+<td class="">Desktop shortcuts function correctly</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">Calculator.desktop on ~/Desktop appeared in icon grid; real double-click launched Calculator</td>
+</tr>
+<tr>
+<td class=""><b class="mono">F-03</b></td>
+<td class="">Files operations reliable</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">Incremental large-directory rendering + tests; runtime 50k-item test pending</td>
+</tr>
+<tr>
+<td class=""><b class="mono">F-04</b></td>
+<td class="">Settings reflect actual system state</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">Requested/saved/effective state + reversible revisions</td>
+</tr>
+<tr>
+<td class=""><b class="mono">F-05</b></td>
+<td class="">Store installation and removal verified</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">Lumina Store: remove Mines (dpkg not-installed), install (dpkg installed), restore; history entries</td>
+</tr>
+<tr>
+<td class=""><b class="mono">F-06</b></td>
+<td class="">Task Manager accurately reports supported statistics</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">First sample unknown, guest exclusion, iowait idle; runtime comparison pending</td>
+</tr>
+<tr>
+<td class=""><b class="mono">F-07</b></td>
+<td class="">Accessibility basics verified</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">Real backend checks + Orca focus bridge; runtime keyboard/screen-reader test pending</td>
+</tr>
+<tr>
+<td class=""><b class="mono">F-08</b></td>
+<td class="">Keyboard navigation verified</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">Keyboard-only: Super opens Start, Escape closes, type &#x27;calc&#x27; + Down + Enter launches Calc; Tab focus</td>
+</tr>
+<tr>
+<td class=""><b class="mono">F-09</b></td>
+<td class="">Light and dark themes verified</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">Theme light → dark via /api/settings; screenshots mean gray 0.4156 → 0.199; native GTK dark</td>
+</tr>
+<tr>
+<td class=""><b class="mono">F-10</b></td>
+<td class="">Small-screen layouts verified</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">Display set to 1366×768 via /api/display (xrandr confirmed); desktop, Start, Settings captured</td>
+</tr>
+<tr>
+<td class=""><b class="mono">F-11</b></td>
+<td class="">High-resolution display behavior verified</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-rt">Runtime</span></td>
+<td class="">1920×1080 and 2560×1600 captured; UI scale 150 → text-scaling-factor 1.5</td>
+</tr>
+<tr>
+<td class=""><b class="mono">F-12</b></td>
+<td class="">Known limitations documented</td>
+<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-src">Source</span></td>
+<td class="">KNOWN-ISSUES.md</td>
+</tr>
+</tbody></table>
+</div>
+
+<div class="section">
+<h2 class="sec"><span class="num">09</span>Deep test</h2>
+<p class="lede">After the gate, the deep test opened every app in the 65-app catalogue, all 28 Settings pages, notifications, search and the shell surfaces — on the installed system and in the live session.</p>
+<div class="kpis tight">
+  <div class="kpi"><div class="v">58 <small>/ 65</small></div><div class="l">apps opened on the installed system — 21/23 built-in, 37/42 Debian</div></div>
+  <div class="kpi"><div class="v">53 <small>/ 65</small></div><div class="l">apps opened in the live session — 21/23 built-in, 32/42 Debian</div></div>
+  <div class="kpi"><div class="v">28 <small>/ 28</small></div><div class="l">Settings pages on installed (27/28 live — Sound page logged a WebKit internal error)</div></div>
+</div>
+<p><b>Installed run</b> (VM 2048 MB / 2 vCPU, 1920×1080, 2026-12-25 20:56:08 UTC, 726.3 s): 58/65 apps, 28/28 Settings pages, notifications pass, search pass (lens calc 2+2 = 4, lens apps, fs search), Start / Control Centre / command palette pass. Journal: 29 → 35 err lines; the 6 new lines are Kali Terminal sudo auth failures. App log hits: 162, all in <span class="mono">lumina-shell.log</span> (Kdenlive QML TypeErrors, darktable import lines, two soffice GLib-GObject-CRITICALs, one WebKit GPU ContextResult::kTransientFailure); <span class="mono">app-*.log</span> carry only the Gtk deprecation warning and the Task Manager exceptions.</p>
+<p><b>Live run</b> (VM 2048 MB / 2 vCPU, 1024×768, two passes): pass A 03:35:06–04:20 UTC tested all 65 apps — 52 pass, 13 fail; the shell froze at app 65 (Wireshark) after 64 apps in one boot. Pass B (fresh boot, 04:23:14–04:27:15 UTC, 229.2 s): Wireshark pass (17.5 s), Settings 27/28 (Sound page WebKit internal error), notifications / search / shell surfaces pass, journal 5 err lines, 0 new, log error hits 0. Combined live: 53/65 apps, 12 fail — all slow-start / harness-limit cases, none a crash. The 2 GB live session is 5–10× slower than installed; its root is a tmpfs overlay with no swap.</p>
+<h3>Installed — the 7 apps that did not open</h3>
+<table class="compact tight-t">
+<colgroup><col style="width:31mm"><col style="width:108mm"><col style="width:43mm"></colgroup>
+<thead><tr>
+<th class="">Installed — not opened (7)</th>
+<th class="">Why</th>
+<th class="">Classification</th>
+</tr></thead><tbody>
+<tr>
+<td class=""><b>Android apps</b></td>
+<td class="">Waydroid not installed; launcher exits 1 and posts a notification (“Android support is not installed…”).</td>
+<td class="">Expected / documented</td>
+</tr>
+<tr>
+<td class=""><b>GParted</b></td>
+<td class="">Root-only app: polkit “Authentication is required” prompt appeared; harness cancels polkit prompts.</td>
+<td class="">Expected</td>
+</tr>
+<tr>
+<td class=""><b>Install System</b></td>
+<td class="">Exec=sh -c &quot;pkexec calamares&quot; → polkit root auth prompt, cancelled by the harness.</td>
+<td class="">Expected</td>
+</tr>
+<tr>
+<td class=""><b>Krita</b></td>
+<td class="">Splash “Loading resources…” still up after 25 s; process alive; skip-tasklist splash not in /api/windows.</td>
+<td class="">Slow first start</td>
+</tr>
+<tr>
+<td class=""><b>Onboard</b></td>
+<td class="">On-screen keyboard visible in the screenshot but skip-tasklist → not listed by /api/windows; process alive.</td>
+<td class="">Harness matching limitation</td>
+</tr>
+<tr>
+<td class=""><b>Thunderbird</b></td>
+<td class="">Main window opened at 5.9 s; harness matched an early window replaced during settle.</td>
+<td class="">Timing artifact</td>
+</tr>
+<tr>
+<td class=""><b>Winetricks</b></td>
+<td class="">First-run Wine prefix update dialog; process alive.</td>
+<td class="">Expected first-run behaviour</td>
+</tr>
+</tbody></table>
+<h3>Live — the 12 apps that did not open</h3>
+<table class="compact tight-t">
+<colgroup><col style="width:31mm"><col style="width:108mm"><col style="width:43mm"></colgroup>
+<thead><tr>
+<th class="">Live — not opened (12)</th>
+<th class="">Why</th>
+<th class="">Classification</th>
+</tr></thead><tbody>
+<tr>
+<td class=""><b>Android apps</b></td>
+<td class="">Waydroid not installed (same as installed).</td>
+<td class="">Expected</td>
+</tr>
+<tr>
+<td class=""><b>Chromium Web Browser</b></td>
+<td class="">Window found at 52.6 s (installed 4.0 s), then close=False — API close + SIGTERM/SIGKILL did not close it.</td>
+<td class="">Slow start on live</td>
+</tr>
+<tr>
+<td class=""><b>GNU Image Manipulation Program</b></td>
+<td class="">No window within 60 s; process alive (installed 20.2 s).</td>
+<td class="">Slow start on live</td>
+</tr>
+<tr>
+<td class=""><b>Install System</b></td>
+<td class="">Calamares window at 6.6 s shows “does not satisfy the minimum requirements” (no target disk, 2 GB RAM); root-owned window not closable as lumina.</td>
+<td class="">Expected on this VM</td>
+</tr>
+<tr>
+<td class=""><b>Kdenlive</b></td>
+<td class="">No window within 60 s; process alive (installed 10.2 s).</td>
+<td class="">Slow start on live</td>
+</tr>
+<tr>
+<td class=""><b>Krita</b></td>
+<td class="">No window within 60 s; process alive (installed &gt;25 s splash).</td>
+<td class="">Slow start on live</td>
+</tr>
+<tr>
+<td class=""><b>LibreOffice Draw</b></td>
+<td class="">No window within 60 s; process alive (startcenter 30.5 s, calc 42.1 s, writer 34.1 s passed).</td>
+<td class="">Slow start on live</td>
+</tr>
+<tr>
+<td class=""><b>LibreOffice Impress</b></td>
+<td class="">No window within 60 s; process alive.</td>
+<td class="">Slow start on live</td>
+</tr>
+<tr>
+<td class=""><b>Onboard</b></td>
+<td class="">Skip-tasklist window not in /api/windows; process alive.</td>
+<td class="">Harness limitation</td>
+</tr>
+<tr>
+<td class=""><b>Shotcut</b></td>
+<td class="">No window within 60 s; process alive.</td>
+<td class="">Slow start on live</td>
+</tr>
+<tr>
+<td class=""><b>Thunderbird</b></td>
+<td class="">No window within 60 s; process alive.</td>
+<td class="">Slow start on live</td>
+</tr>
+<tr>
+<td class=""><b>Winetricks</b></td>
+<td class="">No window within 60 s; process alive — Wine prefix update dialog.</td>
+<td class="">Expected first-run behaviour</td>
+</tr>
+</tbody></table>
+<div class="callout warn"><span class="t">The one real shipped defect</span><b>Task Manager → Processes page is blank</b> in the 1.1 ISO: the row renderer inside <span class="mono">R.proc</span> in <span class="mono">src/ui/apps/taskmgr.html</span> was named <span class="mono">tr</span>, shadowing the <span class="mono">tr()</span> translation helper, so every poll threw a TypeError and no process rows rendered. Fixed on branch 1.1.1 (<span class="mono">a3356de</span>); not in the shipped ISO. See §10.</div>
+</div>
+
+<div class="section">
+<h2 class="sec"><span class="num">10</span>1.1.1 fixes — 8 commits</h2>
+<p class="lede">Branch 1.1.1 (head <span class="mono">4fd59e6</span>) carries the post-ISO fixes for the next build. Master is the release state (head <span class="mono">09c92d1</span>); docs commit <span class="mono">edaf574</span> lists all 8. None are inside the 1.1 ISO.</p>
+<table class="compact tight-t">
+<colgroup><col style="width:5mm"><col style="width:14mm"><col style="width:46mm"><col style="width:50mm"><col style="width:45mm"><col style="width:22mm"></colgroup>
+<thead><tr>
+<th class="r">#</th>
+<th class="">Commit</th>
+<th class="">Title</th>
+<th class="">What it changes</th>
+<th class="">Finding addressed</th>
+<th class="">Area</th>
+</tr></thead><tbody>
+<tr>
+<td class="r">1</td>
+<td class=""><b class="mono">24f6ca4</b></td>
+<td class="">LUMI-61: surface swallowed backend error-handling failures</td>
+<td class="">Six sites in api.py + lumina-pkg 7z failure now log and return errors</td>
+<td class="">Some failures silently ignored</td>
+<td class="">Reliability</td>
+</tr>
+<tr>
+<td class="r">2</td>
+<td class=""><b class="mono">a56ac72</b></td>
+<td class="">Tests: update release assertions for final ISO docs (795b7ae8)</td>
+<td class="">Release test assertions for the final ISO docs</td>
+<td class="">— (not a defect fix)</td>
+<td class="">Tests</td>
+</tr>
+<tr>
+<td class="r">3</td>
+<td class=""><b class="mono">5e6d425</b></td>
+<td class="">LUMI-60: localize UI strings, fix a11y gaps and surface UI errors</td>
+<td class="">~72 strings localized (60 new keys → 2,436 each), a11y gaps, UI error handling</td>
+<td class="">~72 UI strings not translated to Urdu</td>
+<td class="">Localisation</td>
+</tr>
+<tr>
+<td class="r">4</td>
+<td class=""><b class="mono">a3356de</b></td>
+<td class="">LUMI-66: fix Task Manager Processes page blank (tr shadowing)</td>
+<td class="">Row renderer renamed tr → row (2 lines in taskmgr.html); verified 4/4 rows</td>
+<td class="">Task Manager → Processes page blank</td>
+<td class="">Functional defect</td>
+</tr>
+<tr>
+<td class="r">5</td>
+<td class=""><b class="mono">07465fc</b></td>
+<td class="">LUMI-67: fix Kali Terminal sudo noise; drop misplaced greeter resettable call</td>
+<td class="">Helper written to ~/.local/bin with no sudo; greeter CRITICAL removed</td>
+<td class="">Kali Terminal sudo errors in the log (+ greeter CRITICAL)</td>
+<td class="">Permissions / logging</td>
+</tr>
+<tr>
+<td class="r">6</td>
+<td class=""><b class="mono">535681f</b></td>
+<td class="">LUMI-71: separate desktop widget cards (tighter card shadow, wider gap)</td>
+<td class="">Gap 14 → 16 px, card-sized shadow; light gap darkening 48.4 → 12.0</td>
+<td class="">Widget cards looked like one block in light theme</td>
+<td class="">Visual</td>
+</tr>
+<tr>
+<td class="r">7</td>
+<td class=""><b class="mono">e630481</b></td>
+<td class="">LUMI-72: redesign This PC and Trash desktop icons</td>
+<td class="">New disks.svg / trash.svg + gen-icons.py; deployed and checked live</td>
+<td class="">This PC and Trash icons looked plain</td>
+<td class="">Visual</td>
+</tr>
+<tr>
+<td class="r">8</td>
+<td class=""><b class="mono">4fd59e6</b></td>
+<td class="">LUMI-71: match widget glass to the taskbar (translucent blurred glass)</td>
+<td class="">Widget glass matches the taskbar’s translucent blurred glass</td>
+<td class="">Widget cards looked like one block in light theme</td>
+<td class="">Visual</td>
+</tr>
+</tbody></table>
+<div class="callout warn"><span class="t">Status</span>A fix in the source branch is not a verified release fix. All 8 commits are on branch 1.1.1 only; the 1.1 ISO (git revision 226bf53) still has the blank Task Manager Processes page. Shipping them needs a new build (~2 h) and a re-test (~2.5 h); branch tests: 653 checks across 23 suites.</div>
+</div>
+
+<div class="subsec">
+<h2 class="sec"><span class="num">11</span>What remains unverified</h2>
+<p class="lede">Two checks are pending, 29 more are source-evidenced only, and whole hardware areas have never been exercised.</p>
+<div class="cols2 g3">
+  <div>
+    <h3 style="margin-top:0">Pending gate checks</h3>
+    <table class="compact tight-t"><tbody>
+      <tr><td style="width:12mm"><b class="mono">A-08</b></td><td><b>Physical installation verified</b> — requires physical hardware test</td></tr>
+      <tr><td><b class="mono">C-11</b></td><td><b>Battery behavior tested</b> — pending physical laptop test</td></tr>
+    </tbody></table>
+    <h3>Untested hardware areas</h3>
+    <p class="small" style="margin-bottom:1.2mm">Never exercised on real hardware: physical graphics, Wi-Fi, audio, Bluetooth, multi-display, USB peripherals, battery/AC events, backlight keys, suspend/hibernate on a real laptop, touchpad gestures, printers/scanners, Secure Boot.</p>
+    <h3>Not exercised on the final ISO</h3>
+    <p class="small" style="margin-bottom:1.2mm">LUKS, btrfs snapshots, Orca screen reader, Waydroid, CUPS printing, Bluetooth pairing, audio output switching, user creation, Wine, and the daily-driver application launch flows.</p>
+    <h3>Not signed, not reproducible</h3>
+    <p class="small" style="margin-bottom:0">No GPG-signed ISO (A-03) and no detached .iso.asc; reproducible binary builds are not yet verified. Endurance milestones 8 h / 24 h / 72 h were not reached — only the 2 h run exists.</p>
+  </div>
+  <div>
+    <h3 style="margin-top:0">Source-evidenced only — runtime pending (29)</h3>
+    <div class="srclist"><div class="si"><b class="mono">A-02</b> Build manifest recorded</div><div class="si"><b class="mono">A-03</b> Release artifacts authenticated</div><div class="si"><b class="mono">A-11</b> Live defaults absent</div><div class="si"><b class="mono">A-12</b> Personal account created</div><div class="si"><b class="mono">B-02</b> Sensitive ops authorized</div><div class="si"><b class="mono">B-04</b> Session isolation</div><div class="si"><b class="mono">B-05</b> WebKit security config</div><div class="si"><b class="mono">B-06</b> Login protection</div><div class="si"><b class="mono">B-07</b> Screen locking</div><div class="si"><b class="mono">B-08</b> Credentials protected</div><div class="si"><b class="mono">B-10</b> Security update delivery</div><div class="si"><b class="mono">C-04</b> Independent measurement</div><div class="si"><b class="mono">C-09</b> Wallpaper memory</div><div class="si"><b class="mono">D-01</b> App failure handling</div><div class="si"><b class="mono">D-02</b> Shell recovery</div><div class="si"><b class="mono">D-03</b> Settings recovery</div><div class="si"><b class="mono">D-04</b> Document recovery</div><div class="si"><b class="mono">D-05</b> Interrupted file ops</div><div class="si"><b class="mono">D-06</b> Low storage</div><div class="si"><b class="mono">D-10</b> Safe graphics</div><div class="si"><b class="mono">D-11</b> Minimal desktop</div><div class="si"><b class="mono">E-01</b> Packages versioned</div><div class="si"><b class="mono">E-04</b> Failed update recovery</div><div class="si"><b class="mono">E-08</b> Backup restoration</div><div class="si"><b class="mono">E-09</b> Software inventory</div><div class="si"><b class="mono">F-01</b> No placeholder features</div><div class="si"><b class="mono">F-03</b> Files operations</div><div class="si"><b class="mono">F-06</b> Task Manager stats</div><div class="si"><b class="mono">F-07</b> Accessibility basics</div></div>
+    <h3>LuminaBench families still pending</h3>
+    <p class="small" style="margin-bottom:1.2mm">BootBench, LoginBench, LaunchBench, FrameBench, SearchBench, StoreBench, RecoveryBench, BatteryBench, SuspendBench, StabilityBench — reported Pending until measured on a declared reference machine.</p>
+    <h3>Architectural limits</h3>
+    <ul class="tight small" style="margin-bottom:0">
+      <li>Native X11/GTK apps are not sandboxed; per-app camera/mic permissions are not enforceable; native apps stay English.</li>
+      <li>Wayland is not implemented; X11 + XRender compositing is the supported path.</li>
+      <li>Android (Waydroid) is experimental; Wine is best-effort; AI Assistant needs a user-supplied key; magnification is partial.</li>
+      <li>API token bootstrap is not a local-process boundary: any same-user process (or a forged same-origin header) can fetch the session token.</li>
+      <li>firmware-qcom-soc, nvidia-tesla-535-gsp, b43, printer/scanner and TV-capture firmware are not shipped.</li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<div class="section">
+<h2 class="sec"><span class="num">12</span>How to try</h2>
+<p class="lede">Three ways to try LuminaOS: the ready VM, the ISO file, or giving a friend the ISO.</p>
+<div class="cols3">
+  <div class="card accent"><h4>1 · The ready VM</h4><p><b>“LuminaOS 1.1”</b> — 4 GB RAM, 2 CPUs, 20 GB disk, user <span class="mono">furqan</span>. OpenSky is already installed at <span class="mono">/opt/opensky</span>.</p></div>
+  <div class="card info"><h4>2 · The ISO file</h4><p><span class="mono">E:\LuminaOS\Artifacts\LuminaOS-1.1-amd64.iso</span> — 2.65 GB. The <span class="mono">.sha256</span> and <span class="mono">.manifest.json</span> sit next to it; older builds are in <span class="mono">Artifacts\archive</span>.</p></div>
+  <div class="card good"><h4>3 · A friend</h4><p>Only the ISO is needed. In VirtualBox: Linux, Debian 64-bit, 4 GB RAM, 20 GB disk, attach the ISO, then <b>Try or Install</b>. No key or account is needed.</p></div>
+</div>
+<div class="callout" style="margin-bottom:1.6mm"><span class="t">Verify before you run · owner view vs public version</span>SHA-256 <span class="mono">795b7ae8a3d0d2522d0d298500c66be047e2dddc68dc1acc414f4c3bf8160993</span> — check with <span class="mono">sha256sum -c LuminaOS-1.1-amd64.iso.sha256</span>. Owner view: a public version should leave out local paths and the VM username. Everything lives under <span class="mono">E:\LuminaOS</span> — Source, Artifacts, VMs, Docs, Archive and tmp.</div>
+<h2 class="sec" style="margin-top:2.4mm"><span class="num">13</span>Evidence manifest summary</h2>
+<p class="lede">The ISO manifest records what is inside the image; the evidence directory records what was run against it; the gate report ties both to the SHA-256 — evidence file → SHA-256 → gate report, no gaps.</p>
+<div class="cols2 g3">
+  <div>
+    <h3 style="margin-top:0">ISO manifest <span class="tag">LuminaOS-1.1-amd64.iso.manifest.json</span></h3>
+    <table class="kv compact"><tbody>
+      <tr><td class="k">Format</td><td>lumina-release-manifest v1 · LuminaOS 1.1 “Aurora”</td></tr>
+      <tr><td class="k">Built</td><td>2026-12-25T21:33:18+0500</td></tr>
+      <tr><td class="k">Git revision</td><td class="mono" style="word-break:break-all">226bf531f3c5fbeed9d32e916b1178b696ef0e1c</td></tr>
+      <tr><td class="k">ISO</td><td>LuminaOS-1.1-amd64.iso · 2,653,388,800 bytes</td></tr>
+      <tr><td class="k">SHA-256</td><td class="mono" style="word-break:break-all">795b7ae8a3d0d2522d0d298500c66be047e2dddc68dc1acc414f4c3bf8160993</td></tr>
+      <tr><td class="k">SBOM</td><td>2,069 packages (name, version, architecture, source)</td></tr>
+      <tr><td class="k">Note</td><td>Checksums prove file consistency; verify the detached GPG signature (.iso.asc) with the published release key to establish who built it — no .iso.asc is present.</td></tr>
+    </tbody></table>
+  </div>
+  <div>
+    <h3 style="margin-top:0">Evidence directory <span class="tag">release/evidence</span></h3>
+    <table class="kv compact"><tbody>
+      <tr><td class="k">Files / size</td><td>206 files · 64,311,778 bytes (61.3 MiB)</td></tr>
+      <tr><td class="k">By type</td><td>48 JSON · 36 log · 17 md · 10 txt · 90 PNG · 5 cfg</td></tr>
+      <tr><td class="k">By folder</td><td>root 17 · boot 16 · install 23 · install-diagnostic 27 · perf 33 · records 2 · reliability 20 · schema 1 · updates 11 · ux 56</td></tr>
+      <tr><td class="k">Gate evidence</td><td>30 entries · 28 valid · 2 ignored · 0 problems</td></tr>
+      <tr><td class="k">Records</td><td>1 valid — iso-build-2026-12-25 · artifact iso-build.log · sha256 d8fff030… · 3,314 bytes</td></tr>
+      <tr><td class="k">Gate report</td><td>release-gate.json · generated 2026-12-26T10:31:44+0500 · head 8dce1ba</td></tr>
+      <tr><td class="k">ISO match</td><td>1 ISO found · sha256 795b7ae8…0993 — matches the manifest</td></tr>
+    </tbody></table>
+  </div>
+</div>
+<h3>Key evidence files</h3>
+<table class="compact tight-t">
+<colgroup><col style="width:62mm"><col style="width:82mm"><col style="width:38mm"></colgroup>
+<thead><tr>
+<th class="">File</th>
+<th class="">What it proves</th>
+<th class="">Result</th>
+</tr></thead><tbody>
+<tr>
+<td class="">boot/bios-validate-guest.json · boot/uefi-validate-guest.json</td>
+<td class="">BIOS and UEFI live boot: API, settings, 65-app catalogue, system checks</td>
+<td class="">38/38 each</td>
+</tr>
+<tr>
+<td class="">install/install-validation.json</td>
+<td class="">Offline install, media removal, post-install boot</td>
+<td class="">37/37 · 869 s</td>
+</tr>
+<tr>
+<td class="">ux/795b7ae8/ux-evidence.json · updates/e02-f05-after-policy-fix.json</td>
+<td class="">UX checks; Update Centre check/install/history; Store install/remove/restore</td>
+<td class="">7/7 · pass</td>
+</tr>
+<tr>
+<td class="">perf/idle_mem_balanced.json · perf/luminabench-balanced.json</td>
+<td class="">60 s idle CPU + memory + PSS; LuminaBench balanced profile</td>
+<td class="">1.01% median · 0.0% / 7.1% p95</td>
+</tr>
+<tr>
+<td class="">perf/launch.json · perf/frame-summary.json</td>
+<td class="">8-app launch probe (cold/warm); XDamage frame probe, 6 animations</td>
+<td class="">0.99–4.62 s cold · 17.6–35.5 fps</td>
+</tr>
+<tr>
+<td class="">reliability/endurance-2h.json · endurance-summary.json</td>
+<td class="">2 h endurance, 241 samples</td>
+<td class="">observed · no climb</td>
+</tr>
+<tr>
+<td class="">reliability/lowmem.json · sleep-resume.json · net-disconnect.json</td>
+<td class="">Low-memory pressure; suspend → lock → unlock; NIC link off / on</td>
+<td class="">survived · same boot id · restored</td>
+</tr>
+<tr>
+<td class="">records/iso-build-2026-12-25.json · release-gate.json</td>
+<td class="">Build record for git revision 226bf53; the 71-check gate report</td>
+<td class="">pass · 69 / 2 / 0 · 97.18%</td>
+</tr>
+</tbody></table>
+</div>
+
+</body>
+</html>
