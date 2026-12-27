@@ -226,6 +226,9 @@ h2{font-size:66px;line-height:1.04;font-weight:700;letter-spacing:-.025em;margin
 .cards4 .card{padding:26px 30px;transition:transform .3s cubic-bezier(.16,1,.3,1),border-color .3s}
 .cards4 .card:hover{transform:translateY(-6px);border-color:rgba(255,55,95,.4)}
 .cards4 .ico{margin-bottom:14px}
+.s8{display:grid;grid-template-columns:minmax(0,1fr) 600px;gap:34px;margin-top:28px;align-items:start}
+.s8 .cards4{margin-top:0}
+.s8cap{font-size:20px;line-height:1.35;color:var(--dim);margin:12px 0 0}
 
 /* ---------------- stats + chart ---------------- */
 .perf{display:grid;grid-template-columns:640px minmax(0,1fr);gap:44px;margin-top:26px;align-items:start}
@@ -826,11 +829,17 @@ body.help-open #help{display:grid}
   <section class="slide" data-chapter="desktop" data-index="8">
     <p class="kicker anim" style="--d:0">For everyone</p>
     <h2 class="anim" style="--d:1">Security, privacy, accessibility and language</h2>
-    <div class="cards4">
-      <div class="card glass anim" style="--d:2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Security Centre</h3><p>A checklist of system checks, polkit permissions, backups, snapshots and a rescue mode.</p></div>
-      <div class="card glass anim" style="--d:3"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>Privacy Centre</h3><p>Data Saver mode, and a local API protected by a token. Passwords never go on the command line.</p></div>
-      <div class="card glass anim" style="--d:4"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v6M5 11h14M8 21l4-8 4 8"/></svg></span><h3>Accessibility</h3><p>Orca screen reader, keyboard navigation with skip links, high contrast, UI scale 80–150%, reduced motion.</p></div>
-      <div class="card glass anim" style="--d:5"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h9M8.5 4v2M6 6c0 4 2 7 5 9M11 6c0 4-2 7-5 9"/><path d="M13 20l4-10 4 10M14.5 16.5h5"/></svg></span><h3>Language</h3><p>English and Urdu, 2,374 keys each, right-to-left layout and an Urdu keyboard.</p></div>
+    <div class="s8">
+      <div class="cards4">
+        <div class="card glass anim" style="--d:2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Security Centre</h3><p>A checklist of system checks, polkit permissions, backups, snapshots and a rescue mode.</p></div>
+        <div class="card glass anim" style="--d:3"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>Privacy Centre</h3><p>Data Saver mode, and a local API protected by a token. Passwords never go on the command line.</p></div>
+        <div class="card glass anim" style="--d:4"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v6M5 11h14M8 21l4-8 4 8"/></svg></span><h3>Accessibility</h3><p>Orca screen reader, keyboard navigation with skip links, high contrast, UI scale 80–150%, reduced motion.</p></div>
+        <div class="card glass anim" style="--d:5"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h9M8.5 4v2M6 6c0 4 2 7 5 9M11 6c0 4-2 7-5 9"/><path d="M13 20l4-10 4 10M14.5 16.5h5"/></svg></span><h3>Language</h3><p>English and Urdu, 2,374 keys each, right-to-left layout and an Urdu keyboard.</p></div>
+      </div>
+      <div class="s8shot anim" style="--d:4">
+        <figure class="shot" style="margin:0" data-tilt><img src="{{IMG:desktop-urdu}}" alt="LuminaOS desktop in Urdu: right-to-left layout, Urdu widgets on the left, Urdu desktop icons on the right"></figure>
+        <p class="s8cap">Urdu desktop on the installed 1.1 system — right-to-left layout, Urdu widgets, icons and app names</p>
+      </div>
     </div>
     <div class="bilingual frag" data-frag="2"><span class="bl-t">One desktop, two languages</span><span class="bt"><i>Settings</i><b lang="ur" dir="rtl">ترتیبات</b></span><span class="bt"><i>Files</i><b lang="ur" dir="rtl">فائلز</b></span><span class="bt"><i>Store</i><b lang="ur" dir="rtl">لومینا اسٹور</b></span><span class="bt"><i>Updates</i><b lang="ur" dir="rtl">اپ ڈیٹس</b></span><span class="bt"><i>Security</i><b lang="ur" dir="rtl">سیکیورٹی سینٹر</b></span><span class="bt"><i>Language</i><b lang="ur" dir="rtl">زبان</b></span></div>
   </section>
@@ -848,8 +857,8 @@ body.help-open #help{display:grid}
     <div class="charts">
       <div class="chart frag" data-frag="2">
         <h4>Endurance: memory used over 2 hours</h4>
-        <p class="sub">241 samples every 30 s — oscillating band, no sustained upward trend</p>
-        <div class="ewrap"><svg id="esvg" viewBox="0 0 780 292" role="img" aria-label="Memory used over two hours, 241 samples, stable"></svg><div class="etip" id="etip"></div></div>
+        <p class="sub">241 samples every 30 s — quiet window 914→983 MiB<br>(≈ +37 MiB/h), not proven a leak<br>Idle RAM 72.8% on 1.1 vs 57.2% on 1.0</p>
+        <div class="ewrap"><svg id="esvg" viewBox="0 0 780 292" role="img" aria-label="Memory used over two hours, 241 samples; quiet window rose from 914 to 983 MiB, about 37 MiB per hour, not proven a leak"></svg><div class="etip" id="etip"></div></div>
       </div>
       <div class="chart frag" data-frag="3">
         <h4>Cold launch: request → window on screen</h4>

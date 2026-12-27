@@ -69,7 +69,7 @@
  ],
  [
   "Endurance",
-  "2 h, 241 samples — no sustained upward trend"
+  "2 h, 241 samples — quiet window 914→983 MiB (≈ +37 MiB/h), not proven a leak · idle RAM 72.8% vs 57.2% on 1.0"
  ],
  [
   "Low memory",

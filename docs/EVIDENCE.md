@@ -63,13 +63,13 @@ All performance numbers come from VirtualBox 7.2.22 VMs (2048 MB RAM, 2 vCPU, VB
 | App launch — window mapped | 992–4617 ms (cold, 8 built-in apps) |
 | Shell startup | 1.55 s → 0.77 s (50.3% faster) |
 | Memory (PSS) | 1,136.7 MiB across 23 processes; 315 MiB swapped |
-| Idle RAM use | 72.8% on 1.1 (57.2% on 1.0) — 1.1 keeps a bigger cache and leans on swap on the 2 GB VM |
+| Idle RAM use | 72.8% on 1.1 vs 57.2% on 1.0 — a higher baseline; the cause is not yet established |
 
 The shell-startup figure (1.55 → 0.77 s) comes from the LUMI-47 benchmark report, not from `release/evidence`; the deck's appendix says so.
 
 ## Reliability
 
-A 2-hour endurance run with 241 samples every 30 seconds: memory stayed flat with **no sustained upward trend**, no timer duplication, no service restarts. The raw samples are in [`presentation/evidence-pack/endurance.csv`](../presentation/evidence-pack/endurance.csv).
+A 2-hour endurance run with 241 samples every 30 seconds: the first ~45 minutes included the performance probes, so the whole-run trend is down; in the quiet window (149 samples, 18:00–19:14Z) memory rose from 914.2 to 983.2 MiB — a linear trend of about **+37 MiB/h**, not proven to be a leak. No timer duplication, no service restarts. The raw samples are in [`presentation/evidence-pack/endurance.csv`](../presentation/evidence-pack/endurance.csv).
 
 ## Install and boot
 

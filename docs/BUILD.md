@@ -80,7 +80,7 @@ node build.mjs
 - `/*DATA:<name>*/` — each `data/<name>.json` as an inline JS variable;
 - `{{IMG:<name>}}` — `img/<name>.webp` as a base64 data URI.
 
-Output: `src/deck/deck.html` — **608,401 bytes**, SHA-256 `7309ed5e2bb757aa17ce49a9ad0a5373097abac0804de3614b8a02d024ea651c`, identical to `presentation/luminaos-1.1-briefing.html`.
+Output: `src/deck/deck.html` — **741,156 bytes**, SHA-256 `e39fba590d9af2d0f6821ae9d1ca01d1c2d1584e6b4a0dd5a10c0ba28896209b`, identical to `presentation/luminaos-1.1-briefing.html`.
 
 ```bash
 cp src/deck/deck.html presentation/luminaos-1.1-briefing.html
@@ -165,7 +165,7 @@ The committed deliverables are byte-identical to what the commands above produce
 
 | File | Bytes | SHA-256 |
 |---|---|---|
-| `presentation/luminaos-1.1-briefing.html` | 608,401 | `7309ed5e2bb757aa17ce49a9ad0a5373097abac0804de3614b8a02d024ea651c` |
+| `presentation/luminaos-1.1-briefing.html` | 741,156 | `e39fba590d9af2d0f6821ae9d1ca01d1c2d1584e6b4a0dd5a10c0ba28896209b` |
 | `presentation/luminaos-1.1-master-40.html` | 939,584 | `f686cee25c46194d3865f98838de09c6874e5279e80d5786471db3af68993e86` |
 
 ## Troubleshooting

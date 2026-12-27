@@ -178,11 +178,11 @@
   ],
   [
    "Endurance",
-   "241 samples every 30 s; quiet window 914.2 → 983.2 MiB, min 905.7, max 987.2, median 951.3 — no monotonic climb"
+   "241 samples every 30 s; quiet window (149 samples) 914.2 → 983.2 MiB, min 905.7, max 987.2, median 951.3 — linear trend ≈ +37 MiB/h; not proven a leak (2 h cannot separate cache growth from a leak)"
   ],
   [
    "Honest note",
-   "idle RAM use: 57.2% on 1.0 vs 72.8% on 1.1 — 1.1 keeps a bigger cache and leans on swap on the 2 GB VM"
+   "idle RAM use: 72.8% on 1.1 vs 57.2% on 1.0 — a higher baseline; the cause is not yet established (under investigation)"
   ]
  ],
  "10": [

@@ -324,12 +324,14 @@ for i, (t, d) in enumerate(cards8):
     circle(s, x + 57, y + 53, 14, ACCENT2)
     text(s, x + 30, y + 96, 760, 40, t, size=31, bold=True)
     text(s, x + 30, y + 142, 760, 80, d, size=26, color=MUTED, line=1.3)
+s.shapes.add_picture(IMG + "urdu-desktop.jpg", P(120), P(830), height=P(200))
+text(s, 410, 880, 1300, 80, "Urdu desktop on the installed 1.1 system \u2014 right-to-left layout, Urdu widgets, icons and app names.", size=24, color=MUTED, line=1.35)
 
 # ---------------------------------------------------------------- 9 performance
 s = add_slide(prs)
 header(s, 110, "Speed and stability", "Performance and reliability")
 stats9 = [("1.01", "%", "idle CPU, 60 s probe median"), ("20\u2013152", " ms", "app process start \u00b7 window 0.99\u20134.62 s"),
-          ("2", " h", "endurance run, 241 samples, no sustained climb"), ("0.77", " s", "shell startup, was 1.55 s \u00b7 50.3% faster")]
+          ("2", " h", "endurance run, 241 samples"), ("0.77", " s", "shell startup, was 1.55 s \u00b7 50.3% faster")]
 for i, (v, unit, l) in enumerate(stats9):
     x = 120 + (i % 2) * 318
     y = 250 + (i // 2) * 190
@@ -348,6 +350,7 @@ for label, val in bars9:
     card(s, 990, by + 4, int(660 * val / 4617), 18, fill=ACCENT, line=None, radius=9)
     text(s, 1670, by, 100, 30, "{:,}".format(val), size=22, bold=True, align=PP_ALIGN.RIGHT)
     by += 54
+text(s, 120, 640, 600, 150, "Quiet window 914\u2192983 MiB (\u2248 +37 MiB/h), not proven a leak. Idle RAM 72.8% on 1.1 vs 57.2% on 1.0.", size=24, color=MUTED, line=1.35)
 caption(s, 830, "Also passed: low memory (196 MiB left), sleep and resume, and network off.")
 
 # ---------------------------------------------------------------- 10 how it was tested
@@ -518,7 +521,7 @@ NOTES15 = [
     "65 apps: 23 built by LuminaOS, 42 from Debian.",
     "Store installs and removes apps; Update Centre checks and installs updates. The OS installs offline; Store and updates fetch new packages online.",
     "Security Centre, Privacy Centre, accessibility and two languages. Orca screen reader, keyboard navigation, high contrast, UI scale 80-150%.",
-    "Idle CPU median 1.01% over a 60 s probe (LuminaBench 60 samples: 0.0% median, 1.3% mean). App process starts in 20-152 ms; window appears in 0.99-4.62 s. Shell startup went 1.55 s to 0.77 s (50.3% faster). Endurance: 241 samples over 2 hours, no sustained upward trend.",
+    "Idle CPU median 1.01% over a 60 s probe (LuminaBench 60 samples: 0.0% median, 1.3% mean). App process starts in 20-152 ms; window appears in 0.99-4.62 s. Shell startup went 1.55 s to 0.77 s (50.3% faster). Endurance: 241 samples over 2 hours; quiet window 914\u2192983 MiB (\u2248 +37 MiB/h), not proven a leak. Idle RAM 72.8% on 1.1 vs 57.2% on 1.0.",
     "Nine test groups on the final ISO: boot, install, first boot, UX, performance, reliability, deep test.",
     "71 checks; 69 have evidence tied to the ISO by sha256 (97.18% evidence coverage); 2 pending need real hardware (A-08, C-11); 0 failed.",
     "One functional defect: the Task Manager Processes page was blank, plus localisation, reliability and polish items. All fixed on branch 1.1.1.",
