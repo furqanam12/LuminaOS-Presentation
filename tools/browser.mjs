@@ -4,6 +4,7 @@
 // the PLAYWRIGHT_CORE environment variable. Chrome is taken from CHROME_PATH or
 // the usual install locations on Windows, Linux and macOS.
 import { existsSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 
 const CHROME_CANDIDATES = [
   process.env.CHROME_PATH,
@@ -19,7 +20,8 @@ async function loadChromium() {
   const sources = [process.env.PLAYWRIGHT_CORE, "playwright-core"].filter(Boolean);
   for (const source of sources) {
     try {
-      const mod = await import(source);
+      const specifier = /^[A-Za-z]:[\\/]/.test(source) ? pathToFileURL(source).href : source;
+      const mod = await import(specifier);
       if (mod.chromium) return mod.chromium;
     } catch {
       /* try the next source */

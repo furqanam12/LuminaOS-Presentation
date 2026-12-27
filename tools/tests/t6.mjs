@@ -1,4 +1,8 @@
 import { launch } from "../browser.mjs";
+import { mkdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+const shotsDir = fileURLToPath(new URL("../../build/shots/", import.meta.url));
+mkdirSync(shotsDir, { recursive: true });
 const browser = await launch();
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
 const errs = [];
@@ -8,6 +12,7 @@ const url = new URL("../../src/deck/deck.html", import.meta.url).href;
 const out = {};
 await page.goto(url + "#1", { waitUntil: "load" });
 await page.evaluate(() => { const b = document.getElementById("boot"); if (b) b.classList.add("done"); });
+await page.keyboard.press("Shift");
 await page.waitForTimeout(1600);
 out.title = await page.title();
 out.slide1 = await page.evaluate(() => document.querySelector(".slide.active h1").textContent.trim());
@@ -29,12 +34,12 @@ await page.waitForTimeout(1000);
 await page.evaluate(() => { document.querySelectorAll(".heat i")[7].click(); });
 await page.waitForTimeout(500);
 out.ev = await page.evaluate(() => ({ open: document.body.classList.contains("ev-open"), id: document.getElementById("evid").textContent, req: document.getElementById("evreq").textContent, stat: document.getElementById("evstat").textContent, ev: document.getElementById("evev").textContent.slice(0, 80) }));
-await page.screenshot({ path: "shots/t6-ev.png" });
+await page.screenshot({ path: shotsDir + "t6-ev.png" });
 await page.keyboard.press("Escape"); await page.waitForTimeout(300);
 /* apps list */
 await page.keyboard.press("a"); await page.waitForTimeout(600);
 out.apps = await page.evaluate(() => ({ open: document.body.classList.contains("list-open"), rows: document.querySelectorAll("#listrows .lrow").length, title: document.getElementById("listtitle").textContent }));
-await page.screenshot({ path: "shots/t6-apps.png" });
+await page.screenshot({ path: shotsDir + "t6-apps.png" });
 await page.keyboard.press("Escape"); await page.waitForTimeout(300);
 /* evidence register */
 await page.keyboard.press("e"); await page.waitForTimeout(600);
@@ -45,7 +50,7 @@ await page.keyboard.press("Control+k"); await page.waitForTimeout(500);
 out.pal = await page.evaluate(() => ({ open: document.body.classList.contains("pal-open"), items: document.querySelectorAll("#pallist .pal-item").length }));
 await page.keyboard.type("urdu"); await page.waitForTimeout(300);
 out.palFiltered = await page.evaluate(() => document.querySelectorAll("#pallist .pal-item").length);
-await page.screenshot({ path: "shots/t6-pal.png" });
+await page.screenshot({ path: shotsDir + "t6-pal.png" });
 await page.keyboard.press("Escape"); await page.waitForTimeout(300);
 /* notes 5-section */
 await page.keyboard.press("n"); await page.waitForTimeout(400);
@@ -54,12 +59,12 @@ await page.keyboard.press("n"); await page.waitForTimeout(300);
 /* high contrast */
 await page.keyboard.press("h"); await page.waitForTimeout(400);
 out.hc = await page.evaluate(() => document.body.classList.contains("hc"));
-await page.screenshot({ path: "shots/t6-hc.png" });
+await page.screenshot({ path: shotsDir + "t6-hc.png" });
 await page.keyboard.press("h"); await page.waitForTimeout(300);
 /* reading mode */
 await page.keyboard.press("r"); await page.waitForTimeout(600);
 out.read = await page.evaluate(() => ({ on: document.body.classList.contains("read"), zoom: document.getElementById("stage").style.zoom, scrollH: document.documentElement.scrollHeight }));
-await page.screenshot({ path: "shots/t6-read.png" });
+await page.screenshot({ path: shotsDir + "t6-read.png" });
 await page.keyboard.press("r"); await page.waitForTimeout(500);
 out.readOff = await page.evaluate(() => ({ on: document.body.classList.contains("read"), zoom: document.getElementById("stage").style.zoom }));
 /* sync state written */

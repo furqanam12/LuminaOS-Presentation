@@ -7,6 +7,7 @@ page.on("pageerror", (e) => out.errs.push("PAGEERROR " + e.message));
 page.on("console", (m) => { if (m.type() === "error") out.errs.push("CONSOLE " + m.text()); });
 await page.goto(dir + "luminaos-1.1-briefing.html#1", { waitUntil: "load" });
 await page.evaluate(() => { const b = document.getElementById("boot"); if (b) b.classList.add("done"); });
+await page.keyboard.press("Shift");
 await page.waitForTimeout(1500);
 /* walk all slides with ArrowRight, counting steps */
 let steps = 0, seen = [];
