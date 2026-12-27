@@ -99,24 +99,24 @@
  ],
  "6": [
   [
-   "Start menu",
-   "pinned apps, search, and a launchpad view"
+   "ISO",
+   "2.65 GB, built 25 Dec 2026 at 21:33 PKT from git revision 226bf53; sha256 795b7ae8…0993"
   ],
   [
-   "Lens search",
-   "apps, built-in calculator, and actions from one box"
+   "Packages",
+   "2,069 — Debian 13 base plus the LuminaOS parts"
   ],
   [
-   "Task View",
-   "live windows, workspaces, and Spaces"
+   "Apps",
+   "65 in the menu: 23 built-in + 42 from Debian"
   ],
   [
-   "Control centre",
-   "volume, network, power in one panel"
+   "Languages",
+   "English and Urdu — 2,374 keys each"
   ],
   [
-   "One journey",
-   "boot → Start menu → search → open app → save → change language → Store → updates → lock"
+   "Gate",
+   "71 checks: 40 closed, 29 implemented, untested, 2 pending hardware (A-08, C-11), 0 failed — 69 of 71 have some recorded evidence (97.18%)"
   ]
  ],
  "7": [
@@ -213,24 +213,24 @@
  ],
  "11": [
   [
-   "Deep test",
-   "58/65 apps opened on the installed system; 53/65 in the live session; 28/28 Settings pages"
+   "Start menu",
+   "pinned apps, search, and a launchpad view"
   ],
   [
-   "Catalogue",
-   "23 lumina-* entries (20 apps + Android apps, Install System, First-run setup) and 42 Debian entries"
+   "Lens search",
+   "apps, built-in calculator, and actions from one box"
   ],
   [
-   "Installed, not opened (7)",
-   "Android apps, GParted, Install System, Krita, Onboard, Thunderbird, Winetricks — polkit prompts cancelled, no window in 25 s, or window disappeared; none a crash"
+   "Task View",
+   "live windows, workspaces, and Spaces"
   ],
   [
-   "Live, not opened (12)",
-   "slow-start / harness-limit cases on the 2 GB live VM — none a crash"
+   "Control centre",
+   "volume, network, power in one panel"
   ],
   [
-   "Browse",
-   "press A for all 65 apps with their installed and live results"
+   "One journey",
+   "boot → Start menu → search → open app → save → change language → Store → updates → lock"
   ]
  ],
  "12": [
@@ -389,16 +389,20 @@
  ],
  "19": [
   [
-   "Layers",
-   "you → LuminaOS apps → LuminaOS shell → Debian 13 base → hardware or VM"
+   "Intended audiences",
+   "students · home users · developers · Urdu-speaking users · Linux learners · people with limited connectivity"
   ],
   [
-   "API latency",
-   "5.1 ms median — calls stay inside the machine"
+   "Not market research",
+   "the slide labels these as intended audiences; no audience data was collected"
   ],
   [
-   "Motion tiers",
-   "110 / 170 / 240 / 380 / 460 ms — every animation picks one, nothing improvised"
+   "Offline scope",
+   "the installer needs no internet; Store and updates fetch new packages when a connection is available"
+  ],
+  [
+   "Hardware",
+   "designed for PCs and VMs; BIOS and UEFI tested in VirtualBox; physical hardware validation pending"
   ]
  ],
  "20": [
@@ -447,20 +451,24 @@
  ],
  "22": [
   [
-   "Root filesystem",
-   "squashfs — compressed, read-only, rebuilt fresh every image"
+   "One file",
+   "2.65 GB ISO — try it live from the ISO or install it to disk with Calamares"
   ],
   [
-   "Firmware boots",
-   "BIOS 38/38 and UEFI 38/38 test cases passed"
+   "One desktop",
+   "top bar, dock, widgets, Start menu, search, notifications and lock screen"
   ],
   [
-   "Offline",
-   "install needs no internet; the ISO carries everything"
+   "One menu",
+   "65 apps: 23 built by LuminaOS + 42 from Debian"
   ],
   [
-   "Replay",
-   "the Run the build button replays the pipeline; a real rebuild takes about 2 hours"
+   "One backend",
+   "Python backend + local API on :7700; API latency 5.1 ms median"
+  ],
+  [
+   "Two languages",
+   "English and Urdu, 2,374 keys each, right-to-left layout"
   ]
  ],
  "23": [
@@ -666,7 +674,7 @@
  "31": [
   [
    "Endurance",
-   "2 h, 241 samples, no sustained upward trend (C-10, D-12)"
+   "2 h, 241 samples — quiet window 914→983 MiB (≈ +37 MiB/h), not proven a leak (C-10, D-12)"
   ],
   [
    "Low memory",
@@ -691,76 +699,76 @@
  ],
  "32": [
   [
-   "Method",
-   "VirtualBox 7.2.22; installed VM 2 GB / 2 vCPU (later 4 GB); live VM 2 GB / 2 vCPU; VBoxSVGA + llvmpipe"
+   "Themes",
+   "light → dark verified through the settings API; native GTK/xfwm4 followed (F-09)"
   ],
   [
-   "Install time",
-   "14 min 29 s on the test VM"
+   "Wallpaper and widgets",
+   "wallpaper, clock, system meters, calendar, quick notes"
   ],
   [
-   "Boot time",
-   "~140 s first boot, ~130 s second (VM, no GPU)"
+   "UI scaling",
+   "80–150%; 150% applied with uiScale 150 and GTK text-scaling-factor 1.5 (F-11)"
   ],
   [
-   "Live run",
-   "53/65 apps ran; the slow marks are the test harness, not the apps — zero crashes"
+   "Displays",
+   "1366×768, 1920×1080 and 2560×1600 captured (F-10, F-11)"
   ],
   [
-   "Traceability",
-   "every number ties: evidence file → sha256 → gate report"
+   "Accessibility options",
+   "high contrast and reduced motion are built into the shell"
+  ],
+  [
+   "Settings pages",
+   "28 pages, including personalisation, walls, dock, accessibility and spaces"
   ]
  ],
  "33": [
   [
-   "Readiness",
-   "40 closed · 29 implemented, untested · 2 pending hardware (sum 71)"
+   "Deep test",
+   "58/65 apps opened on the installed system; 53/65 in the live session; 28/28 Settings pages"
   ],
   [
-   "Coverage",
-   "69 of 71 have some recorded evidence = 97.18% (source-level or runtime) — not a runtime-pass count; 0 failed"
+   "Catalogue",
+   "23 lumina-* entries (20 apps + Android apps, Install System, First-run setup) and 42 Debian entries"
   ],
   [
-   "Gate verdict",
-   "NOT READY FOR STABLE — 29 checks still need a runtime test and 2 need real hardware"
+   "Installed, not opened (7)",
+   "Android apps, GParted, Install System, Krita, Onboard, Thunderbird, Winetricks — polkit prompts cancelled, no window in 25 s, or window disappeared; none a crash"
   ],
   [
-   "Per section",
-   "closed / implemented, untested / pending hardware — A 9/4/1 · B 5/7/0 · C 9/2/1 · D 4/8/0 · E 5/4/0 · F 8/4/0"
-  ],
-  [
-   "Pending hardware",
-   "A-08 physical install test, C-11 battery drain — both need real hardware"
-  ],
-  [
-   "Chain",
-   "sha256 → manifest entry → gate report, no gaps"
+   "Live, not opened (12)",
+   "slow-start / harness-limit cases on the 2 GB live VM — none a crash"
   ],
   [
    "Browse",
-   "click any heatmap cell for its check, readiness and evidence, or press E for all 71"
+   "press A for all 65 apps with their installed and live results"
   ]
  ],
  "34": [
   [
-   "Categories",
-   "functional defect (Task Manager), localisation (~72 strings), reliability (silent failures), permissions/logging (Kali Terminal sudo), visual (widgets, icons)"
+   "Store",
+   "install, remove and restore apps from the catalogue (F-05)"
   ],
   [
-   "Branch 1.1.1",
-   "8 commits: 24f6ca4, a56ac72, 5e6d425, a3356de, 07465fc, 535681f, e630481, 4fd59e6"
+   "Files",
+   "File Explorer opened in 2,617 ms cold in the launch probe (C-07); deep test PASS"
   ],
   [
-   "Headline fix",
-   "Task Manager Processes page blank — commit a3356de"
+   "Settings",
+   "28 pages; 28/28 opened in the deep test"
   ],
   [
-   "Master",
-   "HEAD 09c92d1; docs commit edaf574 lists all 8 fixes"
+   "Task Manager",
+   "Processes page blank in 1.1 — fixed on branch 1.1.1 (a3356de)"
   ],
   [
-   "Status",
-   "none of these are inside the shipped ISO yet"
+   "Update Centre",
+   "check, install, history (E-02); deep test PASS"
+  ],
+  [
+   "Security Centre",
+   "checklist, polkit permissions, backups, snapshots, rescue mode; deep test PASS"
   ]
  ],
  "35": [
@@ -831,16 +839,28 @@
  ],
  "38": [
   [
-   "Test VM",
-   "VirtualBox “LuminaOS 1.1” — 4 GB RAM, 2 CPUs, user furqan, OpenSky desktop at /opt/opensky"
+   "Store",
+   "install, remove and restore tested end to end on the final ISO (F-05)"
   ],
   [
-   "On disk",
-   "E:\\LuminaOS — Source tree, Artifacts (ISO + hashes), release evidence"
+   "Mines",
+   "remove preinstalled → install → remove → restore install; dpkg states confirmed"
   ],
   [
-   "Public version",
-   "share only the ISO and its .sha256 — leave out local paths and the VM username"
+   "History",
+   "store history recorded 2 entries; polkit authentication dialog answered"
+  ],
+  [
+   "Catalogue",
+   "65 entries: 23 built by LuminaOS + 42 from Debian"
+  ],
+  [
+   "Under the hood",
+   "APT + polkit — standard Debian machinery, no forks to maintain"
+  ],
+  [
+   "Offline",
+   "with the network off, Store opened and served the local catalogue (D-09)"
   ]
  ],
  "39": [

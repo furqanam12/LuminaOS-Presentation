@@ -80,7 +80,7 @@ node build.mjs
 - `/*DATA:<name>*/` — each `data/<name>.json` as an inline JS variable;
 - `{{IMG:<name>}}` — `img/<name>.webp` as a base64 data URI.
 
-Output: `src/deck/deck.html` — **741,153 bytes**, SHA-256 `0cdc3eb7d320d1267ba4df7825ae0a6370f9ca9ac99459aec4f73e6613615211`, identical to `presentation/luminaos-1.1-briefing.html`.
+Output: `src/deck/deck.html` — **745,744 bytes**, SHA-256 `1c9cd5c8de8b7c4bdb68f100d6165aca1ebaa16a3e010231ca178018cbdc46da`, identical to `presentation/luminaos-1.1-briefing.html`.
 
 ```bash
 cp src/deck/deck.html presentation/luminaos-1.1-briefing.html
@@ -131,7 +131,7 @@ node make-master.mjs     # deck.flagship.src.html + slides.html -> deck.src.html
 node build.mjs           # deck.src.html -> luminaos-master-40.html
 ```
 
-Output: `src/master/luminaos-master-40.html` — **939,584 bytes**, SHA-256 `f686cee25c46194d3865f98838de09c6874e5279e80d5786471db3af68993e86`, identical to `presentation/luminaos-1.1-master-40.html`.
+Output: `src/master/luminaos-master-40.html` — **947,310 bytes**, SHA-256 `f24c8a453f39e1ed19ad85fb7f6d87c2101af0e53b04969a116ba5e3133c5d1e`, identical to `presentation/luminaos-1.1-master-40.html`.
 
 ```bash
 cp src/master/luminaos-master-40.html presentation/luminaos-1.1-master-40.html
@@ -165,8 +165,8 @@ The committed deliverables are byte-identical to what the commands above produce
 
 | File | Bytes | SHA-256 |
 |---|---|---|
-| `presentation/luminaos-1.1-briefing.html` | 741,153 | `0cdc3eb7d320d1267ba4df7825ae0a6370f9ca9ac99459aec4f73e6613615211` |
-| `presentation/luminaos-1.1-master-40.html` | 939,584 | `f686cee25c46194d3865f98838de09c6874e5279e80d5786471db3af68993e86` |
+| `presentation/luminaos-1.1-briefing.html` | 745,744 | `1c9cd5c8de8b7c4bdb68f100d6165aca1ebaa16a3e010231ca178018cbdc46da` |
+| `presentation/luminaos-1.1-master-40.html` | 947,310 | `f24c8a453f39e1ed19ad85fb7f6d87c2101af0e53b04969a116ba5e3133c5d1e` |
 
 ## Troubleshooting
 
