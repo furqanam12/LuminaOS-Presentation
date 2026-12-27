@@ -151,7 +151,7 @@ cp src/master/luminaos-master-40.html presentation/luminaos-1.1-master-40.html
 npm run reports
 ```
 
-The committed files in `presentation/` are byte-identical to what these commands produce from `src/` — the deck rebuilds to the same SHA-256 (`7309ed5e…651c`, 608,401 bytes) and the master deck to `f686cee2…3e86` (939,584 bytes).
+The committed files in `presentation/` are byte-identical to what these commands produce from `src/` — the deck rebuilds to the same SHA-256 (`1c9cd5c8…46da`, 745,744 bytes) and the master deck to `72a866e7…58d3` (945,169 bytes).
 
 ## Evidence and methodology
 
@@ -160,7 +160,7 @@ Every number in the deck ties back to the release evidence of the 1.1 ISO (`Lumi
 - **Release gate** — 71 checks across six sections: **40 closed**, **29 implemented but untested**, **2 pending hardware** (A-08 physical install, C-11 battery behaviour), 0 failed. 69 of 71 have some recorded evidence (97.18%) — that is not a runtime-pass count. The gate verdict is **NOT READY FOR STABLE** because 29 checks still need a runtime test and two need real hardware.
 - **Deep test** — all 65 apps (23 built-in + 42 Debian): 58 installed cleanly, 53 passed the live launch test, 28 settings pages exercised. One functional defect found (Task Manager's Processes page), fixed on branch `1.1.1`.
 - **Performance** — idle CPU median 1.01% (p95 8.12%), app launch 20–152 ms to process and 992–4617 ms to window, shell startup 1.55 s → 0.77 s (50.3% faster, from the LUMI-47 benchmark report).
-- **Reliability** — 2-hour endurance run, 241 samples every 30 s: memory flat, no sustained upward trend.
+- **Reliability** — 2-hour endurance run, 241 samples every 30 s: quiet window 914→983 MiB (≈ +37 MiB/h), not proven a leak; idle RAM 72.8% vs 57.2% on 1.0.
 - **Install and boot** — install 14 min 29 s; BIOS boot 140 s, UEFI boot 130 s (VirtualBox).
 - **Languages** — 2,374 translated keys in English and 2,374 in Urdu, with a full right-to-left layout.
 

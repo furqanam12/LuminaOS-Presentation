@@ -909,7 +909,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",mo
       </div>
 
       <h3 class="subhead">Endurance: memory used over 2 hours</h3>
-      <p class="sub">241 samples every 30 s — oscillating band, no sustained upward trend.</p>
+      <p class="sub">241 samples every 30 s — quiet window 914→983 MiB (≈ +37 MiB/h), not proven a leak.</p>
       <figure class="spark">
         <svg viewBox="0 0 720 170" preserveAspectRatio="none" role="img" aria-label="Memory used over two hours: 241 samples, minimum 850 MiB, maximum 1,681 MiB, ending at 983 MiB">
           <line x1="0" y1="42.5" x2="720" y2="42.5" stroke="currentColor" stroke-opacity=".14" stroke-dasharray="4 6" vector-effect="non-scaling-stroke"/>
@@ -935,9 +935,9 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",mo
             <tr><th scope="row">Shell startup</th><td>1.55 s → 0.77 s — 50.3% faster (2.01×, zygote launcher; LUMI-47 benchmark, project report — not in release/evidence)</td></tr>
             <tr><th scope="row">Frames</th><td>balanced shell combined 17.6–35.5 fps; overlay burst 21.6–30.1 fps; low-power dock burst 89.8 fps</td></tr>
             <tr><th scope="row">Memory</th><td>Lumina PSS 1,136.7 MiB across 23 processes; 72.8% used of 2 GB; 315 MiB swapped</td></tr>
-            <tr><th scope="row">Endurance</th><td>2 h, 241 samples every 30 s; quiet window 914.2 → 983.2 MiB, min 905.7, max 987.2, median 951.3 — no monotonic climb</td></tr>
+            <tr><th scope="row">Endurance</th><td>2 h, 241 samples every 30 s; quiet window (149 samples) 914.2 → 983.2 MiB, min 905.7, max 987.2, median 951.3 — linear trend ≈ +37 MiB/h; not proven a leak (2 h cannot separate cache growth from a leak)</td></tr>
             <tr><th scope="row">Low memory</th><td>Survived with 196 MiB free; API answered</td></tr>
-            <tr><th scope="row">Honest note</th><td>Idle RAM use: 57.2% on 1.0 vs 72.8% on 1.1 — 1.1 keeps a bigger cache and leans on swap on the 2 GB VM</td></tr>
+            <tr><th scope="row">Honest note</th><td>Idle RAM use: 72.8% on 1.1 vs 57.2% on 1.0 — a higher baseline; the cause is not yet established (under investigation)</td></tr>
             <tr><th scope="row">Method</th><td>Installed 1.1 system · VirtualBox 7.2.22 · 2 vCPU · 2 GB RAM · VBoxSVGA · llvmpipe · 1024×768</td></tr>
           </tbody>
         </table>
@@ -949,9 +949,9 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",mo
         <div class="notes-body">
           <dl>
             <dt>Opening</dt><dd>These are the measured numbers from the installed 1.1 system on the test VM.</dd>
-            <dt>Main</dt><dd>Idle CPU is 1.01% median over a 60-second probe. An app process starts in 20 to 152 ms, and a visible window appears in 0.99 to 4.62 seconds. Shell startup went from 1.55 seconds to 0.77 seconds — half the time. And the 2-hour endurance run took 241 samples with no sustained upward trend.</dd>
-            <dt>Tech</dt><dd>LuminaBench's separate 60-sample idle run agrees: 0.0% median, 1.3% mean, 7.1% p95. The endurance run is 241 samples every 30 seconds; memory oscillates in a band, it does not climb.</dd>
-            <dt>Caveat</dt><dd>These are VM numbers with software rendering. Physical hardware performance is not measured yet. And two hours is not proof of no leak — only that none showed up in this run.</dd>
+            <dt>Main</dt><dd>Idle CPU is 1.01% median over a 60-second probe. An app process starts in 20 to 152 ms, and a visible window appears in 0.99 to 4.62 seconds. Shell startup went from 1.55 seconds to 0.77 seconds — half the time. And the 2-hour endurance run took 241 samples: in the quiet window memory rose from 914 to 983 MiB, about 37 MiB per hour — not proven to be a leak.</dd>
+            <dt>Tech</dt><dd>LuminaBench's separate 60-sample idle run agrees: 0.0% median, 1.3% mean, 7.1% p95. The endurance run is 241 samples every 30 seconds; the first 45 minutes included the performance probes, so the whole-run trend is down, while the quiet window (149 samples) rose about 37 MiB per hour. Idle RAM is 72.8% on 1.1 versus 57.2% on 1.0.</dd>
+            <dt>Caveat</dt><dd>These are VM numbers with software rendering. Physical hardware performance is not measured yet. A slow rise over two hours is not proof of a leak — and two hours is not proof of no leak either; a longer run is needed to separate cache growth from a leak.</dd>
             <dt>Transition</dt><dd>How was all of this tested?</dd>
           </dl>
         </div>
@@ -1244,7 +1244,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",mo
               <tr><th scope="row">App process</th><td>starts in 20–152 ms</td></tr>
               <tr><th scope="row">Visible window</th><td>0.99 s – 4.62 s cold launch, 8 built-in apps</td></tr>
               <tr><th scope="row">Shell startup</th><td>1.55 s → 0.77 s — 50.3% faster (zygote launcher)</td></tr>
-              <tr><th scope="row">Endurance</th><td>2 h, 241 samples — no sustained upward trend</td></tr>
+              <tr><th scope="row">Endurance</th><td>2 h, 241 samples — quiet window 914→983 MiB (≈ +37 MiB/h), not proven a leak · idle RAM 72.8% vs 57.2% on 1.0</td></tr>
               <tr><th scope="row">Low memory</th><td>survived with 196 MiB free, API answered</td></tr>
               <tr><th scope="row">Deep test</th><td>58/65 installed, 53/65 live, 28/28 settings</td></tr>
               <tr><th scope="row">Functional defect</th><td>Task Manager Processes blank — fixed a3356de on 1.1.1</td></tr>
