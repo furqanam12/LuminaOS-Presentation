@@ -11,7 +11,7 @@
         <div class="cstat"><b data-odo data-count="2.65" data-dec="2">2.65</b><span>GB ISO file</span></div>
         <div class="cstat"><b data-odo data-count="2069">2,069</b><span>packages inside</span></div>
         <div class="cstat"><b data-odo data-count="65">65</b><span>apps in the menu</span></div>
-        <div class="cstat"><b data-odo data-count="69">69</b><span>/ 71 gate checks</span></div>
+        <div class="cstat"><b data-odo data-count="40">40</b><span>/ 71 gate checks closed · 29 untested · 2 hardware</span></div>
       </div>
       <p class="cover-foot anim" style="--d:4">Captain · LuminaOS project &nbsp;·&nbsp; <kbd>→</kbd> next &nbsp;·&nbsp; <kbd>N</kbd> notes &nbsp;·&nbsp; <kbd>?</kbd> keys</p>
     </div>
@@ -27,7 +27,7 @@
       <div class="card glass frag" data-frag="1"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><h3>English + Urdu</h3><p>Two languages on the same footing: 2,374 keys each, a right-to-left layout and an Urdu keyboard.</p></div>
       <div class="card glass frag" data-frag="2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Control</h3><p>Its own shell, 23 built-in apps and settings — the desktop experience is built by the project, not assembled from defaults.</p></div>
       <div class="card glass frag" data-frag="2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></span><h3>Offline install</h3><p>The installer needs no internet; the ISO carries everything needed to install and boot.</p></div>
-      <div class="card glass frag" data-frag="3"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-5 3 3 4-6"/></svg></span><h3>Evidence-driven</h3><p>Every claim ties to the ISO's sha256: evidence file → gate report. 69 of 71 checks have evidence; 2 pending need real hardware.</p></div>
+      <div class="card glass frag" data-frag="3"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-5 3 3 4-6"/></svg></span><h3>Evidence-driven</h3><p>Every claim ties to the ISO's sha256: evidence file → gate report. 40 checks are closed, 29 implemented but untested, and 2 need real hardware.</p></div>
     </div>
     <p class="strip frag" data-frag="3">The goal is not to look finished. It is to be honest about what is proven and what is next.</p>
     <p class="caption anim" style="--d:3">These are the project's own motivations — no market research or external claims.</p>
@@ -77,7 +77,7 @@
   <section class="slide" data-chapter="basics" data-index="5">
     <p class="kicker anim" style="--d:0">At a glance</p>
     <h2 class="anim" style="--d:1">LuminaOS 1.1 in numbers</h2>
-    <p class="lead anim" style="--d:2">Everything in one 2.65 GB file — built on Debian 13, tested against a 71-check release gate.</p>
+    <p class="lead anim" style="--d:2">Everything in one 2.65 GB file — built on Debian 13, tested against a 71-check release gate: 40 closed, 29 implemented but untested, 2 pending hardware.</p>
     <div class="statrow frag" data-frag="1">
       <div class="stat small"><div class="v">2.65<small> GB</small></div><div class="l">ISO file — one download, try live or install</div></div>
       <div class="stat small"><div class="v">2,069</div><div class="l">packages inside: Debian 13 base + LuminaOS</div></div>
@@ -86,10 +86,11 @@
     </div>
     <div class="statrow frag" data-frag="2">
       <div class="stat small"><div class="v">2,374</div><div class="l">translation keys in each language</div></div>
-      <div class="stat small"><div class="v">71</div><div class="l">checks in the release gate</div></div>
-      <div class="stat small"><div class="v">69<small> / 71</small></div><div class="l">checks with evidence — 97.18% coverage</div></div>
-      <div class="stat small"><div class="v">0</div><div class="l">failed; 2 pending need real hardware</div></div>
+      <div class="stat small"><div class="v">40</div><div class="l">gate checks closed — recorded passing result</div></div>
+      <div class="stat small"><div class="v">29</div><div class="l">implemented, untested — runtime test pending</div></div>
+      <div class="stat small"><div class="v">2</div><div class="l">pending hardware — A-08 install, C-11 battery · 0 failed</div></div>
     </div>
+    <p class="caption frag" data-frag="2" style="margin-top:14px">69 of 71 checks have some recorded evidence (97.18%) — not a runtime-pass count.</p>
     <div class="facts frag" data-frag="3">
       <div class="fact"><b><code><span class="tterm" data-def="a fingerprint of a file — if it matches, the file is exactly the same">sha256</span> 795b7ae8…</code></b><span>the fingerprint every check is tied to</span></div>
       <div class="fact"><b>25 Dec 2026 · 21:33 PKT</b><span>built from git revision 226bf53</span></div>
@@ -774,35 +775,35 @@
   <!-- 33 · release gate -->
   <section class="slide" data-chapter="proof" data-index="33">
     <p class="kicker anim" style="--d:0">The release gate</p>
-    <h2 class="anim" style="--d:1">69 of 71 checks have evidence</h2>
-    <p class="gatelead anim" style="--d:2">97.18% evidence coverage · VM-validated build · physical hardware validation pending</p>
+    <h2 class="anim" style="--d:1;font-size:54px">40 closed · 29 implemented, untested · 2 pending hardware</h2>
+    <p class="gatelead anim" style="--d:2">71 checks · 0 failed · 69 of 71 have some recorded evidence (97.18%) — not a runtime-pass count</p>
     <div class="gate frag" data-frag="1">
-      <svg class="ring" viewBox="0 0 200 200" role="img" aria-label="69 of 71 checks have evidence">
+      <svg class="ring" viewBox="0 0 200 200" role="img" aria-label="40 of 71 checks closed">
         <defs><linearGradient id="rg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff375f"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
         <circle class="ring-bg" cx="100" cy="100" r="82"/>
         <circle class="ring-fg" cx="100" cy="100" r="82"/>
-        <text class="ring-num" x="100" y="96">69</text>
-        <text class="ring-sub" x="100" y="126">of 71 checks</text>
+        <text class="ring-num" x="100" y="96">40</text>
+        <text class="ring-sub" x="100" y="126">closed of 71</text>
       </svg>
       <div class="gstats">
-        <div class="gstat"><b data-odo data-count="71">71</b><span>checks in the gate</span></div>
-        <div class="gstat"><b data-odo data-count="97.18" data-dec="2">97.18</b><span>% evidence coverage</span></div>
-        <div class="gstat warn"><b data-odo data-count="2">2</b><span>pending, need real hardware</span></div>
-        <div class="gstat"><b data-odo data-count="0">0</b><span>failed</span></div>
+        <div class="gstat good"><b data-odo data-count="40">40</b><span>closed — recorded passing result</span></div>
+        <div class="gstat mid"><b data-odo data-count="29">29</b><span>implemented, untested — runtime test pending</span></div>
+        <div class="gstat bad"><b data-odo data-count="2">2</b><span>pending hardware — A&#8209;08 install · C&#8209;11 battery</span></div>
+        <div class="gstat"><b data-odo data-count="97.18" data-dec="2">97.18</b><span>% have some recorded evidence (69 of 71)</span></div>
       </div>
     </div>
     <div class="heatwrap frag" data-frag="2">
-      <div class="heat" id="heat"><div class="hlab">every cell is one gate check — click a cell for its evidence · 69 evidenced · 2 pending (A-08 physical install, C-11 battery) · 0 failed</div></div>
+      <div class="heat" id="heat"><div class="hlab">every cell is one gate check — click a cell for its evidence · green closed 40 · amber implemented, untested 29 · red pending hardware 2 (A-08, C-11) · 69 of 71 have some recorded evidence (97.18%)</div></div>
     </div>
     <div class="bars frag" data-frag="3">
-      <div class="bar"><span class="bl">A. Build and installation</span><span class="bt"><i data-w="93"></i></span><span class="bv">13 / 14</span></div>
-      <div class="bar"><span class="bl">B. Security</span><span class="bt"><i data-w="100"></i></span><span class="bv">12 / 12</span></div>
-      <div class="bar pend"><span class="bl">C. Performance</span><span class="bt"><i data-w="92"></i></span><span class="bv">11 / 12</span></div>
-      <div class="bar"><span class="bl">D. Reliability</span><span class="bt"><i data-w="100"></i></span><span class="bv">12 / 12</span></div>
-      <div class="bar"><span class="bl">E. Updates and maintenance</span><span class="bt"><i data-w="100"></i></span><span class="bv">9 / 9</span></div>
-      <div class="bar"><span class="bl">F. User experience</span><span class="bt"><i data-w="100"></i></span><span class="bv">12 / 12</span></div>
+      <div class="bar"><span class="bl">A. Build and installation</span><span class="bt"><i class="cl" data-w="64.3"></i><i class="un" data-w="28.6"></i><i class="hw" data-w="7.1"></i></span><span class="bv">9 · 4 · 1</span></div>
+      <div class="bar"><span class="bl">B. Security</span><span class="bt"><i class="cl" data-w="41.7"></i><i class="un" data-w="58.3"></i></span><span class="bv">5 · 7 · 0</span></div>
+      <div class="bar"><span class="bl">C. Performance</span><span class="bt"><i class="cl" data-w="75"></i><i class="un" data-w="16.7"></i><i class="hw" data-w="8.3"></i></span><span class="bv">9 · 2 · 1</span></div>
+      <div class="bar"><span class="bl">D. Reliability</span><span class="bt"><i class="cl" data-w="33.3"></i><i class="un" data-w="66.7"></i></span><span class="bv">4 · 8 · 0</span></div>
+      <div class="bar"><span class="bl">E. Updates and maintenance</span><span class="bt"><i class="cl" data-w="55.6"></i><i class="un" data-w="44.4"></i></span><span class="bv">5 · 4 · 0</span></div>
+      <div class="bar"><span class="bl">F. User experience</span><span class="bt"><i class="cl" data-w="66.7"></i><i class="un" data-w="33.3"></i></span><span class="bv">8 · 4 · 0</span></div>
     </div>
-    <div class="chain frag" data-frag="3"><span><span class="tterm" data-def="a fingerprint of a file">sha256</span> <em>795b7ae8…</em></span><span>→</span><span><span class="tterm" data-def="a real test result tied to the ISO by its fingerprint">evidence</span> entry</span><span>→</span><span>gate report</span><span>→</span><span><em>69 evidenced · 2 pending · 0 failed</em></span></div>
+    <div class="chain frag" data-frag="3"><span><span class="tterm" data-def="a fingerprint of a file">sha256</span> <em>795b7ae8…</em></span><span>→</span><span><span class="tterm" data-def="a real test result tied to the ISO by its fingerprint">evidence</span> entry</span><span>→</span><span>gate report</span><span>→</span><span><em>40 closed · 29 untested · 2 hardware</em></span></div>
   </section>
 
   <!-- 34 · deep test findings -->
@@ -867,7 +868,7 @@
       <div class="card glass frag" data-frag="2"><span class="tag">Not in the 1.1 ISO</span><h3>1.1.1 fixes not regression-tested</h3><p>The 1.1.1 fixes live in the source branch; none have been regression-tested in a build yet.</p></div>
     </div>
     <p class="strip frag" data-frag="3">The 1.1 ISO still has the blank Task Manager Processes page.</p>
-    <p class="caption anim" style="--d:3">Gate verdict: NOT READY FOR STABLE — 2 pending checks need real hardware.</p>
+    <p class="caption anim" style="--d:3">Gate verdict: NOT READY FOR STABLE — 29 checks still need a runtime test; 2 need real hardware.</p>
   </section>
 
   <!-- 37 · release roadmap -->
@@ -921,7 +922,7 @@
       <li><span class="n">3</span><p><b>English and Urdu</b>, 2,374 keys each, with a right-to-left layout and an Urdu keyboard.</p></li>
       <li><span class="n">4</span><p><b>App management and updates tested</b> on the final ISO: Store install/remove/restore, 3 packages upgraded.</p></li>
       <li><span class="n">5</span><p><b>Documented performance</b>: 1.01% idle CPU, 1.55 → 0.77 s shell startup, 2 h endurance with no sustained upward trend.</p></li>
-      <li><span class="n">6</span><p><b>69 of 71 gate checks have evidence</b>, 0 failed; the 2 pending and the 1.1.1 fixes are clearly listed as open.</p></li>
+      <li><span class="n">6</span><p><b>40 gate checks closed</b>, 29 implemented but untested, 2 pending hardware — 69 of 71 have some recorded evidence (97.18%), 0 failed; the open items and the 1.1.1 fixes are clearly listed.</p></li>
     </ol>
     <div class="chips frag" data-frag="2">
       <button class="chip" type="button">ISO<span class="def">one file that holds the whole installer disc</span></button>
@@ -947,7 +948,7 @@
       <div class="cover-stats anim" style="--d:3">
         <div class="cstat"><b>1.1</b><span>ISO · 2.65 GB · sha256 795b7ae8…</span></div>
         <div class="cstat"><b>1.1.1</b><span>fixes on branch · 8 commits · not in the ISO yet</span></div>
-        <div class="cstat"><b>69 / 71</b><span>gate checks with evidence · 2 pending</span></div>
+        <div class="cstat"><b>40 / 71</b><span>gate checks closed · 29 untested · 2 hardware</span></div>
       </div>
       <p class="cover-foot anim" style="--d:4">LuminaOS project · 26 December 2026</p>
     </div>

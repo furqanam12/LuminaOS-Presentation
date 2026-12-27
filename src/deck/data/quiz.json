@@ -1,7 +1,7 @@
 [
  [
-  "How many gate checks passed — and how many are pending?",
-  "71 checks: 69 evidenced, 2 pending (A-08 install, C-11 battery), 0 failed — 97.18% evidence coverage."
+  "How many gate checks are closed, how many are implemented but untested, and how many need hardware?",
+  "71 checks: 40 closed, 29 implemented but untested, 2 pending hardware (A-08 install, C-11 battery), 0 failed. 69 of 71 have some recorded evidence (97.18%) — not a runtime-pass count."
  ],
  [
   "Which functional defect did the deep test catch?",

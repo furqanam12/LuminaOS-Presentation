@@ -12,3 +12,6 @@ src/master/luminaos-master-40.html
 .DS_Store
 Thumbs.db
 desktop.ini
+
+__pycache__/
+*.pyc

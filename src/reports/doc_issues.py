@@ -62,7 +62,7 @@ def build():
   <h1>Known Issues &amp; Limitations</h1>
   <div class="sub">The honest register: what is wrong in the shipped 1.1 ISO, what is fixed on branch 1.1.1 but not yet shipped, which checks are pending, and what has never been tested.</div>
 </div>
-<div class="verdict"><span class="vt">Verdict</span><span class="vb"><b>NOT READY FOR STABLE</b> — 69 of 71 gate checks evidenced (97.18%), 0 failed, 2 pending on real hardware. The shipped 1.1 ISO has one functional defect (Task Manager Processes page blank) plus two minor log issues; all are fixed on branch 1.1.1, none are in the ISO.</span></div>
+<div class="verdict"><span class="vt">Verdict</span><span class="vb"><b>NOT READY FOR STABLE</b> — 40 of 71 gate checks closed, 29 implemented but untested, 2 pending hardware (69 of 71 have some recorded evidence, 97.18%), 0 failed. The shipped 1.1 ISO has one functional defect (Task Manager Processes page blank) plus two minor log issues; all are fixed on branch 1.1.1, none are in the ISO.</span></div>
 
 <h2 class="sec"><span class="num">01</span>Defect register — 6 findings</h2>
 <p class="lede">Findings from the static and runtime deep tests, with the branch-1.1.1 commit that addresses each one. The eighth commit on the branch, <span class="mono">a56ac72</span>, updates release test assertions for the final ISO docs and is not a defect fix.</p>
@@ -82,8 +82,8 @@ def build():
 
     page2 = f"""
 <div class="section">
-<h2 class="sec"><span class="num">04</span>Pending gate checks — 2</h2>
-<p class="lede">These are the only two checks without evidence. They are not failures: pending means the evidence does not exist yet, and both need real hardware.</p>
+<h2 class="sec"><span class="num">04</span>Pending hardware checks — 2</h2>
+<p class="lede">These are the only two checks with no recorded evidence at all. They are not failures: pending hardware means the check needs a physical machine, not a VM.</p>
 {pend_html}
 
 <h2 class="sec"><span class="num">05</span>Untested hardware areas</h2>
@@ -91,8 +91,8 @@ def build():
 <div style="margin-bottom:2mm">{hw_html}</div>
 <p class="small"><b>Firmware not shipped</b> (install from Debian non-free-firmware if a device needs it): {E(fw_not)}. Shipped firmware includes firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-sof-signed, firmware-intel-graphics/sound/misc, firmware-mediatek, firmware-cirrus, firmware-nvidia-gsp, intel-microcode and amd64-microcode.</p>
 
-<h2 class="sec"><span class="num">06</span>Source-evidenced only — runtime verification pending (29)</h2>
-<p class="lede">These checks pass from the repository tree but have no runtime record on the final ISO. With the 2 pending checks above, the gate reports 31 runtimePending.</p>
+<h2 class="sec"><span class="num">06</span>Implemented, untested — runtime verification pending (29)</h2>
+<p class="lede">These checks pass from the repository tree (the code or spec exists and the source condition holds) but have no runtime record on the final ISO. With the 2 pending-hardware checks above, the gate reports 31 runtimePending.</p>
 <div style="margin-bottom:2mm">{src_only_html}</div>
 <p class="small"><b>LuminaBench families still pending:</b> BootBench, LoginBench, LaunchBench, FrameBench, SearchBench, StoreBench, RecoveryBench, BatteryBench, SuspendBench, StabilityBench — reported Pending until measured on a declared reference machine.</p>
 
@@ -117,7 +117,7 @@ def build():
 </div>
 <div class="lim warn">
   <h4>2 h endurance is not proof of no leak</h4>
-  <p>The run lasted 2 h with 241 samples every 30 s. The quiet window (18:00–19:14Z, 149 samples) shows memory oscillating in a band — 914.2 → 983.2 MiB, min 905.7, max 987.2, median 951.3 — with no monotonic climb, and processes 140–144, FDs 4,480–4,640. The tool’s verdict is “observed”; it never certifies a pass automatically. The early window included the performance suite and UX probes (memory max 1,681.2 MiB, CPU max 91.44%), background network was 0 bytes per sample except while a leftover Firefox window was open (max 37.9 MB), and the 8 h / 24 h / 72 h milestones were not reached. Two hours shows no leak appeared in this run — not that none exists.</p>
+  <p>The run lasted 2 h with 241 samples every 30 s. The quiet window (18:00–19:14Z, 149 samples) shows memory oscillating in a band — 914.2 → 983.2 MiB, min 905.7, max 987.2, median 951.3 — with no monotonic climb, and processes 140–144, FDs 4,480–4,640. The tool’s verdict is “observed”; it never certifies a pass automatically. The early window included the performance suite and UX probes (memory max 1,681.2 MiB, CPU max 91.44%), background network was 0 bytes per sample except while a leftover Firefox window was open (max 37.9 MB). Two hours shows no leak appeared in this run — not that none exists.</p>
 </div>
 <div class="lim warn">
   <h4>The 1.1 ISO lacks the 1.1.1 fixes</h4>
@@ -133,7 +133,7 @@ def build():
 </div>
 <div class="lim info">
   <h4>Evidence coverage is not readiness</h4>
-  <p>69 of 71 checks evidenced (97.18%), 0 failed, 2 pending — the gate verdict is NOT READY FOR STABLE. 28 checks are runtime-evidenced, 41 are source-evidenced (29 of them still runtimePending), and 2 have no evidence level. Source evidence is not a runtime pass.</p>
+  <p>40 checks are closed (a recorded passing result exists), 29 are implemented but untested (runtime test pending), and 2 are pending hardware — the gate verdict is NOT READY FOR STABLE. 69 of 71 have some recorded evidence (97.18%), 0 failed; that is not a runtime-pass count. 28 checks are runtime-evidenced, 41 source-evidenced (29 still runtimePending), and 2 have no evidence level.</p>
 </div>
 <div class="lim">
   <h4>Security and architecture limits</h4>
@@ -143,7 +143,7 @@ def build():
   <h4>Live-session limits</h4>
   <p>The 2 GB live session is 5–10× slower than the installed system and froze after 64 apps in one boot (pass A); a fresh boot (pass B) works. The live Sound page logged a WebKit internal error once (installed: 28/28). The live run needed two passes to cover all 65 apps and the Settings pages.</p>
 </div>
-<div class="callout good"><span class="t">What would change the verdict</span>Ship 1.1.1 (rebuild ~2 h + re-test ~2.5 h); validate A-08 (physical install) and C-11 (battery) on real hardware; run the 8 h / 24 h / 72 h endurance milestones; sign the ISO; and clear the 29 source-only checks with runtime evidence on the final image.</div>
+<div class="callout good"><span class="t">What would change the verdict</span>Ship 1.1.1 (rebuild ~2 h + re-test ~2.5 h); validate A-08 and C-11 on real hardware; run the 8/24/72 h endurance milestones; sign the ISO; clear the 29 implemented-but-untested checks with runtime evidence.</div>
 </div>
 """
     body = page1 + page2 + page3

@@ -31,12 +31,12 @@ def build():
   <div class="top"><span class="l">LuminaOS 1.1 · Executive Summary</span><span class="r">Release briefing companion · 26 December 2026</span></div>
   <h1>LuminaOS 1.1 — Executive Summary</h1>
   <p class="sub">A complete Linux desktop on Debian 13, shipped as one 2.65 GB ISO — VM-validated, with physical hardware validation still pending.</p>
-  <div class="verdict"><span class="vt">Verdict</span><span class="vb"><b>69 of 71 gate checks evidenced (97.18%), 0 failed, 2 pending on real hardware.</b> The gate labels the release <b>NOT READY FOR STABLE</b>. The 1.1 ISO does not yet include the 1.1.1 fixes.</span></div>
+  <div class="verdict"><span class="vt">Verdict</span><span class="vb"><b>40 of 71 gate checks closed, 29 implemented but untested, 2 pending hardware (69 of 71 have some recorded evidence, 97.18%), 0 failed.</b> The gate labels the release <b>NOT READY FOR STABLE</b>. The 1.1 ISO does not yet include the 1.1.1 fixes.</span></div>
   <div class="kpis">
     <div class="kpi"><div class="v">2.65 <small>GB</small></div><div class="l">one ISO file — 2,653,388,800 bytes · sha256 795b7ae8…0993</div></div>
     <div class="kpi"><div class="v">2,069</div><div class="l">packages inside — Debian 13 base plus LuminaOS</div></div>
     <div class="kpi"><div class="v">65 <small>apps</small></div><div class="l">{N_BUILTIN} built by LuminaOS + {N_DEBIAN} from Debian, in one menu</div></div>
-    <div class="kpi"><div class="v">69 <small>/ 71</small></div><div class="l">gate checks evidenced — 97.18% coverage · 0 failed · 2 pending</div></div>
+    <div class="kpi"><div class="v">40 <small>/ 71</small></div><div class="l">gate checks closed — 29 implemented, untested · 2 pending hardware · 0 failed</div></div>
     <div class="kpi"><div class="v">1.01<small>%</small></div><div class="l">idle CPU median, 60 s probe · LuminaBench 0.0% median</div></div>
     <div class="kpi"><div class="v">2 <small>h ·</small> 241</div><div class="l">endurance run, samples every 30 s · no sustained upward trend</div></div>
   </div>
@@ -58,9 +58,9 @@ def build():
     <div>
       <h3>What is pending</h3>
       <ul class="tight">
-        <li><b>Two gate checks need real hardware:</b> A-08 physical installation, C-11 battery behaviour.</li>
+        <li><b>Two gate checks are pending hardware:</b> A-08 physical installation, C-11 battery behaviour.</li>
         <li><b>Hardware never tested:</b> physical graphics, Wi-Fi, audio, Bluetooth, multi-display, USB peripherals, battery/AC events, backlight keys, suspend/hibernate on a real laptop, touchpad gestures, printers.</li>
-        <li><b>29 more checks are source-evidenced only</b> (runtime verification pending); 31 runtimePending in total.</li>
+        <li><b>29 checks are implemented but untested:</b> the code or spec exists and the source condition holds, but the runtime test is still pending; 31 runtimePending in total. 69 of 71 have some recorded evidence (97.18%) — not a runtime-pass count.</li>
         <li><b>The 1.1 ISO lacks the 1.1.1 fixes:</b> 8 commits on branch 1.1.1 (head 4fd59e6) — including the blank Task Manager Processes page fix (a3356de), ~72 Urdu strings (5e6d425), swallowed backend errors (24f6ca4), Kali Terminal sudo noise (07465fc), widget cards (535681f, 4fd59e6) and desktop icons (e630481).</li>
         <li><b>Not signed, not reproducible:</b> no GPG-signed ISO; reproducible builds not verified; 8/24/72 h endurance milestones not reached; every performance number is a VM number with software rendering.</li>
         <li><b>Memory footprint grew:</b> 72.8% used on 1.1 vs 57.2% on 1.0, with 315 MiB swapped on the 2 GB VM.</li>
@@ -68,7 +68,7 @@ def build():
     </div>
   </div>
   <div class="next"><div class="k">Next step</div><div class="b">Rebuild from branch 1.1.1 (<b>~2 h</b>) and re-test (<b>~2.5 h</b>) to ship the 8 fixes as 1.1.1; validate <b>A-08</b> and <b>C-11</b> on physical hardware to close the last two gate checks.</div></div>
-  <div class="src">Every number ties to ISO sha256 795b7ae8a3d0d2522d0d298500c66be047e2dddc68dc1acc414f4c3bf8160993 · evidence in release/evidence · gate report 2026-12-26T10:31:44+0500 · full detail in LuminaOS-Technical-Report.pdf</div>
+  <div class="src">Every number ties to ISO sha256 795b7ae8a3d0d2522d0d298500c66be047e2dddc68dc1acc414f4c3bf8160993 · evidence in release/evidence · gate report {E(GATE_GEN)} · full detail in LuminaOS-Technical-Report.pdf</div>
 </div>
 """
     return html_doc("LuminaOS 1.1 — Executive Summary", css, body)

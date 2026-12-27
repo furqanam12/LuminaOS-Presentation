@@ -13,26 +13,26 @@ Every number in the deck ties back to the release evidence of the 1.1 ISO. This 
 | Built | 2026-12-25T21:33:18+05:00 (25 Dec 2026, 21:33 PKT) |
 | Packages | 2,069 |
 | Codename | Aurora (from the ISO manifest) |
-| Release gate | 71 checks — 69 evidenced, 2 pending, 0 failed — 97.18% coverage; verdict **NOT READY FOR STABLE** |
+| Release gate | 71 checks — 40 closed, 29 implemented but untested, 2 pending hardware; 69 of 71 have some recorded evidence (97.18%) — not a runtime-pass count; 0 failed; verdict **NOT READY FOR STABLE** |
 
 ## The release gate
 
-71 checks in six sections. A check is *evidenced* when a recorded result is tied to this ISO by its SHA-256.
+71 checks in six sections. The honest headline is three readiness numbers: **40 closed** (a recorded passing result exists — a runtime pass, or a source-only check whose requirement is fully satisfied), **29 implemented but untested** (code/spec exists and the source condition holds, but the runtime test is still pending), and **2 pending hardware** (requires physical hardware).
 
-| Section | Evidenced | Total |
-|---|---|---|
-| A. Build and installation | 13 | 14 |
-| B. Security | 12 | 12 |
-| C. Performance | 11 | 12 |
-| D. Reliability | 12 | 12 |
-| E. Updates and maintenance | 9 | 9 |
-| F. User experience | 12 | 12 |
-| **Total** | **69** | **71** |
+| Section | Closed | Implemented, untested | Pending hardware | Evidenced | Total |
+|---|---:|---:|---:|---:|---:|
+| A. Build and installation | 9 | 4 | 1 | 13 | 14 |
+| B. Security | 5 | 7 | 0 | 12 | 12 |
+| C. Performance | 9 | 2 | 1 | 11 | 12 |
+| D. Reliability | 4 | 8 | 0 | 12 | 12 |
+| E. Updates and maintenance | 5 | 4 | 0 | 9 | 9 |
+| F. User experience | 8 | 4 | 0 | 12 | 12 |
+| **Total** | **40** | **29** | **2** | **69** | **71** |
 
-- **Pending (2):** A-08 installation on a physical PC, C-11 battery behaviour on a laptop. Both need real hardware.
+- **Pending hardware (2):** A-08 installation on a physical PC, C-11 battery behaviour on a laptop. Both need real hardware.
 - **Failed (0).**
-- **Coverage:** 69 / 71 = **97.18%**.
-- **Verdict:** **NOT READY FOR STABLE** — because two checks are still pending. Evidence coverage is not the same as being 97% ready: it means 69 of the 71 defined checks have a recorded result on this build.
+- **Some recorded evidence:** 69 of 71 = **97.18%** — source-level or runtime; this is not a runtime-pass count.
+- **Verdict:** **NOT READY FOR STABLE** — 29 checks still need a runtime test and 2 need real hardware. Evidence coverage is not the same as being 97% ready: it means 69 of the 71 defined checks have some recorded evidence on this build, but only 40 are closed.
 
 The full text of all 71 checks is in [`presentation/evidence-pack/release-gate.csv`](../presentation/evidence-pack/release-gate.csv); the deck's evidence register (`E`) and the heatmap on slide 11 show the same data.
 

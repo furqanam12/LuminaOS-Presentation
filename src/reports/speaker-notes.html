@@ -63,6 +63,7 @@ table.kv4 tbody tr:nth-child(even) td { background: transparent; }
 .b-src { background: #eceef3; color: #4b5161; }
 .b-rt { background: #e5effa; color: #1a568f; }
 .b-branch { background: #edeafb; color: #4b38b8; }
+.b-hw { background: #fdebed; color: #ad1f40; }
 .b-iso { background: #fdebed; color: #ad1f40; }
 .b-neutral { background: #eceef3; color: #4b5161; }
 
@@ -296,7 +297,7 @@ ul.plain li { margin: 0 0 1mm; }
 </tr>
 <tr>
 <td class=""><span class="n">11</span></td>
-<td class=""><span class="t">69 of 71 checks have evidence</span></td>
+<td class=""><span class="t">40 closed · 29 implemented, untested · 2 pending hardware</span></td>
 <td class="">The release gate</td>
 <td class="r">~60 s</td>
 <td class="r">8 min 35 s</td>
@@ -433,11 +434,11 @@ ul.plain li { margin: 0 0 1mm; }
 </div>
 
 <div class="note">
-  <div class="nh"><span class="n">11</span><span class="t">69 of 71 checks have evidence</span><span class="k">The release gate</span><span class="time">~60 s</span></div>
-  <div class="row "><div class="lab">Opening</div><p>The release gate has 71 checks. 69 have evidence tied to the ISO by its sha256, 2 are pending, and 0 failed.</p></div>
-<div class="row "><div class="lab">Main</div><p>That is 97.18% evidence coverage. The two pending checks are A-08, installation on a physical PC, and C-11, battery behaviour on a laptop. Both need real hardware.</p></div>
-<div class="row "><div class="lab">Technical</div><p>By section: A 13/14, B 12/12, C 11/12, D 12/12, E 9/9, F 12/12. Click any cell in the heatmap to see the check and its evidence.</p></div>
-<div class="row cav"><div class="lab">Caveat</div><p>Evidence coverage is not the same as being 97% ready. It means 69 of 71 defined checks have a recorded result on this build.</p></div>
+  <div class="nh"><span class="n">11</span><span class="t">40 closed · 29 implemented, untested · 2 pending hardware</span><span class="k">The release gate</span><span class="time">~60 s</span></div>
+  <div class="row "><div class="lab">Opening</div><p>The release gate has 71 checks. 40 are closed with a recorded passing result, 29 are implemented but still waiting on a runtime test, and 2 need physical hardware.</p></div>
+<div class="row "><div class="lab">Main</div><p>69 of 71 checks have some recorded evidence — 97.18% — but that is not a runtime-pass count. The 2 pending-hardware checks are A-08, installation on a physical PC, and C-11, battery behaviour on a laptop. Both need real hardware.</p></div>
+<div class="row "><div class="lab">Technical</div><p>By section — closed / implemented, untested / pending hardware: A 9/4/1, B 5/7/0, C 9/2/1, D 4/8/0, E 5/4/0, F 8/4/0. Click any cell in the heatmap to see the check, its readiness and its evidence.</p></div>
+<div class="row cav"><div class="lab">Caveat</div><p>Evidence coverage is not the same as being 97% ready. 40 checks have a recorded passing result; 29 pass from the source tree but have not been run on the final ISO; 2 need real hardware.</p></div>
 <div class="row trn"><div class="lab">Transition</div><p>The gate is not the whole story. The deep test found things too.</p></div>
 </div>
 
@@ -471,7 +472,7 @@ ul.plain li { margin: 0 0 1mm; }
 <div class="note">
   <div class="nh"><span class="n">15</span><span class="t">Remember this</span><span class="k">The short version</span><span class="time">~40 s</span></div>
   <div class="row "><div class="lab">Opening</div><p>Five things to remember.</p></div>
-<div class="row "><div class="lab">Main</div><p>LuminaOS 1.1 is a complete Linux desktop on Debian 13, shipped as one 2.65 GB ISO. 69 of 71 gate checks have evidence, 0 failed, and the 2 pending need real hardware. The deep test found one functional bug — Task Manager&#x27;s Processes page — fixed on branch 1.1.1. The 1.1 ISO does not include the 1.1.1 fixes yet; a new build and re-test is the next step. And every number ties back to the ISO&#x27;s sha256.</p></div>
+<div class="row "><div class="lab">Main</div><p>LuminaOS 1.1 is a complete Linux desktop on Debian 13, shipped as one 2.65 GB ISO. 40 gate checks are closed, 29 are implemented but untested, and 2 need real hardware; 69 of 71 have some recorded evidence (97.18%), 0 failed. The deep test found one functional bug — Task Manager&#x27;s Processes page — fixed on branch 1.1.1. The 1.1 ISO does not include the 1.1.1 fixes yet; a new build and re-test is the next step. And every number ties back to the ISO&#x27;s sha256.</p></div>
 <div class="row "><div class="lab">Technical</div><p>Press U for Urdu subtitles, K for the fact sheet, D for the drill-down appendix, Q for the quiz, A for the app explorer.</p></div>
 <div class="row cav"><div class="lab">Caveat</div><p>The goal is not to look finished. It is to be honest about what is proven and what is next.</p></div>
 <div class="row trn"><div class="lab">Transition</div><p>Thank you — questions welcome.</p></div>

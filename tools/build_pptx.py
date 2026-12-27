@@ -129,9 +129,9 @@ def arrow(s, x1, y1, x2, y2, color=ACCENT2, lw=2.0, dash=True, head=True):
     return c
 
 
-def header(s, y, kicker, title, lead=None):
+def header(s, y, kicker, title, lead=None, title_size=64):
     text(s, 120, y, 1680, 32, kicker, size=23, color=ACCENT2, bold=True)
-    text(s, 120, y + 34, 1680, 76, title, size=64, color=TEXT, bold=True, line=1.0)
+    text(s, 120, y + 34, 1680, 76, title, size=title_size, color=TEXT, bold=True, line=1.0)
     if lead:
         text(s, 120, y + 114, 1560, 50, lead, size=31, color=MUTED, line=1.25)
 
@@ -179,11 +179,12 @@ text(s, 130, 250, 1600, 40, "Release briefing \u00b7 26 December 2026", size=27,
 text(s, 130, 292, 1600, 170, [("LuminaOS ", {"color": TEXT}), ("1.1", {"color": ACCENT2})], size=150, bold=True, line=1.0)
 text(s, 130, 480, 1500, 60, "A familiar desktop. Built on Debian. In English and Urdu.", size=42, color=RGBColor(0xCF, 0xCF, 0xDB))
 text(s, 130, 540, 1500, 30, "One installation image \u00b7 a custom desktop experience \u00b7 an evidence-driven approach to development", size=22, color=MUTED)
-for i, (v, l) in enumerate([("2.65", "GB ISO file"), ("2,069", "packages inside"), ("65", "apps in the menu"), ("69", "/ 71 gate checks")]):
+for i, (v, l) in enumerate([("2.65", "GB ISO file"), ("2,069", "packages inside"), ("65", "apps in the menu"), ("40", "/ 71 gate checks closed")]):
     x = 130 + i * 330
     card(s, x, 580, 310, 150, fill=RGBColor(0x16, 0x16, 0x20), line=RGBColor(0x33, 0x33, 0x44))
     text(s, x + 26, 594, 270, 70, v, size=54, bold=True)
     text(s, x + 26, 668, 270, 40, l, size=23, color=MUTED)
+text(s, 130 + 3 * 330 + 26, 700, 270, 26, "29 untested · 2 hardware", size=18, color=MUTED)
 text(s, 130, 780, 1600, 40, "Captain \u00b7 LuminaOS project", size=24, color=DIM)
 
 # ---------------------------------------------------------------- 2 what it is
@@ -376,23 +377,30 @@ for i, (v, unit, t, d, ok) in enumerate(tests):
 
 # ---------------------------------------------------------------- 11 release gate
 s = add_slide(prs)
-header(s, 96, "The release gate", "69 of 71 checks have evidence", "97.18% evidence coverage \u00b7 VM-validated build \u00b7 physical hardware validation pending")
-for i, (v, l, col) in enumerate([("71", "checks in the gate", TEXT), ("69", "with evidence", GOOD),
-                                 ("2", "pending, need real hardware", WARN), ("0", "failed", TEXT)]):
+header(s, 96, "The release gate", "40 closed \u00b7 29 implemented, untested \u00b7 2 pending hardware", "71 checks \u00b7 0 failed \u00b7 69 of 71 have some recorded evidence (97.18%)", title_size=52)
+for i, (v, l, col) in enumerate([("40", "closed \u2014 recorded passing result", GOOD), ("29", "implemented, untested \u2014 runtime test pending", WARN),
+                                 ("2", "pending hardware \u2014 A\u201108 install \u00b7 C\u201111 battery", ACCENT2), ("97.18", "% have some recorded evidence (69 of 71)", TEXT)]):
     x = 120 + i * 426
-    card(s, x, 268, 402, 140)
-    text(s, x + 26, 284, 350, 70, v, size=60, bold=True, color=col)
-    text(s, x + 26, 352, 350, 40, l, size=24, color=MUTED)
-bars11 = [("A. Build and installation", 13, 14, ACCENT), ("B. Security", 12, 12, ACCENT), ("C. Performance", 11, 12, WARN),
-          ("D. Reliability", 12, 12, ACCENT), ("E. Updates and maintenance", 9, 9, ACCENT), ("F. User experience", 12, 12, ACCENT)]
-by = 430
-for label, got, tot, col in bars11:
-    text(s, 120, by, 400, 30, label, size=25, color=MUTED)
+    card(s, x, 276, 402, 150)
+    text(s, x + 26, 290, 350, 70, v, size=54, bold=True, color=col)
+    text(s, x + 26, 356, 350, 64, l, size=21, color=MUTED, line=1.2)
+text(s, 120, 438, 1680, 28, "green closed \u00b7 amber implemented, untested \u00b7 red pending hardware", size=19, color=DIM)
+bars11 = [("A. Build and installation", 9, 4, 1, 14), ("B. Security", 5, 7, 0, 12), ("C. Performance", 9, 2, 1, 12),
+          ("D. Reliability", 4, 8, 0, 12), ("E. Updates and maintenance", 5, 4, 0, 9), ("F. User experience", 8, 4, 0, 12)]
+by = 474
+for label, cl, un, hw, tot in bars11:
+    text(s, 120, by, 400, 30, label, size=24, color=MUTED)
     card(s, 540, by + 4, 960, 20, fill=RGBColor(0x1C, 0x1C, 0x26), line=None, radius=10)
-    card(s, 540, by + 4, int(960 * got / tot), 20, fill=col, line=None, radius=10)
-    text(s, 1530, by, 270, 30, "%d / %d" % (got, tot), size=25, bold=True, align=PP_ALIGN.RIGHT)
-    by += 46
-chain = ["ISO sha256 795b7ae8\u2026", "\u2192", "evidence entry", "\u2192", "gate report", "\u2192", "69 evidenced \u00b7 2 pending \u00b7 0 failed"]
+    cum = 0
+    for n, col in ((cl, GOOD), (un, WARN), (hw, ACCENT)):
+        if n:
+            x_start = 540 + int(round(960 * cum / tot))
+            cum += n
+            x_end = 540 + int(round(960 * cum / tot))
+            card(s, x_start, by + 4, x_end - x_start, 20, fill=col, line=None, radius=6)
+    text(s, 1530, by, 270, 30, "%d \u00b7 %d \u00b7 %d" % (cl, un, hw), size=24, bold=True, align=PP_ALIGN.RIGHT)
+    by += 44
+chain = ["ISO sha256 795b7ae8\u2026", "\u2192", "evidence entry", "\u2192", "gate report", "\u2192", "40 closed \u00b7 29 untested \u00b7 2 hardware"]
 cx = 120
 for i, c in enumerate(chain):
     if c == "\u2192":
@@ -481,8 +489,7 @@ for i, (p, d) in enumerate(folders):
 s = add_slide(prs)
 header(s, 110, "The short version", "Remember this")
 take = [[("LuminaOS 1.1", {"bold": True, "color": TEXT}), (" is a complete Linux desktop on Debian 13, shipped as one 2.65 GB ISO.", {})],
-        [("69 of 71", {"bold": True, "color": TEXT}), (" gate checks have evidence, ", {}), ("0 failed", {"bold": True, "color": TEXT}),
-         ("; the 2 pending need real hardware.", {})],
+        [("40 closed", {"bold": True, "color": TEXT}), (", 29 implemented but untested, 2 pending hardware \u2014 69 of 71 have some recorded evidence (97.18%), ", {}), ("0 failed", {"bold": True, "color": TEXT}), (".", {})],
         [("The deep test found ", {}), ("one functional bug", {"bold": True, "color": TEXT}),
          (" (Task Manager Processes page) \u2014 fixed on branch 1.1.1.", {})],
         [("The 1.1 ISO does ", {}), ("not", {"bold": True, "color": TEXT}),
@@ -513,7 +520,7 @@ for sl in prs.slides:
 
 
 NOTES15 = [
-    "LuminaOS 1.1 is a complete Linux desktop, shipped as one 2.65 GB ISO. Gate: 69 of 71 checks have evidence, 0 failed. This briefing covers the 1.1 ISO only; fixes on branch 1.1.1 are not inside it.",
+    "LuminaOS 1.1 is a complete Linux desktop, shipped as one 2.65 GB ISO. Gate: 40 closed, 29 implemented but untested, 2 pending hardware; 69 of 71 have some recorded evidence (97.18%), 0 failed. This briefing covers the 1.1 ISO only; fixes on branch 1.1.1 are not inside it.",
     "It is Debian 13 plus its own desktop shell. English and Urdu. Designed for PCs and VMs: BIOS and UEFI are tested in VirtualBox; physical hardware validation is pending.",
     "Five layers: you, the LuminaOS apps, the shell, the Debian base, the hardware or VM. The shell is drawn by WebKitGTK; the apps talk to a local API on port 7700.",
     "Source code to build.sh to root filesystem to squashfs to the ISO. The same ISO can be tried live or installed to a disk. Every check is tied to this ISO by its sha256.",
@@ -523,9 +530,9 @@ NOTES15 = [
     "Security Centre, Privacy Centre, accessibility and two languages. Orca screen reader, keyboard navigation, high contrast, UI scale 80-150%.",
     "Idle CPU median 1.01% over a 60 s probe (LuminaBench 60 samples: 0.0% median, 1.3% mean). App process starts in 20-152 ms; window appears in 0.99-4.62 s. Shell startup went 1.55 s to 0.77 s (50.3% faster). Endurance: 241 samples over 2 hours; quiet window 914\u2192983 MiB (\u2248 +37 MiB/h), not proven a leak. Idle RAM 72.8% on 1.1 vs 57.2% on 1.0.",
     "Nine test groups on the final ISO: boot, install, first boot, UX, performance, reliability, deep test.",
-    "71 checks; 69 have evidence tied to the ISO by sha256 (97.18% evidence coverage); 2 pending need real hardware (A-08, C-11); 0 failed.",
+    "71 checks: 40 closed, 29 implemented but untested, 2 pending hardware (A-08, C-11), 0 failed. 69 of 71 have some recorded evidence tied to the ISO by sha256 (97.18%) \u2014 not a runtime-pass count.",
     "One functional defect: the Task Manager Processes page was blank, plus localisation, reliability and polish items. All fixed on branch 1.1.1.",
-    "Open: real hardware (A-08, C-11) and a new build to ship the 1.1.1 fixes.",
+    "Open: 29 implemented checks need runtime tests, real hardware for A-08 and C-11, and a new build to ship the 1.1.1 fixes.",
     "The VM is ready. The ISO is in E:\\LuminaOS\\Artifacts. A friend only needs the ISO.",
     "Five things to remember, plus the words people will use. Every number ties back to the ISO's sha256."
 ]

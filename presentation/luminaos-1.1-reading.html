@@ -175,6 +175,8 @@ p{margin:0 0 1em}
 .stat span{display:block;margin-top:4px;font-size:.8rem;line-height:1.38;color:var(--muted)}
 .stat.warn{border-color:rgba(251,191,36,.42)}
 .stat.warn b{color:var(--warn)}
+.stat.good{border-color:rgba(52,211,153,.42)}
+.stat.good b{color:var(--good)}
 .dimv{color:var(--dim);font-weight:500}
 .grid{display:grid;gap:12px;margin:18px 0 0}
 .grid-2{grid-template-columns:1fr}
@@ -458,7 +460,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",mo
         <li data-chapter="desktop"><a href="#s8"><span class="toc-n">08</span><span class="toc-t">Security, privacy, accessibility and language</span></a></li>
         <li data-chapter="proof"><a href="#s9"><span class="toc-n">09</span><span class="toc-t">Performance and reliability</span></a></li>
         <li data-chapter="proof"><a href="#s10"><span class="toc-n">10</span><span class="toc-t">How it was tested</span></a></li>
-        <li data-chapter="proof"><a href="#s11"><span class="toc-n">11</span><span class="toc-t">69 of 71 checks have evidence</span></a></li>
+        <li data-chapter="proof"><a href="#s11"><span class="toc-n">11</span><span class="toc-t">40 closed · 29 implemented, untested · 2 pending hardware</span></a></li>
         <li data-chapter="proof"><a href="#s12"><span class="toc-n">12</span><span class="toc-t">What the deep test found</span></a></li>
         <li data-chapter="open"><a href="#s13"><span class="toc-n">13</span><span class="toc-t">What is still open</span></a></li>
         <li data-chapter="use"><a href="#s14"><span class="toc-n">14</span><span class="toc-t">How to use it</span></a></li>
@@ -488,7 +490,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",mo
         <div class="stat"><b>2.65 <small>GB</small></b><span>ISO file</span></div>
         <div class="stat"><b>2,069</b><span>packages inside</span></div>
         <div class="stat"><b>65</b><span>apps in the menu</span></div>
-        <div class="stat"><b>69 <small>/ 71</small></b><span>gate checks</span></div>
+        <div class="stat"><b>40 <small>/ 71</small></b><span>gate checks closed · 29 untested · 2 hardware</span></div>
       </div>
       <p class="byline">Captain · LuminaOS project</p>
       <div class="more">
@@ -1001,44 +1003,44 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",mo
     <!-- ================= 11 ================= -->
     <section class="sec" id="s11" data-chapter="proof" data-n="11" aria-labelledby="h-s11">
       <p class="kicker"><span class="sec-num">11 / 15</span>The release gate</p>
-      <h2 id="h-s11">69 of 71 checks have evidence</h2>
-      <p class="lead">97.18% evidence coverage · VM-validated build · physical hardware validation pending</p>
+      <h2 id="h-s11">40 closed · 29 implemented, untested · 2 pending hardware</h2>
+      <p class="lead">71 checks · 0 failed · 69 of 71 have some recorded evidence (97.18%) — not a runtime-pass count</p>
       <div class="gate-top">
-        <div class="ring" style="--p:97.18" role="img" aria-label="69 of 71 checks have evidence — 97.18%">
-          <div class="ring-in"><b>69</b><span>of 71 checks</span></div>
+        <div class="ring" style="--p:56.34" role="img" aria-label="40 of 71 checks closed — 56.34%">
+          <div class="ring-in"><b>40</b><span>closed of 71</span></div>
         </div>
         <div class="stats stats-2">
-          <div class="stat"><b>71</b><span>checks in the gate</span></div>
-          <div class="stat"><b>69</b><span>with evidence</span></div>
-          <div class="stat warn"><b>2</b><span>pending, need real hardware</span></div>
-          <div class="stat"><b>0</b><span>failed</span></div>
+          <div class="stat good"><b>40</b><span>closed — recorded passing result</span></div>
+          <div class="stat warn"><b>29</b><span>implemented, untested — runtime test pending</span></div>
+          <div class="stat warn"><b>2</b><span>pending hardware — A-08 install · C-11 battery</span></div>
+          <div class="stat"><b>97.18%</b><span>have some recorded evidence (69 of 71)</span></div>
         </div>
       </div>
 
-      <p class="callout"><b>Gate verdict: NOT READY FOR STABLE</b> — 2 pending checks need real hardware. Pending is not a failure: it means the evidence does not exist yet.</p>
+      <p class="callout"><b>Gate verdict: NOT READY FOR STABLE</b> — 29 checks still need a runtime test and 2 need real hardware. 69 of 71 have some recorded evidence (97.18%) — not a runtime-pass count.</p>
 
       <h3 class="subhead">Gate summary by section</h3>
       <div class="table-wrap">
         <table id="gate-summary" class="tbl-fixed">
           <caption class="sr-only">Release gate checks by section</caption>
-          <colgroup><col style="width:40%"><col style="width:28%"><col style="width:32%"></colgroup>
-          <thead><tr><th scope="col">Section</th><th scope="col">Evidence</th><th scope="col">Status</th></tr></thead>
+          <colgroup><col style="width:38%"><col style="width:38%"><col style="width:24%"></colgroup>
+          <thead><tr><th scope="col">Section</th><th scope="col">Readiness (closed · untested · hardware)</th><th scope="col">Evidenced</th></tr></thead>
           <tbody>
-            <tr><th scope="row">A. Build and installation</th><td><span class="bar-t"><i style="--w:93%"></i></span>13 / 14</td><td><span class="badge warn">1 pending · A-08</span></td></tr>
-            <tr><th scope="row">B. Security</th><td><span class="bar-t"><i style="--w:100%"></i></span>12 / 12</td><td><span class="badge good">Complete</span></td></tr>
-            <tr><th scope="row">C. Performance</th><td><span class="bar-t pend"><i style="--w:92%"></i></span>11 / 12</td><td><span class="badge warn">1 pending · C-11</span></td></tr>
-            <tr><th scope="row">D. Reliability</th><td><span class="bar-t"><i style="--w:100%"></i></span>12 / 12</td><td><span class="badge good">Complete</span></td></tr>
-            <tr><th scope="row">E. Updates and maintenance</th><td><span class="bar-t"><i style="--w:100%"></i></span>9 / 9</td><td><span class="badge good">Complete</span></td></tr>
-            <tr><th scope="row">F. User experience</th><td><span class="bar-t"><i style="--w:100%"></i></span>12 / 12</td><td><span class="badge good">Complete</span></td></tr>
-            <tr class="total"><th scope="row">Total</th><td><span class="bar-t"><i style="--w:97.18%"></i></span>69 / 71</td><td><span class="badge">2 pending · 0 failed</span></td></tr>
+            <tr><th scope="row">A. Build and installation</th><td>9 · 4 · 1</td><td><span class="bar-t"><i style="--w:93%"></i></span>13 / 14</td></tr>
+            <tr><th scope="row">B. Security</th><td>5 · 7 · 0</td><td><span class="bar-t"><i style="--w:100%"></i></span>12 / 12</td></tr>
+            <tr><th scope="row">C. Performance</th><td>9 · 2 · 1</td><td><span class="bar-t pend"><i style="--w:92%"></i></span>11 / 12</td></tr>
+            <tr><th scope="row">D. Reliability</th><td>4 · 8 · 0</td><td><span class="bar-t"><i style="--w:100%"></i></span>12 / 12</td></tr>
+            <tr><th scope="row">E. Updates and maintenance</th><td>5 · 4 · 0</td><td><span class="bar-t"><i style="--w:100%"></i></span>9 / 9</td></tr>
+            <tr><th scope="row">F. User experience</th><td>8 · 4 · 0</td><td><span class="bar-t"><i style="--w:100%"></i></span>12 / 12</td></tr>
+            <tr class="total"><th scope="row">Total</th><td><b>40 · 29 · 2</b></td><td><span class="bar-t"><i style="--w:97.18%"></i></span>69 / 71</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3 class="subhead">The 2 pending checks</h3>
+      <h3 class="subhead">The 2 pending-hardware checks</h3>
       <div class="table-wrap">
         <table id="pending-checks" class="tbl-fixed">
-          <caption class="sr-only">The two pending gate checks</caption>
+          <caption class="sr-only">The two pending-hardware gate checks</caption>
           <colgroup><col style="width:70px"><col><col style="width:36%"></colgroup>
           <thead><tr><th scope="col">ID</th><th scope="col">Check</th><th scope="col">What it needs</th></tr></thead>
           <tbody>
@@ -1050,17 +1052,17 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",mo
       <p class="table-note">In the deck's words: A-08 is installation on a physical PC, and C-11 is battery behaviour on a laptop. Both need real hardware.</p>
 
       <div class="chain" aria-label="Evidence chain">
-        <span><code>sha256 795b7ae8…</code></span><span aria-hidden="true">→</span><span>evidence entry</span><span aria-hidden="true">→</span><span>gate report</span><span aria-hidden="true">→</span><span><b>69 evidenced · 2 pending · 0 failed</b></span>
+        <span><code>sha256 795b7ae8…</code></span><span aria-hidden="true">→</span><span>evidence entry</span><span aria-hidden="true">→</span><span>gate report</span><span aria-hidden="true">→</span><span><b>40 closed · 29 untested · 2 hardware</b></span>
       </div>
-      <p class="callout">Evidence coverage is not the same as being 97% ready. It means 69 of 71 defined checks have a recorded result on this build.</p>
+      <p class="callout">Evidence coverage is not the same as being 97% ready. 69 of 71 have some recorded evidence (97.18%), but only 40 checks are closed: 29 are implemented but untested and 2 need real hardware.</p>
       <details class="notes">
         <summary>Speaker notes <span class="ntime">~60 s</span></summary>
         <div class="notes-body">
           <dl>
-            <dt>Opening</dt><dd>The release gate has 71 checks. 69 have evidence tied to the ISO by its sha256, 2 are pending, and 0 failed.</dd>
-            <dt>Main</dt><dd>That is 97.18% evidence coverage. The two pending checks are A-08, installation on a physical PC, and C-11, battery behaviour on a laptop. Both need real hardware.</dd>
-            <dt>Tech</dt><dd>By section: A 13/14, B 12/12, C 11/12, D 12/12, E 9/9, F 12/12. Click any cell in the heatmap to see the check and its evidence.</dd>
-            <dt>Caveat</dt><dd>Evidence coverage is not the same as being 97% ready. It means 69 of 71 defined checks have a recorded result on this build.</dd>
+            <dt>Opening</dt><dd>The release gate has 71 checks. 40 are closed with a recorded passing result, 29 are implemented but still waiting on a runtime test, and 2 need physical hardware.</dd>
+            <dt>Main</dt><dd>69 of 71 checks have some recorded evidence — 97.18% — but that is not a runtime-pass count. The 2 pending-hardware checks are A-08, installation on a physical PC, and C-11, battery behaviour on a laptop. Both need real hardware.</dd>
+            <dt>Tech</dt><dd>By section — closed / implemented, untested / pending hardware: A 9/4/1, B 5/7/0, C 9/2/1, D 4/8/0, E 5/4/0, F 8/4/0. Click any cell in the heatmap to see the check, its readiness and its evidence.</dd>
+            <dt>Caveat</dt><dd>Evidence coverage is not the same as being 97% ready. 40 checks have a recorded passing result; 29 pass from the source tree but have not been run on the final ISO; 2 need real hardware.</dd>
             <dt>Transition</dt><dd>The gate is not the whole story. The deep test found things too.</dd>
           </dl>
         </div>
@@ -1201,7 +1203,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",mo
       <p class="lead">Five things to remember.</p>
       <ol class="take">
         <li><span class="n">1</span><p><b>LuminaOS 1.1</b> is a complete Linux desktop on Debian 13, shipped as one 2.65 GB ISO.</p></li>
-        <li><span class="n">2</span><p><b>69 of 71</b> gate checks have evidence, <b>0 failed</b>; the 2 pending need real hardware.</p></li>
+        <li><span class="n">2</span><p><b>40 closed</b>, 29 implemented but untested, 2 pending hardware — 69 of 71 have some recorded evidence (97.18%), <b>0 failed</b>.</p></li>
         <li><span class="n">3</span><p>The deep test found <b>one functional bug</b> (Task Manager Processes page) — fixed on branch 1.1.1.</p></li>
         <li><span class="n">4</span><p>The 1.1 ISO does <b>not</b> include the 1.1.1 fixes yet; a new build and re-test is the next step.</p></li>
         <li><span class="n">5</span><p>Every number ties back to the ISO's <b>sha256</b> — evidence file → gate report.</p></li>
@@ -1229,9 +1231,9 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",mo
               <tr><th scope="row">2,069</th><td>packages in the ISO (Debian 13 base + LuminaOS)</td></tr>
               <tr><th scope="row">65 apps</th><td>23 built-in + 42 from Debian</td></tr>
               <tr><th scope="row">2,374</th><td>translation keys — English and Urdu each</td></tr>
-              <tr><th scope="row">69 / 71</th><td>gate checks with evidence — 97.18% coverage, 0 failed</td></tr>
-              <tr><th scope="row">Gate verdict</th><td>NOT READY FOR STABLE — 2 pending checks need real hardware</td></tr>
-              <tr><th scope="row">A-08, C-11</th><td>the 2 pending: physical install, battery</td></tr>
+              <tr><th scope="row">40 / 71</th><td>gate checks closed — 29 implemented, untested · 2 pending hardware · 69 of 71 have some recorded evidence (97.18%)</td></tr>
+              <tr><th scope="row">Gate verdict</th><td>NOT READY FOR STABLE — 29 checks need a runtime test; 2 pending hardware</td></tr>
+              <tr><th scope="row">A-08, C-11</th><td>the 2 pending hardware: physical install, battery</td></tr>
               <tr><th scope="row">BIOS boot</th><td>38/38 checks, desktop in about 140 s</td></tr>
               <tr><th scope="row">UEFI boot</th><td>38/38 checks, desktop in about 130 s</td></tr>
               <tr><th scope="row">Install</th><td>37/37 Calamares steps, offline, 14 min 29 s</td></tr>
@@ -1262,7 +1264,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",mo
         <div class="notes-body">
           <dl>
             <dt>Opening</dt><dd>Five things to remember.</dd>
-            <dt>Main</dt><dd>LuminaOS 1.1 is a complete Linux desktop on Debian 13, shipped as one 2.65 GB ISO. 69 of 71 gate checks have evidence, 0 failed, and the 2 pending need real hardware. The deep test found one functional bug — Task Manager's Processes page — fixed on branch 1.1.1. The 1.1 ISO does not include the 1.1.1 fixes yet; a new build and re-test is the next step. And every number ties back to the ISO's sha256.</dd>
+            <dt>Main</dt><dd>LuminaOS 1.1 is a complete Linux desktop on Debian 13, shipped as one 2.65 GB ISO. 40 gate checks are closed, 29 are implemented but untested, and 2 need real hardware; 69 of 71 have some recorded evidence (97.18%), 0 failed. The deep test found one functional bug — Task Manager's Processes page — fixed on branch 1.1.1. The 1.1 ISO does not include the 1.1.1 fixes yet; a new build and re-test is the next step. And every number ties back to the ISO's sha256.</dd>
             <dt>Tech</dt><dd>Press U for Urdu subtitles, K for the fact sheet, D for the drill-down appendix, Q for the quiz, A for the app explorer.</dd>
             <dt>Caveat</dt><dd>The goal is not to look finished. It is to be honest about what is proven and what is next.</dd>
             <dt>Transition</dt><dd>Thank you — questions welcome.</dd>

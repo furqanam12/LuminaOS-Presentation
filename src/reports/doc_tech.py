@@ -59,7 +59,7 @@ def build():
         ("05", "Testing methodology", "VM configuration, probes, sample counts and evidence rules"),
         ("06", "Performance results", "Idle CPU, launch times, shell startup, memory, frames, endurance"),
         ("07", "Reliability", "Low memory, sleep and resume, network disconnection"),
-        ("08", "Release gate", "All 71 checks with status, evidence level and summary"),
+        ("08", "Release gate", "All 71 checks with readiness, evidence level and summary"),
         ("09", "Deep test", "65-app summary and the installed / live not-opened lists"),
         ("10", "1.1.1 fixes", "The 8 commits on branch 1.1.1 and the 6 findings they address"),
         ("11", "What remains unverified", "Pending checks, untested hardware and honest limits"),
@@ -91,7 +91,7 @@ def build():
       <div><div class="k">Built</div><div class="v">25 Dec 2026, 21:33 PKT · git revision <span class="mono">226bf53</span></div></div>
       <div><div class="k">Contents</div><div class="v">2,069 packages · 65 apps ({N_BUILTIN} built-in + {N_DEBIAN} Debian) · 2,374 keys each (English, Urdu)</div></div>
       <div style="grid-column: 1 / -1"><div class="k">SHA-256</div><div class="v mono">{SHA}</div></div>
-      <div><div class="k">Release gate</div><div class="v">71 checks — 69 evidenced · 2 pending · 0 failed (97.18%)</div></div>
+      <div><div class="k">Release gate</div><div class="v">71 checks — 40 closed · 29 implemented, untested · 2 pending hardware · 69/71 evidenced (97.18%)</div></div>
       <div><div class="k">Post-ISO branch</div><div class="v">1.1.1 — 8 commits, head <span class="mono">4fd59e6</span> (not in the 1.1 ISO)</div></div>
     </div>
     <div class="foot"><span>Prepared for the LuminaOS project · Evidence: release/evidence · Gate report 2026-12-26</span><span class="chip red">VM-validated · NOT READY FOR STABLE</span></div>
@@ -105,7 +105,7 @@ def build():
         ("Size", "2,653,388,800 bytes (2.65 GB)", "Built", "25 Dec 2026, 21:33 PKT (2026-12-25T21:33:18+05:00)"),
         ("Git revision", f'<span class="mono">{GIT}</span> (manifest <span class="mono">{GIT_FULL[:12]}…</span>)', "Packages", "2,069 (Debian 13 base + LuminaOS)"),
         ("Apps", f"65 ({N_BUILTIN} built-in + {N_DEBIAN} Debian)", "Translation keys", "2,374 each — English and Urdu"),
-        ("Release gate", "71 checks — 69 evidenced, 2 pending, 0 failed (97.18%)", "Gate verdict", "NOT READY FOR STABLE (pending checks)"),
+        ("Release gate", "71 checks — 40 closed, 29 implemented, untested, 2 pending hardware (69 of 71 have some recorded evidence, 97.18%)", "Gate verdict", "NOT READY FOR STABLE (29 untested, 2 pending hardware)"),
         ("Branch 1.1.1", "8 commits, head <span class=\"mono\">4fd59e6</span> — not in the 1.1 ISO", "Master / docs", "<span class=\"mono\">09c92d1</span> / <span class=\"mono\">edaf574</span> lists all 8 fixes"),
         ("Next", "Rebuild ~2 h + re-test ~2.5 h ships 1.1.1", "Evidence", "release/evidence — 206 files, tied to the ISO sha256"),
     ]
@@ -267,7 +267,7 @@ def build():
 {probe_html}
 <div class="cols2 g3">
   <div class="callout good"><span class="t">Evidence rules</span>An entry counts only when status = evidenced, evidence is non-empty, the artifact exists, recorded is an ISO-8601 timestamp, and iso_sha256 matches a found ISO. Runtime checks are never inferred from source code. Pending means the evidence does not exist yet — it is not a failure.</div>
-  <div class="callout warn"><span class="t">What the gate counts</span><b>28</b> checks are runtime-evidenced, <b>41</b> are source-evidenced (29 of them still runtimePending), and <b>2</b> are pending with no evidence level. The gate reports 31 runtimePending in total and the verdict NOT READY FOR STABLE.</div>
+  <div class="callout warn"><span class="t">What the gate counts</span><b>40</b> checks are closed (a recorded passing result exists), <b>29</b> are implemented but untested (runtime test pending), and <b>2</b> are pending hardware. 69 of 71 have some recorded evidence (97.18%) — not a runtime-pass count. Evidence levels: 28 runtime, 41 source, 2 none; 31 checks runtimePending. Verdict NOT READY FOR STABLE.</div>
 </div>
 </div>
 """
@@ -388,9 +388,16 @@ def build():
     for k in ["A", "B", "C", "D", "E", "F"]:
         g = grp[sec_names[k]]
         ev, tot = sections[k]
-        sec_rows.append((sec_names[k], f"{ev} / {tot}", str(g["pending"]), str(g["failed"]), str(g["runtimePending"])))
-    sec_html = table([("Section", ""), ("Evidenced", "r"), ("Pending", "r"), ("Failed", "r"), ("Runtime pending", "r")],
-                     [[f"<b>{a}</b>", b, c, d, e] for a, b, c, d, e in sec_rows], cls="compact", widths=["68mm", "28mm", "26mm", "24mm", "36mm"])
+        if "closed" in g:
+            cl, un, hw = g["closed"], g["implementedUntested"], g["pendingHardware"]
+        else:
+            ids = [c["id"] for c in gate_checks if c["id"][0] == k]
+            cl = sum(1 for cid in ids if READINESS_BY_ID.get(cid) == "closed")
+            un = sum(1 for cid in ids if READINESS_BY_ID.get(cid) == "implemented_untested")
+            hw = sum(1 for cid in ids if READINESS_BY_ID.get(cid) == "pending_hardware")
+        sec_rows.append((sec_names[k], str(cl), str(un), str(hw), f"{ev} / {tot}"))
+    sec_html = table([("Section", ""), ("Closed", "r"), ("Impl., untested", "r"), ("Pending hw", "r"), ("Evidenced", "r")],
+                     [[f"<b>{a}</b>", b, c, d, e] for a, b, c, d, e in sec_rows], cls="compact", widths=["52mm", "18mm", "26mm", "22mm", "24mm"])
     gate_rows = []
     for c in gate_checks:
         cid = c["id"]
@@ -400,26 +407,28 @@ def build():
             ev = RUNTIME_SHORT.get(cid, c["evidence"][:150])
         else:
             ev = SOURCE_SHORT.get(cid, c["evidence"])
-        gate_rows.append([f'<b class="mono">{cid}</b>', E(c["requirement"]), status_badge(c["status"]), level_badge(c["evidenceLevel"]), E(ev)])
-    gate_html = table([("ID", ""), ("Requirement", ""), ("Status", ""), ("Level", ""), ("Evidence summary", "")],
-                      gate_rows, cls="compact gate", widths=["8mm", "41mm", "14mm", "12mm", "107mm"])
+        gate_rows.append([f'<b class="mono">{cid}</b>', E(c["requirement"]), readiness_badge(readiness_of(c)), level_badge(c["evidenceLevel"]), E(ev)])
+    gate_html = table([("ID", ""), ("Requirement", ""), ("Readiness", ""), ("Level", ""), ("Evidence summary", "")],
+                      gate_rows, cls="compact gate", widths=["8mm", "36mm", "27mm", "11mm", "100mm"])
     s08 = f"""
 <div class="section">
 <h2 class="sec"><span class="num">08</span>Release gate</h2>
-<p class="lede">71 checks — 69 evidenced, 2 pending, 0 failed. That is 97.18% evidence coverage, tied to ISO 795b7ae8 by its SHA-256. The gate verdict is <b>NOT READY FOR STABLE</b> because two checks still have no evidence.</p>
+<p class="lede">71 checks — <b>40 closed</b>, <b>29 implemented but untested</b>, <b>2 pending hardware</b>, 0 failed. 69 of 71 have some recorded evidence (97.18%), tied to ISO 795b7ae8 by its SHA-256 — that is not a runtime-pass count. The gate verdict is <b>NOT READY FOR STABLE</b> because 29 checks still need a runtime test and 2 need real hardware.</p>
 <div class="kpis tight">
-  <div class="kpi"><div class="v">71</div><div class="l">checks in the release gate across six sections</div></div>
-  <div class="kpi"><div class="v">69 <small>/ 71</small></div><div class="l">evidenced — 97.18% coverage · 0 failed</div></div>
-  <div class="kpi"><div class="v">2</div><div class="l">pending — A-08 physical install, C-11 battery · both need real hardware</div></div>
+  <div class="kpi"><div class="v">40 <small>/ 71</small></div><div class="l">closed — a recorded passing result exists</div></div>
+  <div class="kpi"><div class="v">29 <small>/ 71</small></div><div class="l">implemented, untested — runtime test pending</div></div>
+  <div class="kpi"><div class="v">2 <small>/ 71</small></div><div class="l">pending hardware — A-08 physical install, C-11 battery</div></div>
 </div>
 <div class="cols2 g3">
-  <div>{sec_html}</div>
+  <div>{sec_html}
+    <p class="small" style="margin:0">Impl., untested = implemented, untested (runtime test pending); Pending hw = pending hardware. Evidenced = some recorded evidence exists (source-level or runtime).</p>
+  </div>
   <div>
-    <div class="callout warn" style="margin-top:0"><span class="t">The 2 pending checks</span><b>A-08 Physical installation verified</b> — requires physical hardware test.<br><b>C-11 Battery behavior tested</b> — pending physical laptop test.</div>
-    <div class="callout info"><span class="t">How the evidence is counted</span>Gate report generated {E(GATE_GEN)}. gate-evidence.json: 30 entries, 28 valid, 0 problems, 2 ignored. Evidence records: 1 valid (iso-build-2026-12-25), 0 problems. Evidence levels: 28 runtime, 41 source, 2 none; 31 checks runtimePending.</div>
+    <div class="callout warn" style="margin-top:0"><span class="t">The 2 pending-hardware checks</span><b>A-08 Physical installation verified</b> — requires physical hardware test.<br><b>C-11 Battery behavior tested</b> — pending physical laptop test.</div>
+    <div class="callout info"><span class="t">How the evidence is counted</span>Gate report generated {E(GATE_GEN)}. gate-evidence.json: 30 entries, 28 valid, 0 problems, 2 ignored. Evidence records: 1 valid (iso-build-2026-12-25), 0 problems. Readiness: 40 closed, 29 implemented but untested, 2 pending hardware. Evidence levels: 28 runtime, 41 source, 2 none; 31 checks runtimePending.</div>
   </div>
 </div>
-<p class="small" style="margin-bottom:1.4mm">Evidence coverage is not the same as being 97% ready: it means 69 of 71 defined checks have a recorded result on this build. <b>Runtime</b> = exercised on the final ISO; <b>Source</b> = verified from the repository tree, with runtime confirmation still pending for 29 of them; <b>None</b> = pending.</p>
+<p class="small" style="margin-bottom:1.4mm">Evidence coverage is not the same as being 97% ready: 69 of 71 have some recorded evidence (97.18%), but only 40 checks are closed. <b>Closed</b> = a recorded passing result exists (runtime pass, or a source-only check whose requirement is fully satisfied); <b>Implemented, untested</b> = code/spec exists and the source condition holds, but the runtime test is still pending; <b>Pending hardware</b> = requires physical hardware. <b>Runtime</b> = exercised on the final ISO; <b>Source</b> = verified from the repository tree; <b>None</b> = pending.</p>
 <h3 style="margin-top:1.6mm">All 71 checks</h3>
 {gate_html}
 </div>
@@ -500,7 +509,7 @@ def build():
     s11 = f"""
 <div class="subsec">
 <h2 class="sec"><span class="num">11</span>What remains unverified</h2>
-<p class="lede">Two checks are pending, 29 more are source-evidenced only, and whole hardware areas have never been exercised.</p>
+<p class="lede">Two checks are pending hardware, 29 more are implemented but untested, and whole hardware areas have never been exercised.</p>
 <div class="cols2 g3">
   <div>
     <h3 style="margin-top:0">Pending gate checks</h3>
@@ -509,24 +518,23 @@ def build():
       <tr><td><b class="mono">C-11</b></td><td><b>Battery behavior tested</b> — pending physical laptop test</td></tr>
     </tbody></table>
     <h3>Untested hardware areas</h3>
-    <p class="small" style="margin-bottom:1.2mm">Never exercised on real hardware: physical graphics, Wi-Fi, audio, Bluetooth, multi-display, USB peripherals, battery/AC events, backlight keys, suspend/hibernate on a real laptop, touchpad gestures, printers/scanners, Secure Boot.</p>
+    <p class="small" style="margin-bottom:1.2mm">Never exercised on real hardware: physical graphics, Wi-Fi, audio, Bluetooth, multi-display, USB peripherals, battery/AC events, backlight keys, laptop suspend/hibernate, touchpad gestures, printers, Secure Boot.</p>
     <h3>Not exercised on the final ISO</h3>
-    <p class="small" style="margin-bottom:1.2mm">LUKS, btrfs snapshots, Orca screen reader, Waydroid, CUPS printing, Bluetooth pairing, audio output switching, user creation, Wine, and the daily-driver application launch flows.</p>
+    <p class="small" style="margin-bottom:1.2mm">LUKS, btrfs snapshots, Orca screen reader, Waydroid, CUPS printing, Bluetooth pairing, audio switching, user creation, Wine, daily-driver launch flows.</p>
     <h3>Not signed, not reproducible</h3>
-    <p class="small" style="margin-bottom:0">No GPG-signed ISO (A-03) and no detached .iso.asc; reproducible binary builds are not yet verified. Endurance milestones 8 h / 24 h / 72 h were not reached — only the 2 h run exists.</p>
+    <p class="small" style="margin-bottom:0">No GPG-signed ISO (A-03) and no detached .iso.asc; reproducible binary builds are not yet verified. Endurance milestones 8/24/72 h were not reached — only the 2 h run exists. firmware-qcom-soc, nvidia-tesla-535-gsp, b43 and printer/TV-capture firmware are not shipped.</p>
   </div>
   <div>
-    <h3 style="margin-top:0">Source-evidenced only — runtime pending (29)</h3>
+    <h3 style="margin-top:0">Implemented, untested — runtime test pending (29)</h3>
     <div class="srclist">{src_only_html}</div>
     <h3>LuminaBench families still pending</h3>
-    <p class="small" style="margin-bottom:1.2mm">BootBench, LoginBench, LaunchBench, FrameBench, SearchBench, StoreBench, RecoveryBench, BatteryBench, SuspendBench, StabilityBench — reported Pending until measured on a declared reference machine.</p>
+    <p class="small" style="margin-bottom:1.2mm">BootBench, LoginBench, LaunchBench, FrameBench, SearchBench, StoreBench, RecoveryBench, BatteryBench, SuspendBench, StabilityBench — Pending until measured on a declared reference machine.</p>
     <h3>Architectural limits</h3>
     <ul class="tight small" style="margin-bottom:0">
       <li>Native X11/GTK apps are not sandboxed; per-app camera/mic permissions are not enforceable; native apps stay English.</li>
       <li>Wayland is not implemented; X11 + XRender compositing is the supported path.</li>
       <li>Android (Waydroid) is experimental; Wine is best-effort; AI Assistant needs a user-supplied key; magnification is partial.</li>
-      <li>API token bootstrap is not a local-process boundary: any same-user process (or a forged same-origin header) can fetch the session token.</li>
-      <li>firmware-qcom-soc, nvidia-tesla-535-gsp, b43, printer/scanner and TV-capture firmware are not shipped.</li>
+      <li>API token bootstrap is not a local-process boundary: same-user processes can fetch the session token.</li>
     </ul>
   </div>
 </div>
@@ -581,7 +589,7 @@ def build():
     ["perf/launch.json · perf/frame-summary.json", "8-app launch probe (cold/warm); XDamage frame probe, 6 animations", "0.99–4.62 s cold · 17.6–35.5 fps"],
     ["reliability/endurance-2h.json · endurance-summary.json", "2 h endurance, 241 samples", "observed · no climb"],
     ["reliability/lowmem.json · sleep-resume.json · net-disconnect.json", "Low-memory pressure; suspend → lock → unlock; NIC link off / on", "survived · same boot id · restored"],
-    ["records/iso-build-2026-12-25.json · release-gate.json", "Build record for git revision 226bf53; the 71-check gate report", "pass · 69 / 2 / 0 · 97.18%"],
+    ["records/iso-build-2026-12-25.json · release-gate.json", "Build record for git revision 226bf53; the 71-check gate report", "40 closed · 29 untested · 2 hardware · 69/71 evidenced (97.18%)"],
 ], cls="compact tight-t", widths=["62mm", "82mm", "38mm"])}
 </div>
 """
@@ -603,8 +611,8 @@ def build():
 .kpis.tight .kpi { padding: 1.8mm 2.4mm 1.7mm; }
 .kpis.tight .kpi .v { font-size: 16pt; }
 .kpis.tight .kpi .l { font-size: 7.2pt; margin-top: 0.7mm; }
-table.gate { font-size: 6.7pt; line-height: 1.22; margin-bottom: 1.6mm; }
-table.gate td { padding: 0.42mm 1.1mm; }
+table.gate { font-size: 6.5pt; line-height: 1.18; margin-bottom: 1.6mm; }
+table.gate td { padding: 0.3mm 1.1mm; }
 table.gate th { padding: 0.75mm 1.1mm; font-size: 5.9pt; }
 table.gate .badge { font-size: 5.6pt; padding: 0.15mm 0.9mm; }
 table.tight-t td { padding: 0.55mm 1.2mm; }

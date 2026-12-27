@@ -16,16 +16,16 @@
   "translation keys — English and Urdu each"
  ],
  [
-  "69 / 71",
-  "gate checks with evidence — 97.18% coverage, 0 failed"
+  "40 / 71",
+  "gate checks closed — 29 implemented, untested · 2 pending hardware · 69 of 71 have some recorded evidence (97.18%)"
  ],
  [
   "Gate verdict",
-  "NOT READY FOR STABLE — 2 pending checks need real hardware"
+  "NOT READY FOR STABLE — 29 checks need a runtime test; 2 pending hardware"
  ],
  [
   "A-08, C-11",
-  "the 2 pending: physical install, battery"
+  "the 2 pending hardware: physical install, battery"
  ],
  [
   "BIOS boot",

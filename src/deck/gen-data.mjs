@@ -18,7 +18,12 @@ const release = {
   builtIn: 23,
   debian: 42,
   keys: 2374,
-  gate: { total: 71, evidenced: 69, pending: 2, failed: 0, coverage: 97.18, sections: { A: [13, 14], B: [12, 12], C: [11, 12], D: [12, 12], E: [9, 9], F: [12, 12] } },
+  gate: {
+    total: 71, evidenced: 69, pending: 2, failed: 0, coverage: 97.18,
+    closed: 40, implementedUntested: 29, pendingHardware: 2, runtimePending: 31,
+    sections: { A: [13, 14], B: [12, 12], C: [11, 12], D: [12, 12], E: [9, 9], F: [12, 12] },
+    readiness: { A: [9, 4, 1], B: [5, 7, 0], C: [9, 2, 1], D: [4, 8, 0], E: [5, 4, 0], F: [8, 4, 0] }
+  },
   deep: { installed: 58, live: 53, settings: 28 },
   perf: {
     idleCpuMedian: 1.01, idleCpuMean: 1.77, idleCpuP95: 8.12,
@@ -45,6 +50,17 @@ const secT = Object.values(release.gate.sections).reduce((s, v) => s + v[1], 0);
 eq(secE, release.gate.evidenced, "section evidenced sum");
 eq(secT, release.gate.total, "section total sum");
 eq(Math.round(release.gate.evidenced / release.gate.total * 10000) / 100, release.gate.coverage, "coverage %");
+eq(release.gate.closed + release.gate.implementedUntested + release.gate.pendingHardware, release.gate.total, "readiness sum");
+eq(release.gate.closed + release.gate.implementedUntested, release.gate.evidenced, "closed + implemented = evidenced");
+eq(release.gate.pendingHardware, release.gate.pending, "pending hardware = pending");
+eq(release.gate.implementedUntested + release.gate.pendingHardware, release.gate.runtimePending, "runtimePending = untested + hardware");
+for (const [k, v] of Object.entries(release.gate.readiness)) {
+  eq(v[0] + v[1] + v[2], release.gate.sections[k][1], "section " + k + " readiness sum");
+  eq(v[0] + v[1], release.gate.sections[k][0], "section " + k + " closed + implemented = evidenced");
+}
+eq(Object.values(release.gate.readiness).reduce((s, v) => s + v[0], 0), release.gate.closed, "section closed sum");
+eq(Object.values(release.gate.readiness).reduce((s, v) => s + v[1], 0), release.gate.implementedUntested, "section untested sum");
+eq(Object.values(release.gate.readiness).reduce((s, v) => s + v[2], 0), release.gate.pendingHardware, "section hardware sum");
 if (release.deep.installed > release.apps || release.deep.live > release.apps) errs.push("deep test > apps");
 if (release.perf.windowMs[0] !== 992 || release.perf.windowMs[1] !== 4617) errs.push("window ms range");
 const faster = Math.round((1 - release.perf.shellAfter / release.perf.shellBefore) * 1000) / 10;
@@ -64,11 +80,11 @@ const notes = [
   { time: "~40 s", opening: "Four things for everyone: security, privacy, accessibility and language.", main: "Security Centre has a checklist, polkit permissions, backups, snapshots and a rescue mode. Privacy Centre has Data Saver and a local API protected by a token. Accessibility has the Orca screen reader, keyboard navigation with skip links, high contrast, UI scale from 80 to 150%, and reduced motion. And language: English and Urdu, 2,374 keys each, right-to-left layout and an Urdu keyboard. The screenshot on the right is the installed 1.1 desktop switched to Urdu.", tech: "The backend text is localized too, so the two languages are on the same footing.", caveat: "Accessibility features are present and partly tested; full screen-reader validation on real hardware is still recommended.", transition: "Now the numbers: speed and stability." },
   { time: "~60 s", opening: "These are the measured numbers from the installed 1.1 system on the test VM.", main: "Idle CPU is 1.01% median over a 60-second probe. An app process starts in 20 to 152 ms, and a visible window appears in 0.99 to 4.62 seconds. Shell startup went from 1.55 seconds to 0.77 seconds — half the time. And the 2-hour endurance run took 241 samples: in the quiet window memory rose from 914 to 983 MiB, about 37 MiB per hour — not proven to be a leak.", tech: "LuminaBench's separate 60-sample idle run agrees: 0.0% median, 1.3% mean, 7.1% p95. The endurance run is 241 samples every 30 seconds; the first 45 minutes included the performance probes, so the whole-run trend is down, while the quiet window (149 samples) rose about 37 MiB per hour. Idle RAM is 72.8% on 1.1 versus 57.2% on 1.0.", caveat: "These are VM numbers with software rendering. Physical hardware performance is not measured yet. A slow rise over two hours is not proof of a leak — and two hours is not proof of no leak either; a longer run is needed to separate cache growth from a leak.", transition: "How was all of this tested?" },
   { time: "~45 s", opening: "Testing ran on the final ISO: boot, install, first boot, user experience, performance, reliability and a deep test.", main: "BIOS boot passed 38 of 38 checks, UEFI 38 of 38, the offline install 37 of 37 in 14 minutes 29 seconds. The deep test opened 58 of 65 apps on the installed system and 53 of 65 in the live session, and 28 of 28 Settings pages.", tech: "The test VM is VirtualBox with 2 vCPU, 2 GB RAM, VBoxSVGA and software rendering; the installed VM is 4 GB.", caveat: "The live session is a 2 GB VM and is 5 to 10 times slower than the installed system; the slow apps there are harness limits, not crashes.", transition: "And the release gate?" },
-  { time: "~60 s", opening: "The release gate has 71 checks. 69 have evidence tied to the ISO by its sha256, 2 are pending, and 0 failed.", main: "That is 97.18% evidence coverage. The two pending checks are A-08, installation on a physical PC, and C-11, battery behaviour on a laptop. Both need real hardware.", tech: "By section: A 13/14, B 12/12, C 11/12, D 12/12, E 9/9, F 12/12. Click any cell in the heatmap to see the check and its evidence.", caveat: "Evidence coverage is not the same as being 97% ready. It means 69 of 71 defined checks have a recorded result on this build.", transition: "The gate is not the whole story. The deep test found things too." },
+  { time: "~60 s", opening: "The release gate has 71 checks. 40 are closed with a recorded passing result, 29 are implemented but still waiting on a runtime test, and 2 need physical hardware.", main: "69 of 71 checks have some recorded evidence — 97.18% — but that is not a runtime-pass count. The 2 pending-hardware checks are A-08, installation on a physical PC, and C-11, battery behaviour on a laptop. Both need real hardware.", tech: "By section — closed / implemented, untested / pending hardware: A 9/4/1, B 5/7/0, C 9/2/1, D 4/8/0, E 5/4/0, F 8/4/0. Click any cell in the heatmap to see the check, its readiness and its evidence.", caveat: "Evidence coverage is not the same as being 97% ready. 40 checks have a recorded passing result; 29 pass from the source tree but have not been run on the final ISO; 2 need real hardware.", transition: "The gate is not the whole story. The deep test found things too." },
   { time: "~45 s", opening: "After the gate, the deep test looked at every app, every Settings page and the shell surfaces.", main: "It found one functional defect: the Task Manager Processes page was blank. It also found about 72 strings not translated to Urdu, some failures silently ignored, Kali Terminal writing sudo errors to the log, widget cards that looked like one block in the light theme, and plain desktop icons.", tech: "All of these are fixed on branch 1.1.1: commits a3356de, 5e6d425, 24f6ca4, 07465fc, 535681f, 4fd59e6 and e630481.", caveat: "A fix in the source branch is not a verified release fix. None of these are inside the 1.1 ISO yet.", transition: "So what is still open?" },
   { time: "~35 s", opening: "Two things are open: hardware validation and shipping the 1.1.1 fixes.", main: "A-08 and C-11 need real hardware. Real graphics, Wi-Fi, audio, Bluetooth and multi-display were never tested either. And the 1.1.1 fixes live in the source branch: shipping them needs a new build of about two hours and a re-test of about two and a half hours.", tech: "The 1.1 ISO still has the blank Task Manager Processes page.", caveat: "The timeline is an estimate, not a promise; hardware testing can add time.", transition: "Here is how to try it." },
   { time: "~40 s", opening: "There are three ways to try LuminaOS: the ready VM, the ISO file, or giving a friend the ISO.", main: "The VM is called LuminaOS 1.1: 4 GB RAM, 2 CPUs, 20 GB disk, user furqan, OpenSky already installed. The ISO is in E:\\LuminaOS\\Artifacts with its .sha256 and .manifest.json next to it. A friend only needs the ISO: in VirtualBox choose Linux, Debian 64-bit, 4 GB RAM, 20 GB disk, attach the ISO, then Try or Install.", tech: "Everything lives under E:\\LuminaOS: Source, Artifacts, VMs, Docs, Archive and tmp.", caveat: "This slide is for the project owner; a public version should leave out local paths and the VM username.", transition: "Let me finish with the short version." },
-  { time: "~40 s", opening: "Five things to remember.", main: "LuminaOS 1.1 is a complete Linux desktop on Debian 13, shipped as one 2.65 GB ISO. 69 of 71 gate checks have evidence, 0 failed, and the 2 pending need real hardware. The deep test found one functional bug — Task Manager's Processes page — fixed on branch 1.1.1. The 1.1 ISO does not include the 1.1.1 fixes yet; a new build and re-test is the next step. And every number ties back to the ISO's sha256.", tech: "Press U for Urdu subtitles, K for the fact sheet, D for the drill-down appendix, Q for the quiz, A for the app explorer.", caveat: "The goal is not to look finished. It is to be honest about what is proven and what is next.", transition: "Thank you — questions welcome." }
+  { time: "~40 s", opening: "Five things to remember.", main: "LuminaOS 1.1 is a complete Linux desktop on Debian 13, shipped as one 2.65 GB ISO. 40 gate checks are closed, 29 are implemented but untested, and 2 need real hardware; 69 of 71 have some recorded evidence (97.18%), 0 failed. The deep test found one functional bug — Task Manager's Processes page — fixed on branch 1.1.1. The 1.1 ISO does not include the 1.1.1 fixes yet; a new build and re-test is the next step. And every number ties back to the ISO's sha256.", tech: "Press U for Urdu subtitles, K for the fact sheet, D for the drill-down appendix, Q for the quiz, A for the app explorer.", caveat: "The goal is not to look finished. It is to be honest about what is proven and what is next.", transition: "Thank you — questions welcome." }
 ];
 writeFileSync("data/notes.json", JSON.stringify(notes, null, 1));
 
@@ -84,7 +100,7 @@ const urdu = [
   "سیکیورٹی، رازداری، رسائی کی سہولیات اور زبان کے اختیارات۔",
   "نظام کی رفتار، وسائل کے استعمال اور استحکام کے نتائج۔",
   "سسٹم کی جانچ کیسے کی گئی اور اس کے کیا نتائج سامنے آئے؟",
-  "71 میں سے 69 جانچ کے مراحل کے شواہد موجود ہیں، جبکہ دو مراحل باقی ہیں۔",
+  "71 میں سے 40 مراحل مکمل، 29 نافذ مگر غیر آزمودہ، اور 2 ہارڈویئر کے منتظر ہیں۔",
   "تفصیلی جانچ میں سامنے آنے والے مسائل اور ورژن 1.1.1 کے سورس کوڈ میں کی گئی اصلاحات۔",
   "حقیقی ہارڈویئر پر جانچ اور نئی آئی ایس او فائل کی تیاری ابھی باقی ہے۔",
   "ورچوئل مشین اور آئی ایس او فائل کے ذریعے لومینا او ایس استعمال کرنے کا طریقہ۔",
@@ -98,9 +114,9 @@ const facts = [
   ["2,069", "packages in the ISO (Debian 13 base + LuminaOS)"],
   ["65 apps", "23 built-in + 42 from Debian"],
   ["2,374", "translation keys — English and Urdu each"],
-  ["69 / 71", "gate checks with evidence — 97.18% coverage, 0 failed"],
-  ["Gate verdict", "NOT READY FOR STABLE — 2 pending checks need real hardware"],
-  ["A-08, C-11", "the 2 pending: physical install, battery"],
+  ["40 / 71", "gate checks closed — 29 implemented, untested · 2 pending hardware · 69 of 71 have some recorded evidence (97.18%)"],
+  ["Gate verdict", "NOT READY FOR STABLE — 29 checks need a runtime test; 2 pending hardware"],
+  ["A-08, C-11", "the 2 pending hardware: physical install, battery"],
   ["BIOS boot", "38/38 checks, desktop in about 140 s"],
   ["UEFI boot", "38/38 checks, desktop in about 130 s"],
   ["Install", "37/37 Calamares steps, offline, 14 min 29 s"],
@@ -194,12 +210,13 @@ const appendix = {
     ["Traceability", "every number ties: evidence file → sha256 → gate report"]
   ],
   "11": [
-    ["Coverage", "69 of 71 = 97.18% evidence coverage; 0 failed; 2 pending need real hardware"],
-    ["Gate verdict", "NOT READY FOR STABLE — pending is not a failure: it means the evidence does not exist yet"],
-    ["Per section", "A 13/14 · B 12/12 · C 11/12 · D 12/12 · E 9/9 · F 12/12"],
-    ["Pending", "A-08 physical install test, C-11 battery drain — both need real hardware"],
+    ["Readiness", "40 closed · 29 implemented, untested · 2 pending hardware (sum 71)"],
+    ["Coverage", "69 of 71 have some recorded evidence = 97.18% (source-level or runtime) — not a runtime-pass count; 0 failed"],
+    ["Gate verdict", "NOT READY FOR STABLE — 29 checks still need a runtime test and 2 need real hardware"],
+    ["Per section", "closed / implemented, untested / pending hardware — A 9/4/1 · B 5/7/0 · C 9/2/1 · D 4/8/0 · E 5/4/0 · F 8/4/0"],
+    ["Pending hardware", "A-08 physical install test, C-11 battery drain — both need real hardware"],
     ["Chain", "sha256 → manifest entry → gate report, no gaps"],
-    ["Browse", "click any heatmap cell for its check and evidence, or press E for all 71"]
+    ["Browse", "click any heatmap cell for its check, readiness and evidence, or press E for all 71"]
   ],
   "12": [
     ["Categories", "functional defect (Task Manager), localisation (~72 strings), reliability (silent failures), permissions/logging (Kali Terminal sudo), visual (widgets, icons)"],
@@ -229,7 +246,7 @@ writeFileSync("data/appendix.json", JSON.stringify(appendix, null, 1));
 
 /* ---------- quiz.json ---------- */
 const quiz = [
-  ["How many gate checks passed — and how many are pending?", "71 checks: 69 evidenced, 2 pending (A-08 install, C-11 battery), 0 failed — 97.18% evidence coverage."],
+  ["How many gate checks are closed, how many are implemented but untested, and how many need hardware?", "71 checks: 40 closed, 29 implemented but untested, 2 pending hardware (A-08 install, C-11 battery), 0 failed. 69 of 71 have some recorded evidence (97.18%) — not a runtime-pass count."],
   ["Which functional defect did the deep test catch?", "Task Manager's Processes page went blank — a tr shadowing bug, fixed in commit a3356de on branch 1.1.1."],
   ["How big is the ISO and how many packages ride inside?", "2.65 GB with 2,069 packages (Debian 13 plus LuminaOS)."],
   ["Are the 1.1.1 fixes inside the ISO you ship?", "No — they sit on branch 1.1.1; shipping them needs a ~2 h build and a ~2.5 h re-test."],
@@ -242,14 +259,30 @@ const EVIDENCE = process.env.LUMINAOS_EVIDENCE || "E:/LuminaOS/Source/LuminaOS-1
 let gate;
 try { gate = JSON.parse(readFileSync(EVIDENCE + "/release-gate.json", "utf8")); }
 catch (e) { console.error("Cannot read " + EVIDENCE + "/release-gate.json. Set LUMINAOS_EVIDENCE to the LuminaOS release/evidence folder. (data/gate.json is committed, so build.mjs runs without this step.)"); process.exit(1); }
+const READINESS = {
+  closed: ["A-01","A-04","A-05","A-06","A-07","A-09","A-10","A-13","A-14","B-01","B-03","B-09","B-11","B-12","C-01","C-02","C-03","C-05","C-06","C-07","C-08","C-10","C-12","D-07","D-08","D-09","D-12","E-02","E-03","E-05","E-06","E-07","F-02","F-04","F-05","F-08","F-09","F-10","F-11","F-12"],
+  implemented_untested: ["A-02","A-03","A-11","A-12","B-02","B-04","B-05","B-06","B-07","B-08","B-10","C-04","C-09","D-01","D-02","D-03","D-04","D-05","D-06","D-10","D-11","E-01","E-04","E-08","E-09","F-01","F-03","F-06","F-07"],
+  pending_hardware: ["A-08","C-11"]
+};
+const READINESS_BY_ID = {};
+for (const [r, ids] of Object.entries(READINESS)) for (const id of ids) READINESS_BY_ID[id] = r;
 const checks = gate.checks.map(c => ({
   id: c.id,
   sec: c.id[0],
   req: c.requirement,
   status: c.status,
+  readiness: c.readiness || READINESS_BY_ID[c.id],
   ev: (c.evidence || "").replace(/\s+/g, " ").trim().slice(0, 220)
 }));
 if (checks.length !== 71) { console.error("gate checks != 71:", checks.length); process.exit(1); }
+const rCount = (r) => checks.filter(c => c.readiness === r).length;
+const rClosed = rCount("closed"), rUntested = rCount("implemented_untested"), rHardware = rCount("pending_hardware");
+if (rClosed !== release.gate.closed || rUntested !== release.gate.implementedUntested || rHardware !== release.gate.pendingHardware) {
+  console.error("gate readiness mismatch:", rClosed, rUntested, rHardware); process.exit(1);
+}
+if (gate.closed !== undefined && (gate.closed !== rClosed || gate.implementedUntested !== rUntested || gate.pendingHardware !== rHardware)) {
+  console.error("release-gate.json readiness counts disagree with per-check readiness"); process.exit(1);
+}
 writeFileSync("data/gate.json", JSON.stringify(checks));
 
 /* ---------- apps.json (already parsed from LUMI-63) ---------- */
