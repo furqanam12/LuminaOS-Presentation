@@ -325,7 +325,7 @@ for i, (t, d) in enumerate(cards8):
     text(s, x + 30, y + 96, 760, 40, t, size=31, bold=True)
     text(s, x + 30, y + 142, 760, 80, d, size=26, color=MUTED, line=1.3)
 s.shapes.add_picture(IMG + "urdu-desktop.jpg", P(120), P(830), height=P(200))
-text(s, 410, 880, 1300, 80, "Urdu desktop on the installed 1.1 system \u2014 right-to-left layout, Urdu widgets, icons and app names.", size=24, color=MUTED, line=1.35)
+text(s, 410, 880, 1300, 80, "Urdu desktop on the installed 1.1 system \u2014 right-to-left layout, Urdu widgets, icons and search.", size=24, color=MUTED, line=1.35)
 
 # ---------------------------------------------------------------- 9 performance
 s = add_slide(prs)

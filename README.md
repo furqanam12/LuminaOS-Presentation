@@ -151,7 +151,7 @@ cp src/master/luminaos-master-40.html presentation/luminaos-1.1-master-40.html
 npm run reports
 ```
 
-The committed files in `presentation/` are byte-identical to what these commands produce from `src/` — the deck rebuilds to the same SHA-256 (`e39fba59…209b`, 741,156 bytes) and the master deck to `f686cee2…3e86` (939,584 bytes).
+The committed files in `presentation/` are byte-identical to what these commands produce from `src/` — the deck rebuilds to the same SHA-256 (`0cdc3eb7…5211`, 741,153 bytes) and the master deck to `f686cee2…3e86` (939,584 bytes).
 
 ## Evidence and methodology
 
