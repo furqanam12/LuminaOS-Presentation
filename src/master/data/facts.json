@@ -162,5 +162,61 @@
  [
   "Test VM",
   "VirtualBox 7.2.22 · 2 vCPU · 2 GB RAM (installed VM later 4 GB) · VBoxSVGA + llvmpipe · 1024×768"
+ ],
+ [
+  "API latency",
+  "5.1 ms median, p95 12.79 ms — local API on :7700 (C-05)"
+ ],
+ [
+  "Motion tiers",
+  "110 / 170 / 240 / 380 / 460 ms — every animation picks one"
+ ],
+ [
+  "Memory · endurance",
+  "quiet window 914.2 → 983.2 MiB (149 samples); PSS 1,136.7 MiB across 23 processes"
+ ],
+ [
+  "Idle RAM",
+  "57.2% on 1.0 vs 72.8% on 1.1 — 315 MiB swapped on the 2 GB VM"
+ ],
+ [
+  "Frames",
+  "balanced shell combined 17.6–35.5 fps; overlay burst 21.6–30.1 fps; low-power dock burst 89.8 fps"
+ ],
+ [
+  "Low memory",
+  "196 MiB free — API answered in 2.0–3.5 ms; no OOM-kill (D-07)"
+ ],
+ [
+  "Sleep / resume",
+  "suspend locked the session; password unlocked it; terminal intact (D-08)"
+ ],
+ [
+  "Network off",
+  "API answered 30.1 ms; Update Centre returned gracefully; Store served the catalogue (D-09)"
+ ],
+ [
+  "Store",
+  "Mines remove → install → remove → restore; 2 history entries (F-05)"
+ ],
+ [
+  "Updates",
+  "3 updates found, 3 packages upgraded, 3 history entries (E-02)"
+ ],
+ [
+  "1.1.1 branch",
+  "8 commits — 24f6ca4, a56ac72, 5e6d425, a3356de, 07465fc, 535681f, e630481, 4fd59e6"
+ ],
+ [
+  "Master / docs",
+  "master HEAD 09c92d1; docs commit edaf574 lists all 8 fixes"
+ ],
+ [
+  "Translations",
+  "2,374 keys in English and 2,374 in Urdu — 0 missing; ~72 strings fixed on 1.1.1"
+ ],
+ [
+  "Test VM",
+  "VirtualBox 7.2.22 · 2 vCPU · 2 GB RAM (installed VM later 4 GB) · VBoxSVGA + llvmpipe · 1024×768"
  ]
 ]

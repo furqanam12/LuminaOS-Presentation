@@ -131,7 +131,7 @@ node make-master.mjs     # deck.flagship.src.html + slides.html -> deck.src.html
 node build.mjs           # deck.src.html -> luminaos-master-40.html
 ```
 
-Output: `src/master/luminaos-master-40.html` — **945,169 bytes**, SHA-256 `72a866e701a8d3ecac06b84f282fae870d8668be9fbb78ab5b7af3eeb3d858d3`, identical to `presentation/luminaos-1.1-master-40.html`.
+Output: `src/master/luminaos-master-40.html` — **947,310 bytes**, SHA-256 `f24c8a453f39e1ed19ad85fb7f6d87c2101af0e53b04969a116ba5e3133c5d1e`, identical to `presentation/luminaos-1.1-master-40.html`.
 
 ```bash
 cp src/master/luminaos-master-40.html presentation/luminaos-1.1-master-40.html
@@ -166,7 +166,7 @@ The committed deliverables are byte-identical to what the commands above produce
 | File | Bytes | SHA-256 |
 |---|---|---|
 | `presentation/luminaos-1.1-briefing.html` | 745,744 | `1c9cd5c8de8b7c4bdb68f100d6165aca1ebaa16a3e010231ca178018cbdc46da` |
-| `presentation/luminaos-1.1-master-40.html` | 945,169 | `72a866e701a8d3ecac06b84f282fae870d8668be9fbb78ab5b7af3eeb3d858d3` |
+| `presentation/luminaos-1.1-master-40.html` | 947,310 | `f24c8a453f39e1ed19ad85fb7f6d87c2101af0e53b04969a116ba5e3133c5d1e` |
 
 ## Troubleshooting
 

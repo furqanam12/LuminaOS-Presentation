@@ -40,12 +40,12 @@
   "transition": "Now let me show you the desktop itself."
  },
  {
-  "time": "~45 s",
-  "opening": "This is the LuminaOS desktop: top bar, desktop icons, widgets, dock and Start menu.",
-  "main": "The Start menu has pinned apps, search, a launchpad and a command palette on Ctrl+K. The dock shows pinned and running apps. Widgets show the clock, system meters, calendar and quick notes.",
-  "tech": "There is also a control centre, notifications, a lock screen, and light and dark themes.",
-  "caveat": "The screenshots are from the installed 1.1 system on the test VM.",
-  "transition": "And how many apps are in the menu?"
+  "time": "~35 s",
+  "opening": "At a glance: 2.65 GB, 2,069 packages, 65 apps, two languages.",
+  "main": "65 apps is 23 built by LuminaOS plus 42 from Debian. There are 2,374 translation keys in each language. The release gate has 71 checks: 40 are closed, 29 are implemented but untested, and 2 need real hardware.",
+  "tech": "The ISO was built on 25 December 2026 at 21:33 PKT from git revision 226bf53; sha256 795b7ae8…0993.",
+  "caveat": "69 of 71 have some recorded evidence (97.18%) — not a runtime-pass count and not the same as being 97% ready. The two pending-hardware checks need real hardware.",
+  "transition": "Now let me show you the desktop itself."
  },
  {
   "time": "~40 s",
@@ -80,12 +80,12 @@
   "transition": "Now the application ecosystem."
  },
  {
-  "time": "~30 s",
-  "opening": "There are 65 apps in the menu: 23 built by LuminaOS and 42 from Debian.",
-  "main": "The built-in ones include Store, Files, Settings, Notepad, Calculator, Photos, Task Manager, Terminal, Updates, Security Centre, Maintenance, Rescue, Welcome, AI Assistant, Compatibility Wizard, Performance, Snip, Check, About, Kali Terminal, Android apps, Install System and First-run setup.",
-  "tech": "The deep test opened 58 of 65 on the installed system and 53 of 65 in the live session. The rest are slow-start or harness-limit cases on the 2 GB live VM, not crashes.",
-  "caveat": "The remaining outcomes need classification before we claim every app opens everywhere.",
-  "transition": "Two of those apps deserve a closer look: Store and Update Centre."
+  "time": "~45 s",
+  "opening": "This is the LuminaOS desktop: top bar, desktop icons, widgets, dock and Start menu.",
+  "main": "The Start menu has pinned apps, search, a launchpad and a command palette on Ctrl+K. The dock shows pinned and running apps. Widgets show the clock, system meters, calendar and quick notes.",
+  "tech": "There is also a control centre, notifications, a lock screen, and light and dark themes.",
+  "caveat": "The screenshots are from the installed 1.1 system on the test VM.",
+  "transition": "And how many apps are in the menu?"
  },
  {
   "time": "~40 s",
@@ -144,12 +144,12 @@
   "transition": "Here is how the layers fit together."
  },
  {
-  "time": "~50 s",
-  "opening": "LuminaOS is five layers: you, the LuminaOS apps, the shell, the Debian base, and the hardware or VM.",
-  "main": "Debian gives us the kernel, 2,069 packages, systemd, polkit and APT. LuminaOS adds the desktop shell, the Python backend and local API, 23 built-in apps, the English and Urdu interface, the build pipeline and the 71-check release gate.",
-  "tech": "The shell is drawn by WebKitGTK; the apps talk to a local API on port 7700; API latency is 5.1 ms median.",
-  "caveat": "LuminaOS is not a new kernel or a new package manager. It is a desktop experience and a release process built on Debian.",
-  "transition": "Here is how that becomes one ISO file."
+  "time": "~35 s",
+  "opening": "LuminaOS is designed for six groups of people.",
+  "main": "Students, home users, developers, Urdu-speaking users, Linux learners, and people with limited connectivity. Each one maps to something concrete in the system: the app set, the familiar layout, Debian underneath, the two languages, and the offline installer.",
+  "tech": "The installer needs no internet; Store and updates fetch new packages when a connection is available.",
+  "caveat": "These are intended audiences, not market segments — no audience data was collected.",
+  "transition": "Here is the solution those goals add up to."
  },
  {
   "time": "~40 s",
@@ -168,12 +168,12 @@
   "transition": "Here is how the ISO itself is built."
  },
  {
-  "time": "~60 s",
-  "opening": "Press Run the build and you can watch the pipeline: source code becomes the root filesystem, then squashfs, then the ISO.",
-  "main": "The ISO can be tried live or installed to disk. Every check in the release gate is tied to this exact file by its sha256 fingerprint.",
-  "tech": "The final ISO is 2,653,388,800 bytes, sha256 795b7ae8…0993, built 25 December 2026 at 21:33 PKT from git revision 226bf53.",
-  "caveat": "The button is a replay of the pipeline, not a live build. A real rebuild takes about two hours.",
-  "transition": "Now let's look at the desktop itself."
+  "time": "~45 s",
+  "opening": "The solution is one system with one connected desktop experience.",
+  "main": "One 2.65 GB ISO boots live or installs to disk. One desktop shell, one menu of 65 apps, one Python backend on port 7700, and two languages across all of it.",
+  "tech": "The terminal shows the benchmark commands and the ISO's sha256 fingerprint — the same fingerprint every gate check is tied to.",
+  "caveat": "The terminal is a replay of real evidence output, not a live shell.",
+  "transition": "Let me put the whole product on one slide."
  },
  {
   "time": "~40 s",
@@ -234,42 +234,42 @@
  {
   "time": "~45 s",
   "opening": "The 2-hour endurance run took 241 samples every 30 seconds.",
-  "main": "In the quiet window — 18:00 to 19:14Z, 149 samples — memory moved from 914.2 to 983.2 MiB, with a minimum of 905.7, a median of 951.3 and a maximum of 987.2. That is an oscillating band, not a sustained upward trend. Lumina's PSS is 1,136.7 MiB across 23 processes.",
-  "tech": "Idle RAM use is 57.2% on 1.0 versus 72.8% on 1.1 — 1.1 keeps a bigger cache and leans on swap on the 2 GB VM (315 MiB swapped).",
-  "caveat": "Two hours is not proof of no leak — only that none showed up in this run.",
+  "main": "In the quiet window — 18:00 to 19:14Z, 149 samples — memory moved from 914.2 to 983.2 MiB, with a minimum of 905.7, a median of 951.3 and a maximum of 987.2. The first ~45 minutes included the performance probes, so the whole-run trend is down; the quiet window rose about 37 MiB per hour — not proven to be a leak. Lumina's PSS is 1,136.7 MiB across 23 processes.",
+  "tech": "Idle RAM use is 72.8% on 1.1 versus 57.2% on 1.0 — a higher baseline; the cause is not yet established (under investigation). 315 MiB swapped on the 2 GB VM.",
+  "caveat": "A slow rise over two hours is not proof of a leak — and two hours is not proof of no leak either; a longer run is needed to separate cache growth from a leak.",
   "transition": "Next: reliability testing."
  },
  {
   "time": "~40 s",
   "opening": "Reliability testing covered endurance, low memory, sleep and resume, network off, three power presets and frame consistency.",
-  "main": "The 2-hour endurance run showed no sustained upward trend. Low memory survived with 196 MiB free and the API answered. Sleep locked the session and resume returned the desktop intact. With the network off, the API answered and Store served the local catalogue. Frame rates: balanced shell combined 17.6–35.5 fps, overlay burst 21.6–30.1 fps, low-power dock burst 89.8 fps.",
+  "main": "The 2-hour endurance run took 241 samples: in the quiet window memory rose from 914 to 983 MiB, about 37 MiB per hour — not proven to be a leak. Low memory survived with 196 MiB free and the API answered. Sleep locked the session and resume returned the desktop intact. With the network off, the API answered and Store served the local catalogue. Frame rates: balanced shell combined 17.6–35.5 fps, overlay burst 21.6–30.1 fps, low-power dock burst 89.8 fps.",
   "tech": "C-10, D-07, D-08, D-09, C-02, C-03 and C-08 all ran on the installed 1.1 system from the final ISO.",
   "caveat": "Frame rates are from llvmpipe software rendering in VirtualBox, not from a GPU.",
   "transition": "Here is the full test results dashboard."
  },
  {
-  "time": "~45 s",
-  "opening": "Testing ran on the final ISO: boot, install, first boot, user experience, performance, reliability and a deep test.",
-  "main": "BIOS boot passed 38 of 38 checks, UEFI 38 of 38, the offline install 37 of 37 in 14 minutes 29 seconds. The deep test opened 58 of 65 apps on the installed system and 53 of 65 in the live session, and 28 of 28 Settings pages.",
-  "tech": "The test VM is VirtualBox with 2 vCPU, 2 GB RAM, VBoxSVGA and software rendering; the installed VM is 4 GB.",
-  "caveat": "The live session is a 2 GB VM and is 5 to 10 times slower than the installed system; the slow apps there are harness limits, not crashes.",
-  "transition": "And the release gate?"
+  "time": "~40 s",
+  "opening": "Personalisation lives in Settings.",
+  "main": "Light and dark themes, wallpaper, widgets, UI scaling from 80% to 150%, dock settings, high contrast and reduced motion. The light theme screenshot shows the same desktop with the light palette.",
+  "tech": "Theme switching was verified light → dark through the settings API (F-09); 150% interface scale was applied and captured (F-11); 1366×768 and 2560×1600 were also captured (F-10, F-11).",
+  "caveat": "High contrast and reduced motion are present in the shell; the gate marks full accessibility validation as partly pending.",
+  "transition": "Now the application ecosystem."
  },
  {
-  "time": "~60 s",
-  "opening": "The release gate has 71 checks. 40 are closed with a recorded passing result, 29 are implemented but still waiting on a runtime test, and 2 need physical hardware.",
-  "main": "69 of 71 checks have some recorded evidence — 97.18% — but that is not a runtime-pass count. The 2 pending-hardware checks are A-08, installation on a physical PC, and C-11, battery behaviour on a laptop. Both need real hardware.",
-  "tech": "By section — closed / implemented, untested / pending hardware: A 9/4/1, B 5/7/0, C 9/2/1, D 4/8/0, E 5/4/0, F 8/4/0. Click any cell in the heatmap to see the check, its readiness and its evidence.",
-  "caveat": "Evidence coverage is not the same as being 97% ready. 40 checks have a recorded passing result; 29 pass from the source tree but have not been run on the final ISO; 2 need real hardware.",
-  "transition": "The gate is not the whole story. The deep test found things too."
+  "time": "~30 s",
+  "opening": "There are 65 apps in the menu: 23 built by LuminaOS and 42 from Debian.",
+  "main": "The built-in ones include Store, Files, Settings, Notepad, Calculator, Photos, Task Manager, Terminal, Updates, Security Centre, Maintenance, Rescue, Welcome, AI Assistant, Compatibility Wizard, Performance, Snip, Check, About, Kali Terminal, Android apps, Install System and First-run setup.",
+  "tech": "The deep test opened 58 of 65 on the installed system and 53 of 65 in the live session. The rest are slow-start or harness-limit cases on the 2 GB live VM, not crashes.",
+  "caveat": "The remaining outcomes need classification before we claim every app opens everywhere.",
+  "transition": "Two of those apps deserve a closer look: Store and Update Centre."
  },
  {
-  "time": "~45 s",
-  "opening": "After the gate, the deep test looked at every app, every Settings page and the shell surfaces.",
-  "main": "It found one functional defect: the Task Manager Processes page was blank. It also found about 72 strings not translated to Urdu, some failures silently ignored, Kali Terminal writing sudo errors to the log, widget cards that looked like one block in the light theme, and plain desktop icons.",
-  "tech": "All of these are fixed on branch 1.1.1: commits a3356de, 5e6d425, 24f6ca4, 07465fc, 535681f, 4fd59e6 and e630481.",
-  "caveat": "A fix in the source branch is not a verified release fix. None of these are inside the 1.1 ISO yet.",
-  "transition": "So what is still open?"
+  "time": "~40 s",
+  "opening": "Six built-in apps cover the everyday jobs.",
+  "main": "Store installs, removes and restores apps. Files browses folders and files. Settings has 28 pages. Task Manager shows processes, performance and system stats. Update Centre checks, installs and keeps history. Security Centre holds the checklist, permissions, backups, snapshots and rescue mode.",
+  "tech": "All six opened in the deep test on the installed 1.1 system; 28/28 Settings pages opened. File Explorer opened in 2.6 s cold in the launch probe (C-07).",
+  "caveat": "Task Manager's Processes page was blank in 1.1 — fixed on branch 1.1.1 (a3356de), not in the 1.1 ISO.",
+  "transition": "Here is what a real daily task looks like."
  },
  {
   "time": "~40 s",
@@ -296,12 +296,12 @@
   "transition": "Here is how to try it."
  },
  {
-  "time": "~40 s",
-  "opening": "There are three ways to try LuminaOS: the ready VM, the ISO file, or giving a friend the ISO.",
-  "main": "The VM is called LuminaOS 1.1: 4 GB RAM, 2 CPUs, 20 GB disk, user furqan, OpenSky already installed. The ISO is in E:\\LuminaOS\\Artifacts with its .sha256 and .manifest.json next to it. A friend only needs the ISO: in VirtualBox choose Linux, Debian 64-bit, 4 GB RAM, 20 GB disk, attach the ISO, then Try or Install.",
-  "tech": "Everything lives under E:\\LuminaOS: Source, Artifacts, VMs, Docs, Archive and tmp.",
-  "caveat": "This slide is for the project owner; a public version should leave out local paths and the VM username.",
-  "transition": "Let me finish with the short version."
+  "time": "~35 s",
+  "opening": "Lumina Store installs, removes and restores apps from the catalogue.",
+  "main": "On the final ISO, Mines was removed, installed, removed again and restored. The Store recorded 2 history entries and the polkit authentication dialog was answered.",
+  "tech": "The catalogue has 65 entries: 23 built by LuminaOS and 42 from Debian. Under the hood it is APT and polkit — standard Debian machinery.",
+  "caveat": "Store and updates need a connection to fetch new packages; with the network off, Store still opened and served the local catalogue (D-09).",
+  "transition": "Next: Update Centre."
  },
  {
   "time": "~40 s",

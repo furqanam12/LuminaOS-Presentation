@@ -171,13 +171,13 @@ const notes = [
     "Next: memory and resources."),
   // 30 memory and resources
   N("~45 s", "The 2-hour endurance run took 241 samples every 30 seconds.",
-    "In the quiet window — 18:00 to 19:14Z, 149 samples — memory moved from 914.2 to 983.2 MiB, with a minimum of 905.7, a median of 951.3 and a maximum of 987.2. That is an oscillating band, not a sustained upward trend. Lumina's PSS is 1,136.7 MiB across 23 processes.",
-    "Idle RAM use is 57.2% on 1.0 versus 72.8% on 1.1 — 1.1 keeps a bigger cache and leans on swap on the 2 GB VM (315 MiB swapped).",
-    "Two hours is not proof of no leak — only that none showed up in this run.",
+    "In the quiet window — 18:00 to 19:14Z, 149 samples — memory moved from 914.2 to 983.2 MiB, with a minimum of 905.7, a median of 951.3 and a maximum of 987.2. The first ~45 minutes included the performance probes, so the whole-run trend is down; the quiet window rose about 37 MiB per hour — not proven to be a leak. Lumina's PSS is 1,136.7 MiB across 23 processes.",
+    "Idle RAM use is 72.8% on 1.1 versus 57.2% on 1.0 — a higher baseline; the cause is not yet established (under investigation). 315 MiB swapped on the 2 GB VM.",
+    "A slow rise over two hours is not proof of a leak — and two hours is not proof of no leak either; a longer run is needed to separate cache growth from a leak.",
     "Next: reliability testing."),
   // 31 reliability testing
   N("~40 s", "Reliability testing covered endurance, low memory, sleep and resume, network off, three power presets and frame consistency.",
-    "The 2-hour endurance run showed no sustained upward trend. Low memory survived with 196 MiB free and the API answered. Sleep locked the session and resume returned the desktop intact. With the network off, the API answered and Store served the local catalogue. Frame rates: balanced shell combined 17.6–35.5 fps, overlay burst 21.6–30.1 fps, low-power dock burst 89.8 fps.",
+    "The 2-hour endurance run took 241 samples: in the quiet window memory rose from 914 to 983 MiB, about 37 MiB per hour — not proven to be a leak. Low memory survived with 196 MiB free and the API answered. Sleep locked the session and resume returned the desktop intact. With the network off, the API answered and Store served the local catalogue. Frame rates: balanced shell combined 17.6–35.5 fps, overlay burst 21.6–30.1 fps, low-power dock burst 89.8 fps.",
     "C-10, D-07, D-08, D-09, C-02, C-03 and C-08 all ran on the installed 1.1 system from the final ISO.",
     "Frame rates are from llvmpipe software rendering in VirtualBox, not from a GPU.",
     "Here is the full test results dashboard."),
@@ -471,7 +471,7 @@ const appendix = {
     ["Processes / FDs", "140–144 processes; 4,480–4,640 open FDs; /tmp flat at 30.1 MB"],
   ],
   "31": [
-    ["Endurance", "2 h, 241 samples, no sustained upward trend (C-10, D-12)"],
+    ["Endurance", "2 h, 241 samples — quiet window 914→983 MiB (≈ +37 MiB/h), not proven a leak (C-10, D-12)"],
     ["Low memory", "196 MiB free; API answered in 2.0–3.5 ms; Calculator 880.5 ms; no OOM-kill (D-07)"],
     ["Sleep / resume", "suspend locked the session; password unlocked it; terminal intact (D-08)"],
     ["Network off", "API answered (30.1 ms); Update Centre returned gracefully; Store served the catalogue (D-09)"],
