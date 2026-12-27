@@ -13,7 +13,7 @@ SLIDES = [
     ("For everyone", "Security, privacy, accessibility and language"),
     ("Speed and stability", "Performance and reliability"),
     ("Testing", "How it was tested"),
-    ("The release gate", "69 of 71 checks have evidence"),
+    ("The release gate", "40 closed · 29 implemented, untested · 2 pending hardware"),
     ("After the gate", "What the deep test found"),
     ("Not done yet", "What is still open"),
     ("Using it · owner view", "How to use it"),

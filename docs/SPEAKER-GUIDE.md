@@ -76,7 +76,7 @@ Mouse: click the **left half** of a slide to go back, the **right half** to go f
 | 8 | Security, privacy, accessibility and language | Desktop | Security Centre, privacy defaults, accessibility, 2,374 keys in each language. |
 | 9 | Performance and reliability | Proof | Idle CPU, launch times, memory, the 2-hour endurance run. |
 | 10 | How it was tested | Proof | The 71-check release gate and the 65-app deep test. |
-| 11 | 69 of 71 checks have evidence | Proof | 97.18% coverage, 2 pending, 0 failed — click a cell for its evidence. |
+| 11 | 40 closed · 29 implemented, untested · 2 pending hardware | Proof | 69 of 71 have some recorded evidence (97.18%), 0 failed — click a cell for its evidence. |
 | 12 | What the deep test found | Proof | One functional bug (Task Manager's Processes page), fixed on 1.1.1. |
 | 13 | What is still open | Open | The 1.1.1 fixes are not in the ISO; two checks need real hardware. |
 | 14 | How to use it | Use | The ready VM, the ISO file, or giving a friend only the ISO. |
@@ -84,7 +84,7 @@ Mouse: click the **left half** of a slide to go back, the **right half** to go f
 
 ## If someone asks the hard questions
 
-- **"Is it ready?"** The gate verdict is **NOT READY FOR STABLE**: 69 of 71 checks have evidence and none failed, but two checks (physical install, battery) need real hardware.
+- **"Is it ready?"** The gate verdict is **NOT READY FOR STABLE**: 40 checks are closed, 29 are implemented but untested, and 2 need real hardware (physical install, battery); none failed. 69 of 71 have some recorded evidence (97.18%) — not a runtime-pass count.
 - **"Are the fixes in the ISO?"** No. The 1.1.1 fixes live on branch `1.1.1`; shipping them needs a new build (~2 h) and a re-test (~2.5 h).
 - **"Is it tested on real hardware?"** Validation is VM-based (VirtualBox 7.2.22, BIOS and UEFI). Physical hardware validation is pending.
 - **"Where do the numbers come from?"** Press `K` for the fact sheet, `E` for the evidence register, or open `presentation/evidence-pack/` — every figure names its source file.

@@ -18,6 +18,10 @@
   "pending": 2,
   "failed": 0,
   "coverage": 97.18,
+  "closed": 40,
+  "implementedUntested": 29,
+  "pendingHardware": 2,
+  "runtimePending": 31,
   "sections": {
    "A": [
     13,
@@ -42,6 +46,38 @@
    "F": [
     12,
     12
+   ]
+  },
+  "readiness": {
+   "A": [
+    9,
+    4,
+    1
+   ],
+   "B": [
+    5,
+    7,
+    0
+   ],
+   "C": [
+    9,
+    2,
+    1
+   ],
+   "D": [
+    4,
+    8,
+    0
+   ],
+   "E": [
+    5,
+    4,
+    0
+   ],
+   "F": [
+    8,
+    4,
+    0
    ]
   }
  },

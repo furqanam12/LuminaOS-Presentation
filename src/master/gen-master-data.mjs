@@ -37,9 +37,9 @@ const notes = [
     "Let me put the whole product on one slide."),
   // 5 product overview
   N("~35 s", "At a glance: 2.65 GB, 2,069 packages, 65 apps, two languages.",
-    "65 apps is 23 built by LuminaOS plus 42 from Debian. There are 2,374 translation keys in each language. The release gate has 71 checks: 69 have evidence, 2 are pending, and 0 failed.",
+    "65 apps is 23 built by LuminaOS plus 42 from Debian. There are 2,374 translation keys in each language. The release gate has 71 checks: 40 are closed, 29 are implemented but untested, and 2 need real hardware.",
     "The ISO was built on 25 December 2026 at 21:33 PKT from git revision 226bf53; sha256 795b7ae8…0993.",
-    "69 of 71 is 97.18% evidence coverage — not the same as being 97% ready. The two pending checks need real hardware.",
+    "69 of 71 have some recorded evidence (97.18%) — not a runtime-pass count and not the same as being 97% ready. The two pending-hardware checks need real hardware.",
     "Now let me show you the desktop itself."),
   // 6 desktop reveal (flagship 5)
   flagshipNotes[4],
@@ -209,14 +209,14 @@ const notes = [
   flagshipNotes[13],
   // 39 project summary
   N("~40 s", "Six things to remember about LuminaOS 1.1.",
-    "A complete Linux desktop on Debian 13 in one 2.65 GB ISO. Its own shell, backend and 23 built-in apps — 65 entries in the menu. English and Urdu, 2,374 keys each. Store and updates tested on the final ISO. Documented performance: 1.01% idle CPU, 1.55 → 0.77 s shell startup, 2 h endurance. And 69 of 71 gate checks with evidence, 0 failed, with the 2 pending and the 1.1.1 fixes clearly listed as open.",
+    "A complete Linux desktop on Debian 13 in one 2.65 GB ISO. Its own shell, backend and 23 built-in apps — 65 entries in the menu. English and Urdu, 2,374 keys each. Store and updates tested on the final ISO. Documented performance: 1.01% idle CPU, 1.55 → 0.77 s shell startup, 2 h endurance. And 40 gate checks closed, 29 implemented but untested, 2 pending hardware — 69 of 71 have some recorded evidence (97.18%), 0 failed — with the open items and the 1.1.1 fixes clearly listed.",
     "Press U for Urdu subtitles, K for the fact sheet, D for the drill-down appendix, Q for the quiz, A for the app explorer.",
     "The goal is not to look finished. It is to be honest about what is proven and what is next.",
     "One last thought."),
   // 40 cinematic conclusion
   N("~30 s", "LuminaOS: a desktop built around familiarity, language and control.",
     "Built on Debian. Developed with purpose. Tested with evidence. The current release is the 1.1 ISO — 2.65 GB, sha256 795b7ae8… — and the 1.1.1 fixes sit on a branch, not in the ISO yet.",
-    "69 of 71 gate checks have evidence; 2 pending need real hardware; 0 failed.",
+    "40 gate checks closed; 29 implemented, untested; 2 pending hardware; 69 of 71 have some recorded evidence (97.18%); 0 failed.",
     "The next step is a new build from branch 1.1.1, a regression re-test, and hardware validation.",
     "Thank you — questions welcome."),
 ];
@@ -227,7 +227,7 @@ const urdu = [
   "ہم نے ایک اور لینکس ڈیسک ٹاپ کیوں بنایا؟ آسانی، اردو اور انگریزی، مکمل کنٹرول، آف لائن تنصیب اور شواہد پر مبنی ریلیز۔",
   "یہ ڈیسک ٹاپ کن کے لیے ہے: طلبہ، گھریلو صارفین، ڈویلپرز، اردو بولنے والے، لینکس سیکھنے والے اور محدود انٹرنیٹ والے لوگ۔",
   "ایک نظام، ایک جڑا ہوا ڈیسک ٹاپ تجربہ — ایک آئی ایس او، ایک شیل، ایک ایپ مینو اور دو زبانیں۔",
-  "ایک نظر میں: 2.65 جی بی، 2,069 پیکجز، 65 ایپس، دو زبانیں، 2,374 ترجمے کے کلید ہر زبان میں، اور 71 میں سے 69 جانچ کے مراحل کے شواہد۔",
+  "ایک نظر میں: 2.65 جی بی، 2,069 پیکجز، 65 ایپس، دو زبانیں، 2,374 ترجمے کے کلید ہر زبان میں، اور 71 میں سے 40 مراحل مکمل، 29 نافذ مگر غیر آزمودہ، 2 ہارڈویئر کے منتظر۔",
   flagshipUrdu[4],
   "ڈیسک ٹاپ پانچ حصوں سے مل کر ایک نظام بناتا ہے: لانچر، ونڈو مینجمنٹ، اطلاعات، سیٹنگز اور سیشن۔",
   "تلاش اور نیویگیشن: اسٹارٹ مینو، لینس سرچ، Ctrl+K کمانڈ پیلیٹ اور پن شدہ ایپس۔",
@@ -310,7 +310,7 @@ const appendix = {
     ["Packages", "2,069 — Debian 13 base plus the LuminaOS parts"],
     ["Apps", "65 in the menu: 23 built-in + 42 from Debian"],
     ["Languages", "English and Urdu — 2,374 keys each"],
-    ["Gate", "71 checks: 69 evidenced, 2 pending (A-08, C-11), 0 failed — 97.18% coverage"],
+    ["Gate", "71 checks: 40 closed, 29 implemented, untested, 2 pending hardware (A-08, C-11), 0 failed — 69 of 71 have some recorded evidence (97.18%)"],
   ],
   "6": flagshipAppendix["5"],
   "7": [
@@ -494,18 +494,18 @@ const appendix = {
     ["Not tested", "physical graphics, Wi-Fi, audio, Bluetooth, multi-display, USB peripherals"],
     ["App outcomes", "7 installed + 12 live outcomes need classification — none were crashes"],
     ["1.1.1 fixes", "on branch 1.1.1; not regression-tested in a build yet"],
-    ["Gate verdict", "NOT READY FOR STABLE — pending is not a failure: the evidence does not exist yet"],
+    ["Gate verdict", "NOT READY FOR STABLE — 29 checks still need a runtime test; 2 need real hardware"],
   ],
   "37": [
     ["Timeline", "1.0 → 1.1 (25 Dec) → 1.1.1 source fixes (26 Dec) → new candidate build (~2 h) → regression re-test (~2.5 h) → hardware validation → release decision"],
     ["To ship the fixes", "rebuild ~2 h, re-test ~2.5 h"],
-    ["To close the gate", "A-08 and C-11 need real machines, not the VM"],
+    ["To close the gate", "A-08 and C-11 need real machines, not the VM; 29 implemented checks need runtime tests"],
     ["Caveat", "the timeline is an estimate, not a promise; hardware testing can add time"],
   ],
   "38": flagshipAppendix["14"],
   "39": [
     ["Achieved", "Debian 13 desktop · custom shell · Python backend + local API :7700 · 23 built-in apps · 65 entries · English + Urdu · offline install · Store and updates · documented performance · 71-check gate"],
-    ["Gate", "69 of 71 checks have evidence, 0 failed; 2 pending need real hardware"],
+    ["Gate", "40 closed, 29 implemented, untested, 2 pending hardware; 69 of 71 have some recorded evidence (97.18%); 0 failed"],
     ["Open", "A-08, C-11, physical devices, app outcome classification, 1.1.1 regression test"],
     ["Next", "new build from branch 1.1.1 (~2 h) + re-test (~2.5 h) + hardware validation"],
     ["More", "D appendix · Q quiz · A apps · E evidence · K fact sheet · Ctrl+K command palette"],
@@ -513,7 +513,7 @@ const appendix = {
   "40": [
     ["Release status", "1.1 ISO — 2.65 GB, sha256 795b7ae8…0993, built 25 Dec 2026"],
     ["Fixes on branch", "1.1.1 — 8 commits, not in the 1.1 ISO yet"],
-    ["Gate", "69 of 71 checks have evidence; 2 pending need real hardware; 0 failed"],
+    ["Gate", "40 closed; 29 implemented, untested; 2 pending hardware; 69 of 71 have some recorded evidence (97.18%); 0 failed"],
     ["Next step", "new build from branch 1.1.1 (~2 h), regression re-test (~2.5 h), hardware validation"],
   ],
 };

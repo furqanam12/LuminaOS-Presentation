@@ -2,7 +2,7 @@
   "format": "luminaos-evidence-pack",
   "version": 1,
   "release": "LuminaOS 1.1",
-  "generated": "2026-12-26T14:47:34Z",
+  "generated": "2026-12-27T08:48:19Z",
   "iso": {
     "file": "LuminaOS-1.1-amd64.iso",
     "bytes": 2653388800,
@@ -157,7 +157,7 @@
       "baseline": null,
       "sourceFile": "release-gate.json",
       "verificationStatus": "evidenced",
-      "limitations": "Generated 2026-12-26T10:31:44+0500; 41 source-verifiable + 30 runtime/installation/hardware checks per release/evidence/README.md.",
+      "limitations": "Generated 2026-12-27T13:46:41+0500; 41 source-verifiable + 30 runtime/installation/hardware checks per release/evidence/README.md.",
       "displayValue": "71 checks",
       "relatedFiles": [
         "release-gate.md"
@@ -165,29 +165,71 @@
     },
     {
       "id": "gate-evidenced",
-      "title": "Gate checks evidenced",
+      "title": "Gate checks with some recorded evidence",
       "value": 69,
       "unit": "checks",
       "baseline": null,
       "sourceFile": "release-gate.json",
       "verificationStatus": "evidenced",
-      "limitations": "28 valid gate-evidence entries + 1 valid record; 0 problems (release-gate.json gateEvidence / evidence).",
-      "displayValue": "69 evidenced",
+      "limitations": "28 valid gate-evidence entries + 1 valid record; 0 problems (release-gate.json gateEvidence / evidence). 'Evidenced' means some recorded evidence exists (source-level or runtime), not a runtime-pass count. Readiness: 40 closed, 29 implemented but untested, 2 pending hardware.",
+      "displayValue": "69 of 71 have some recorded evidence (97.18%)",
       "relatedFiles": [
         "gate-evidence.json",
         "records/iso-build-2026-12-25.json"
       ]
     },
     {
-      "id": "gate-pending",
-      "title": "Gate checks pending",
+      "id": "gate-pending-hardware",
+      "title": "Gate checks pending hardware",
       "value": 2,
       "unit": "checks",
       "baseline": null,
       "sourceFile": "release-gate.json",
       "verificationStatus": "evidenced",
-      "limitations": "A-08 Physical installation verified; C-11 Battery behavior tested. Pending means the evidence does not yet exist, not a failure.",
-      "displayValue": "2 pending (A-08, C-11)"
+      "limitations": "Readiness: requires physical hardware (A-08 physical installation, C-11 battery behavior). release-gate.json readiness.pendingHardware = 2; per-check readiness field.",
+      "displayValue": "2 pending hardware",
+      "relatedFiles": [
+        "release-gate.md"
+      ]
+    },
+    {
+      "id": "gate-implemented-untested",
+      "title": "Gate checks implemented but untested",
+      "value": 29,
+      "unit": "checks",
+      "baseline": null,
+      "sourceFile": "release-gate.json",
+      "verificationStatus": "evidenced",
+      "limitations": "Readiness: code/spec exists and the source condition holds, but the runtime test is still pending. release-gate.json readiness.implementedUntested = 29; per-check readiness field.",
+      "displayValue": "29 implemented, untested",
+      "relatedFiles": [
+        "release-gate.md"
+      ]
+    },
+    {
+      "id": "gate-closed",
+      "title": "Gate checks closed",
+      "value": 40,
+      "unit": "checks",
+      "baseline": null,
+      "sourceFile": "release-gate.json",
+      "verificationStatus": "evidenced",
+      "limitations": "Readiness: a recorded passing result exists (runtime pass, or a source-only check whose requirement is fully satisfied). release-gate.json readiness.closed = 40; per-check readiness field.",
+      "displayValue": "40 closed",
+      "relatedFiles": [
+        "release-gate.md"
+      ]
+    },
+    {
+      "id": "gate-pending",
+      "title": "Gate checks pending hardware",
+      "value": 2,
+      "unit": "checks",
+      "baseline": null,
+      "sourceFile": "release-gate.json",
+      "verificationStatus": "evidenced",
+      "limitations": "A-08 Physical installation verified; C-11 Battery behavior tested. Readiness: pending_hardware — requires physical hardware; pending means the evidence does not yet exist, not a failure.",
+      "displayValue": "2 pending hardware (A-08, C-11)"
     },
     {
       "id": "gate-failed",
@@ -197,41 +239,41 @@
       "baseline": null,
       "sourceFile": "release-gate.json",
       "verificationStatus": "evidenced",
-      "limitations": "Verdict: NOT READY FOR STABLE (see pending/failed checks).",
+      "limitations": "Verdict: NOT READY FOR STABLE (29 implemented but untested, 2 pending hardware).",
       "displayValue": "0 failed"
     },
     {
       "id": "gate-coverage",
-      "title": "Gate evidence coverage",
+      "title": "Gate checks with some recorded evidence (%)",
       "value": 97.18,
       "unit": "%",
       "baseline": null,
       "sourceFile": "release-gate.json",
       "verificationStatus": "evidenced",
-      "limitations": "Derived: 69/71 = 97.183% rounded to 97.18%; release-gate.json reports counts, not the percentage. Evidence coverage is not the same as release readiness (verdict NOT READY FOR STABLE).",
-      "displayValue": "97.18% (69/71)"
+      "limitations": "Derived: 69/71 = 97.183% rounded to 97.18%; release-gate.json reports counts, not the percentage. This is the compatibility 'evidenced' count — some recorded evidence (source-level or runtime), not a runtime-pass count and not release readiness (verdict NOT READY FOR STABLE; 40 closed, 29 implemented but untested, 2 pending hardware).",
+      "displayValue": "97.18% (69/71) — some recorded evidence"
     },
     {
       "id": "gate-runtime-pending",
-      "title": "Gate checks source-evidenced with runtime pending",
+      "title": "Gate checks with runtime verification pending",
       "value": 31,
       "unit": "checks",
       "baseline": null,
       "sourceFile": "release-gate.json",
       "verificationStatus": "evidenced",
-      "limitations": "Checks flagged runtimePending: true (source-evidenced only; runtime confirmation not yet attached).",
-      "displayValue": "31 runtimePending"
+      "limitations": "Checks flagged runtimePending: true — 29 implemented but untested + 2 pending hardware.",
+      "displayValue": "31 runtimePending (29 implemented, untested + 2 pending hardware)"
     },
     {
       "id": "gate-sections",
-      "title": "Gate checks by section",
-      "value": "A 13/14, B 12/12, C 11/12, D 12/12, E 9/9, F 12/12",
-      "unit": "checks evidenced/total",
+      "title": "Gate checks by section — readiness",
+      "value": "A 9/4/1 · B 5/7/0 · C 9/2/1 · D 4/8/0 · E 5/4/0 · F 8/4/0",
+      "unit": "checks closed/implemented-untested/pending-hardware",
       "baseline": null,
       "sourceFile": "release-gate.json",
       "verificationStatus": "evidenced",
-      "limitations": "From release-gate.json groups: A. Build and installation 13/14; B. Security 12/12; C. Performance 11/12; D. Reliability 12/12; E. Updates and maintenance 9/9; F. User experience 12/12.",
-      "displayValue": "A 13/14, B 12/12, C 11/12, D 12/12, E 9/9, F 12/12"
+      "limitations": "From release-gate.json groups (closed / implementedUntested / pendingHardware): A. Build and installation 9/4/1 (13/14 evidenced); B. Security 5/7/0 (12/12); C. Performance 9/2/1 (11/12); D. Reliability 4/8/0 (12/12); E. Updates and maintenance 5/4/0 (9/9); F. User experience 8/4/0 (12/12).",
+      "displayValue": "A 9/4/1 · B 5/7/0 · C 9/2/1 · D 4/8/0 · E 5/4/0 · F 8/4/0"
     },
     {
       "id": "deep-installed",
@@ -678,13 +720,13 @@
     {
       "id": "pending-a08",
       "title": "Gate check A-08: Physical installation verified",
-      "value": "pending",
+      "value": "pending_hardware",
       "unit": "gate check",
       "baseline": null,
       "sourceFile": "release-gate.json",
       "verificationStatus": "pending",
-      "limitations": "Evidence text: 'Requires physical hardware test'. Needs a physical PC install.",
-      "displayValue": "A-08 Physical installation verified - pending",
+      "limitations": "Readiness: pending_hardware. Evidence text: 'Requires physical hardware test'. Needs a physical PC install.",
+      "displayValue": "A-08 Physical installation verified - pending hardware",
       "relatedFiles": [
         "release-gate.md"
       ]
@@ -692,13 +734,13 @@
     {
       "id": "pending-c11",
       "title": "Gate check C-11: Battery behavior tested",
-      "value": "pending",
+      "value": "pending_hardware",
       "unit": "gate check",
       "baseline": null,
       "sourceFile": "release-gate.json",
       "verificationStatus": "pending",
-      "limitations": "Evidence text: 'Pending physical laptop test'. Needs a physical laptop battery measurement.",
-      "displayValue": "C-11 Battery behavior tested - pending",
+      "limitations": "Readiness: pending_hardware. Evidence text: 'Pending physical laptop test'. Needs a physical laptop battery measurement.",
+      "displayValue": "C-11 Battery behavior tested - pending hardware",
       "relatedFiles": [
         "release-gate.md"
       ]
@@ -761,7 +803,7 @@
       "baseline": null,
       "sourceFile": "release-gate.json",
       "verificationStatus": "evidenced",
-      "limitations": "readyForStable: false; 69 evidenced, 2 pending, 0 failed, 31 runtimePending.",
+      "limitations": "readyForStable: false; 40 closed, 29 implemented but untested, 2 pending hardware; 69 of 71 have some recorded evidence (97.18%); 0 failed; 31 runtimePending.",
       "displayValue": "NOT READY FOR STABLE"
     },
     {

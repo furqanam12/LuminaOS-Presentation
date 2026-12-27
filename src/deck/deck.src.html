@@ -74,7 +74,7 @@ h2{font-size:66px;line-height:1.04;font-weight:700;letter-spacing:-.025em;margin
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   #fx,.spark{display:none!important}
-  .ring-fg{stroke-dashoffset:15!important}
+  .ring-fg{stroke-dashoffset:225!important}
   .chk path{stroke-dashoffset:0!important}
   .eline{stroke-dashoffset:0!important}
   .earea{opacity:1!important}
@@ -265,7 +265,7 @@ h2{font-size:66px;line-height:1.04;font-weight:700;letter-spacing:-.025em;margin
 .ring{width:260px;height:260px;display:block}
 .ring-bg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:16}
 .ring-fg{fill:none;stroke:url(#rg2);stroke-width:16;stroke-linecap:round;stroke-dasharray:515;stroke-dashoffset:515;transform:rotate(-90deg);transform-origin:100px 100px;animation:ring 1.5s cubic-bezier(.16,1,.3,1) forwards;animation-delay:.25s}
-@keyframes ring{to{stroke-dashoffset:15}}
+@keyframes ring{to{stroke-dashoffset:225}}
 .ring-num{font-size:52px;font-weight:700;fill:#fff;text-anchor:middle;font-variant-numeric:tabular-nums}
 .ring-sub{font-size:20px;fill:#a8a8b8;text-anchor:middle}
 .gstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
@@ -274,13 +274,17 @@ h2{font-size:66px;line-height:1.04;font-weight:700;letter-spacing:-.025em;margin
 .gstat span{display:block;font-size:23px;color:var(--muted);margin-top:8px}
 .gstat.good b{color:var(--good)}
 .gstat.warn b{color:var(--warn)}
+.gstat.mid b{color:var(--warn)}
+.gstat.bad b{color:#ff6b8e}
 .bars{margin-top:22px;display:flex;flex-direction:column;gap:11px}
 .bar{display:grid;grid-template-columns:400px minmax(0,1fr) 130px;align-items:center;gap:20px}
 .bar .bl{font-size:25px;color:var(--muted)}
-.bar .bt{height:20px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
-.bar .bt i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ff375f,#ff6b8e);width:0;transition:width .9s cubic-bezier(.16,1,.3,1)}
+.bar .bt{display:flex;height:20px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar .bt i{display:block;height:100%;width:0;transition:width .9s cubic-bezier(.16,1,.3,1)}
+.bar .bt i.cl{background:linear-gradient(90deg,#34d399,#6ee7b7)}
+.bar .bt i.un{background:linear-gradient(90deg,#fbbf24,#fcd34d)}
+.bar .bt i.hw{background:linear-gradient(90deg,#ff375f,#ff6b8e)}
 .bar .bv{font-size:25px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
-.bar.pend .bt i{background:linear-gradient(90deg,#fbbf24,#fcd34d)}
 .chain{display:flex;align-items:center;gap:14px;margin-top:22px;font-size:22px;color:var(--muted)}
 .chain span{padding:10px 16px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
 .chain em{color:var(--accent-2);font-style:normal;font-weight:700}
@@ -316,8 +320,10 @@ h2{font-size:66px;line-height:1.04;font-weight:700;letter-spacing:-.025em;margin
 .heat i{aspect-ratio:1;border-radius:7px;background:rgba(52,211,153,.22);border:1px solid rgba(52,211,153,.4);opacity:1;animation:cellIn .35s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i)*12ms + .25s);transition:transform .15s}
 .heat i:hover{transform:scale(1.3)}
 @keyframes cellIn{from{opacity:0;transform:scale(.3)}}
-.heat i.pend{background:rgba(251,191,36,.3);border-color:rgba(251,191,36,.65);animation:cellIn .35s cubic-bezier(.16,1,.3,1) backwards,cellPulse 2s ease-in-out 1.4s infinite}
+.heat i.untested{background:rgba(251,191,36,.3);border-color:rgba(251,191,36,.65);animation:cellIn .35s cubic-bezier(.16,1,.3,1) backwards,cellPulse 2s ease-in-out 1.4s infinite}
+.heat i.hw{background:rgba(255,55,95,.34);border-color:rgba(255,55,95,.75);animation:cellIn .35s cubic-bezier(.16,1,.3,1) backwards,cellPulseHw 2s ease-in-out 1.4s infinite}
 @keyframes cellPulse{50%{box-shadow:0 0 16px rgba(251,191,36,.75)}}
+@keyframes cellPulseHw{50%{box-shadow:0 0 16px rgba(255,55,95,.8)}}
 .heat .hlab{grid-column:span 36;font-size:19px;color:var(--dim);padding:2px 0 4px;letter-spacing:.02em}
 
 /* ---------------- endurance chart ---------------- */
@@ -373,7 +379,7 @@ body.print :is(.bg,.grid,.noise,.vignette,#fx,#spot,.hud,.dots,#progress,#notes,
 body.print .slide { position:relative; display:flex!important; opacity:1!important; transform:none!important; animation:none!important; width:1920px; height:1080px; page-break-after:always; background:#05050a }
 body.print .frag { opacity:1!important; transform:none!important; transition:none }
 body.print .mrw .wi { transform:none!important; transition:none }
-body.print .ring-fg { animation:none; stroke-dashoffset:15 }
+body.print .ring-fg { animation:none; stroke-dashoffset:225 }
 body.print .shot::after { animation:none!important }
 body.print .edge { animation:none!important }
 body.print .conn::after { animation:none!important; opacity:0 }
@@ -534,7 +540,8 @@ body.ev-open #evcard{display:grid}
 .ev-card h4{font-size:34px;margin:6px 0 14px;letter-spacing:-.02em}
 .ev-card .ev-status{display:inline-block;font-size:20px;font-weight:700;padding:5px 14px;border-radius:999px;margin-bottom:18px}
 .ev-card .ev-status.ok{background:rgba(52,211,153,.14);color:var(--good);border:1px solid rgba(52,211,153,.35)}
-.ev-card .ev-status.pend{background:rgba(251,191,36,.14);color:var(--warn);border:1px solid rgba(251,191,36,.35)}
+.ev-card .ev-status.pend,.ev-card .ev-status.mid{background:rgba(251,191,36,.14);color:var(--warn);border:1px solid rgba(251,191,36,.35)}
+.ev-card .ev-status.hw{background:rgba(255,55,95,.14);color:#ff8fa8;border:1px solid rgba(255,55,95,.4)}
 .ev-card .ev-ev{font-size:23px;line-height:1.5;color:var(--muted)}
 .ev-card .ev-meta{margin-top:22px;font-size:20px;color:var(--dim)}
 /* list overlay (apps + evidence register) */
@@ -553,12 +560,14 @@ body.list-open #listov{display:grid}
 .lrow{display:grid;gap:14px;align-items:center;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);font-size:21px}
 .lrow.app{grid-template-columns:minmax(0,1fr) 130px 180px 180px 120px}
 .lrow.head{background:transparent;border:none;font-size:17px;color:var(--dim);text-transform:uppercase;letter-spacing:.07em;padding:2px 16px}
-.lrow.chk{grid-template-columns:90px minmax(0,1fr) 150px;cursor:pointer}
+.lrow.chk{grid-template-columns:90px minmax(0,1fr) 240px;cursor:pointer}
 .lrow.chk:hover{background:rgba(255,55,95,.1)}
 .lrow .lname{font-weight:600;color:#fff}
 .lrow .lmut{color:var(--muted)}
 .lrow .lok{color:var(--good);font-weight:600}
 .lrow .lbad{color:var(--warn);font-weight:600}
+.lrow .lwarn{color:var(--warn);font-weight:600}
+.lrow .lhw{color:#ff8fa8;font-weight:600}
 .lrow .lnum{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
 .list-empty{padding:30px;text-align:center;color:var(--dim);font-size:22px}
 /* command palette */
@@ -631,7 +640,7 @@ body.help-open #help{display:grid}
         <div class="cstat"><b data-odo data-count="2.65" data-dec="2">2.65</b><span>GB ISO file</span></div>
         <div class="cstat"><b data-odo data-count="2069">2,069</b><span>packages inside</span></div>
         <div class="cstat"><b data-odo data-count="65">65</b><span>apps in the menu</span></div>
-        <div class="cstat"><b data-odo data-count="69">69</b><span>/ 71 gate checks</span></div>
+        <div class="cstat"><b data-odo data-count="40">40</b><span>/ 71 gate checks closed · 29 untested · 2 hardware</span></div>
       </div>
       <p class="cover-foot anim" style="--d:4">Captain · LuminaOS project &nbsp;·&nbsp; <kbd>→</kbd> next &nbsp;·&nbsp; <kbd>N</kbd> notes &nbsp;·&nbsp; <kbd>?</kbd> keys</p>
     </div>
@@ -889,35 +898,35 @@ body.help-open #help{display:grid}
   <!-- 11 · release gate -->
   <section class="slide" data-chapter="proof" data-index="11">
     <p class="kicker anim" style="--d:0">The release gate</p>
-    <h2 class="anim" style="--d:1">69 of 71 checks have evidence</h2>
-    <p class="gatelead anim" style="--d:2">97.18% evidence coverage · VM-validated build · physical hardware validation pending</p>
+    <h2 class="anim" style="--d:1;font-size:54px">40 closed · 29 implemented, untested · 2 pending hardware</h2>
+    <p class="gatelead anim" style="--d:2">71 checks · 0 failed · 69 of 71 have some recorded evidence (97.18%) — not a runtime-pass count</p>
     <div class="gate frag" data-frag="1">
-      <svg class="ring" viewBox="0 0 200 200" role="img" aria-label="69 of 71 checks have evidence">
+      <svg class="ring" viewBox="0 0 200 200" role="img" aria-label="40 of 71 checks closed">
         <defs><linearGradient id="rg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff375f"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
         <circle class="ring-bg" cx="100" cy="100" r="82"/>
         <circle class="ring-fg" cx="100" cy="100" r="82"/>
-        <text class="ring-num" x="100" y="96">69</text>
-        <text class="ring-sub" x="100" y="126">of 71 checks</text>
+        <text class="ring-num" x="100" y="96">40</text>
+        <text class="ring-sub" x="100" y="126">closed of 71</text>
       </svg>
       <div class="gstats">
-        <div class="gstat"><b data-odo data-count="71">71</b><span>checks in the gate</span></div>
-        <div class="gstat"><b data-odo data-count="97.18" data-dec="2">97.18</b><span>% evidence coverage</span></div>
-        <div class="gstat warn"><b data-odo data-count="2">2</b><span>pending, need real hardware</span></div>
-        <div class="gstat"><b data-odo data-count="0">0</b><span>failed</span></div>
+        <div class="gstat good"><b data-odo data-count="40">40</b><span>closed — recorded passing result</span></div>
+        <div class="gstat mid"><b data-odo data-count="29">29</b><span>implemented, untested — runtime test pending</span></div>
+        <div class="gstat bad"><b data-odo data-count="2">2</b><span>pending hardware — A&#8209;08 install · C&#8209;11 battery</span></div>
+        <div class="gstat"><b data-odo data-count="97.18" data-dec="2">97.18</b><span>% have some recorded evidence (69 of 71)</span></div>
       </div>
     </div>
     <div class="heatwrap frag" data-frag="2">
-      <div class="heat" id="heat"><div class="hlab">every cell is one gate check — click a cell for its evidence · 69 evidenced · 2 pending (A-08 physical install, C-11 battery) · 0 failed</div></div>
+      <div class="heat" id="heat"><div class="hlab">every cell is one gate check — click a cell for its evidence · green closed 40 · amber implemented, untested 29 · red pending hardware 2 (A-08, C-11) · 69 of 71 have some recorded evidence (97.18%)</div></div>
     </div>
     <div class="bars frag" data-frag="3">
-      <div class="bar"><span class="bl">A. Build and installation</span><span class="bt"><i data-w="93"></i></span><span class="bv">13 / 14</span></div>
-      <div class="bar"><span class="bl">B. Security</span><span class="bt"><i data-w="100"></i></span><span class="bv">12 / 12</span></div>
-      <div class="bar pend"><span class="bl">C. Performance</span><span class="bt"><i data-w="92"></i></span><span class="bv">11 / 12</span></div>
-      <div class="bar"><span class="bl">D. Reliability</span><span class="bt"><i data-w="100"></i></span><span class="bv">12 / 12</span></div>
-      <div class="bar"><span class="bl">E. Updates and maintenance</span><span class="bt"><i data-w="100"></i></span><span class="bv">9 / 9</span></div>
-      <div class="bar"><span class="bl">F. User experience</span><span class="bt"><i data-w="100"></i></span><span class="bv">12 / 12</span></div>
+      <div class="bar"><span class="bl">A. Build and installation</span><span class="bt"><i class="cl" data-w="64.3"></i><i class="un" data-w="28.6"></i><i class="hw" data-w="7.1"></i></span><span class="bv">9 · 4 · 1</span></div>
+      <div class="bar"><span class="bl">B. Security</span><span class="bt"><i class="cl" data-w="41.7"></i><i class="un" data-w="58.3"></i></span><span class="bv">5 · 7 · 0</span></div>
+      <div class="bar"><span class="bl">C. Performance</span><span class="bt"><i class="cl" data-w="75"></i><i class="un" data-w="16.7"></i><i class="hw" data-w="8.3"></i></span><span class="bv">9 · 2 · 1</span></div>
+      <div class="bar"><span class="bl">D. Reliability</span><span class="bt"><i class="cl" data-w="33.3"></i><i class="un" data-w="66.7"></i></span><span class="bv">4 · 8 · 0</span></div>
+      <div class="bar"><span class="bl">E. Updates and maintenance</span><span class="bt"><i class="cl" data-w="55.6"></i><i class="un" data-w="44.4"></i></span><span class="bv">5 · 4 · 0</span></div>
+      <div class="bar"><span class="bl">F. User experience</span><span class="bt"><i class="cl" data-w="66.7"></i><i class="un" data-w="33.3"></i></span><span class="bv">8 · 4 · 0</span></div>
     </div>
-    <div class="chain frag" data-frag="3"><span><span class="tterm" data-def="a fingerprint of a file">sha256</span> <em>795b7ae8…</em></span><span>→</span><span><span class="tterm" data-def="a real test result tied to the ISO by its fingerprint">evidence</span> entry</span><span>→</span><span>gate report</span><span>→</span><span><em>69 evidenced · 2 pending · 0 failed</em></span></div>
+    <div class="chain frag" data-frag="3"><span><span class="tterm" data-def="a fingerprint of a file">sha256</span> <em>795b7ae8…</em></span><span>→</span><span><span class="tterm" data-def="a real test result tied to the ISO by its fingerprint">evidence</span> entry</span><span>→</span><span>gate report</span><span>→</span><span><em>40 closed · 29 untested · 2 hardware</em></span></div>
   </section>
 
   <!-- 12 · deep test findings -->
@@ -994,7 +1003,7 @@ body.help-open #help{display:grid}
     <h2 class="anim" style="--d:1">Remember this</h2>
     <ol class="take frag" data-frag="1">
       <li><span class="n">1</span><p><b>LuminaOS 1.1</b> is a complete Linux desktop on Debian 13, shipped as one 2.65 GB ISO.</p></li>
-      <li><span class="n">2</span><p><b>69 of 71</b> gate checks have evidence, <b>0 failed</b>; the 2 pending need real hardware.</p></li>
+      <li><span class="n">2</span><p><b>40 closed</b>, 29 implemented but untested, 2 pending hardware — 69 of 71 have some recorded evidence (97.18%), <b>0 failed</b>.</p></li>
       <li><span class="n">3</span><p>The deep test found <b>one functional bug</b> (Task Manager Processes page) — fixed on branch 1.1.1.</p></li>
       <li><span class="n">4</span><p>The 1.1 ISO does <b>not</b> include the 1.1.1 fixes yet; a new build and re-test is the next step.</p></li>
       <li><span class="n">5</span><p>Every number ties back to the ISO's <b>sha256</b> — evidence file → gate report.</p></li>
@@ -1677,15 +1686,16 @@ if (termEl) {
   /* ---------- list overlay: apps (A) + evidence register (E) ---------- */
   var listMode = "apps", listFilter = "all", listQuery = "";
   var SECNAME = { A: "Build and installation", B: "Security", C: "Performance", D: "Reliability", E: "Updates and maintenance", F: "User experience" };
+  var READINESS_LABEL = { closed: "closed", implemented_untested: "implemented, untested", pending_hardware: "pending hardware" };
   function openList(mode) {
     listMode = mode; listFilter = "all"; listQuery = "";
     var inp = document.getElementById("listsearch"); if (inp) inp.value = "";
     document.getElementById("listtitle").textContent = mode === "apps" ? "All 65 apps" : "Evidence register — 71 checks";
-    document.getElementById("listsub").textContent = mode === "apps" ? "deep test on the final ISO 795b7ae8 · installed 58/65 · live 53/65" : "release-gate.json · 69 evidenced · 2 pending · 0 failed";
+    document.getElementById("listsub").textContent = mode === "apps" ? "deep test on the final ISO 795b7ae8 · installed 58/65 · live 53/65" : "release-gate.json · 40 closed · 29 implemented, untested · 2 pending hardware";
     var f = document.getElementById("listfilters"); f.innerHTML = "";
     var filters = mode === "apps"
       ? [["all", "All 65"], ["lumina", "Built by LuminaOS"], ["debian", "From Debian"], ["inst", "Installed pass"], ["live", "Live pass"], ["fail", "Not passed"]]
-      : [["all", "All 71"], ["evidenced", "Evidenced 69"], ["pending", "Pending 2"]];
+      : [["all", "All 71"], ["closed", "Closed 40"], ["untested", "Untested 29"], ["hardware", "Hardware 2"]];
     filters.forEach(function (ft) {
       var b = document.createElement("button"); b.type = "button"; b.textContent = ft[1]; b.className = ft[0] === "all" ? "on" : "";
       b.addEventListener("click", function () { listFilter = ft[0]; Array.prototype.forEach.call(f.children, function (c) { c.classList.remove("on"); }); b.classList.add("on"); renderList(); });
@@ -1727,8 +1737,7 @@ if (termEl) {
     } else {
       var g = GATE.filter(function (c) {
         if (q && (c.id + " " + c.req + " " + c.ev).toLowerCase().indexOf(q) < 0) return false;
-        if (listFilter === "evidenced") return c.status === "evidenced";
-        if (listFilter === "pending") return c.status !== "evidenced";
+        if (listFilter !== "all") return c.readiness === listFilter;
         return true;
       });
       g.forEach(function (c) {
@@ -1736,8 +1745,8 @@ if (termEl) {
         r.innerHTML = '<span class="lname"></span><span class="lmut"></span><span></span>';
         r.children[0].textContent = c.id;
         r.children[1].textContent = c.req;
-        r.children[2].textContent = c.status === "evidenced" ? "evidenced" : "pending";
-        r.children[2].className = c.status === "evidenced" ? "lok" : "lbad";
+        r.children[2].textContent = READINESS_LABEL[c.readiness] || c.readiness;
+        r.children[2].className = c.readiness === "closed" ? "lok" : c.readiness === "implemented_untested" ? "lwarn" : "lhw";
         r.addEventListener("click", function () { openEv(c.id); });
         r.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openEv(c.id); } });
         rows.appendChild(r);
@@ -1759,10 +1768,10 @@ if (termEl) {
     document.getElementById("evid").textContent = "Check " + c.id + " · section " + c.sec;
     document.getElementById("evreq").textContent = c.req;
     var st = document.getElementById("evstat");
-    st.textContent = c.status === "evidenced" ? "Evidenced" : "Pending — needs real hardware";
-    st.className = "ev-status " + (c.status === "evidenced" ? "ok" : "pend");
+    st.textContent = c.readiness === "closed" ? "Closed — recorded passing result" : c.readiness === "implemented_untested" ? "Implemented, untested — runtime test pending" : "Pending hardware — needs real hardware";
+    st.className = "ev-status " + (c.readiness === "closed" ? "ok" : c.readiness === "implemented_untested" ? "mid" : "hw");
     document.getElementById("evev").textContent = c.ev || "No evidence text recorded.";
-    document.getElementById("evmeta").textContent = "Section " + c.sec + " — " + SECNAME[c.sec] + " · source: release/evidence/release-gate.json · build 795b7ae8";
+    document.getElementById("evmeta").textContent = "Section " + c.sec + " — " + SECNAME[c.sec] + " · readiness: " + (READINESS_LABEL[c.readiness] || c.readiness) + " · source: release/evidence/release-gate.json · build 795b7ae8";
     var card = document.querySelector(".ev-card"); if (card) card.focus();
   }
 
@@ -1865,9 +1874,11 @@ if (termEl) {
       cell.style.setProperty("--i", String(idx));
       cell.setAttribute("role", "button");
       cell.setAttribute("tabindex", "0");
-      cell.setAttribute("aria-label", "Check " + c.id + " — " + c.req + " — " + c.status);
-      cell.title = "Check " + c.id + " · " + c.req + " · " + c.status;
-      if (c.status !== "evidenced") cell.className = "pend";
+      var rl = READINESS_LABEL[c.readiness] || c.readiness;
+      cell.setAttribute("aria-label", "Check " + c.id + " — " + c.req + " — " + rl);
+      cell.title = "Check " + c.id + " · " + c.req + " · " + rl;
+      if (c.readiness === "implemented_untested") cell.className = "untested";
+      else if (c.readiness === "pending_hardware") cell.className = "hw";
       cell.addEventListener("click", function (e) { e.stopPropagation(); openEv(c.id); });
       cell.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); openEv(c.id); } });
       heat.insertBefore(cell, hlab);

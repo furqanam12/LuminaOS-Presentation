@@ -34,9 +34,9 @@
  {
   "time": "~35 s",
   "opening": "At a glance: 2.65 GB, 2,069 packages, 65 apps, two languages.",
-  "main": "65 apps is 23 built by LuminaOS plus 42 from Debian. There are 2,374 translation keys in each language. The release gate has 71 checks: 69 have evidence, 2 are pending, and 0 failed.",
+  "main": "65 apps is 23 built by LuminaOS plus 42 from Debian. There are 2,374 translation keys in each language. The release gate has 71 checks: 40 are closed, 29 are implemented but untested, and 2 need real hardware.",
   "tech": "The ISO was built on 25 December 2026 at 21:33 PKT from git revision 226bf53; sha256 795b7ae8…0993.",
-  "caveat": "69 of 71 is 97.18% evidence coverage — not the same as being 97% ready. The two pending checks need real hardware.",
+  "caveat": "69 of 71 have some recorded evidence (97.18%) — not a runtime-pass count and not the same as being 97% ready. The two pending-hardware checks need real hardware.",
   "transition": "Now let me show you the desktop itself."
  },
  {
@@ -257,10 +257,10 @@
  },
  {
   "time": "~60 s",
-  "opening": "The release gate has 71 checks. 69 have evidence tied to the ISO by its sha256, 2 are pending, and 0 failed.",
-  "main": "That is 97.18% evidence coverage. The two pending checks are A-08, installation on a physical PC, and C-11, battery behaviour on a laptop. Both need real hardware.",
-  "tech": "By section: A 13/14, B 12/12, C 11/12, D 12/12, E 9/9, F 12/12. Click any cell in the heatmap to see the check and its evidence.",
-  "caveat": "Evidence coverage is not the same as being 97% ready. It means 69 of 71 defined checks have a recorded result on this build.",
+  "opening": "The release gate has 71 checks. 40 are closed with a recorded passing result, 29 are implemented but still waiting on a runtime test, and 2 need physical hardware.",
+  "main": "69 of 71 checks have some recorded evidence — 97.18% — but that is not a runtime-pass count. The 2 pending-hardware checks are A-08, installation on a physical PC, and C-11, battery behaviour on a laptop. Both need real hardware.",
+  "tech": "By section — closed / implemented, untested / pending hardware: A 9/4/1, B 5/7/0, C 9/2/1, D 4/8/0, E 5/4/0, F 8/4/0. Click any cell in the heatmap to see the check, its readiness and its evidence.",
+  "caveat": "Evidence coverage is not the same as being 97% ready. 40 checks have a recorded passing result; 29 pass from the source tree but have not been run on the final ISO; 2 need real hardware.",
   "transition": "The gate is not the whole story. The deep test found things too."
  },
  {
@@ -306,7 +306,7 @@
  {
   "time": "~40 s",
   "opening": "Six things to remember about LuminaOS 1.1.",
-  "main": "A complete Linux desktop on Debian 13 in one 2.65 GB ISO. Its own shell, backend and 23 built-in apps — 65 entries in the menu. English and Urdu, 2,374 keys each. Store and updates tested on the final ISO. Documented performance: 1.01% idle CPU, 1.55 → 0.77 s shell startup, 2 h endurance. And 69 of 71 gate checks with evidence, 0 failed, with the 2 pending and the 1.1.1 fixes clearly listed as open.",
+  "main": "A complete Linux desktop on Debian 13 in one 2.65 GB ISO. Its own shell, backend and 23 built-in apps — 65 entries in the menu. English and Urdu, 2,374 keys each. Store and updates tested on the final ISO. Documented performance: 1.01% idle CPU, 1.55 → 0.77 s shell startup, 2 h endurance. And 40 gate checks closed, 29 implemented but untested, 2 pending hardware — 69 of 71 have some recorded evidence (97.18%), 0 failed — with the open items and the 1.1.1 fixes clearly listed.",
   "tech": "Press U for Urdu subtitles, K for the fact sheet, D for the drill-down appendix, Q for the quiz, A for the app explorer.",
   "caveat": "The goal is not to look finished. It is to be honest about what is proven and what is next.",
   "transition": "One last thought."
@@ -315,7 +315,7 @@
   "time": "~30 s",
   "opening": "LuminaOS: a desktop built around familiarity, language and control.",
   "main": "Built on Debian. Developed with purpose. Tested with evidence. The current release is the 1.1 ISO — 2.65 GB, sha256 795b7ae8… — and the 1.1.1 fixes sit on a branch, not in the ISO yet.",
-  "tech": "69 of 71 gate checks have evidence; 2 pending need real hardware; 0 failed.",
+  "tech": "40 gate checks closed; 29 implemented, untested; 2 pending hardware; 69 of 71 have some recorded evidence (97.18%); 0 failed.",
   "caveat": "The next step is a new build from branch 1.1.1, a regression re-test, and hardware validation.",
   "transition": "Thank you — questions welcome."
  }

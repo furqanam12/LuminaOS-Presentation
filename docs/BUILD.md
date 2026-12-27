@@ -62,7 +62,7 @@ node gen-data.mjs
 | `gate.json` | the 71 release-gate checks (from `release-gate.json`) |
 | `apps.json` | the 65 apps with installed / live results |
 
-It also validates consistency and exits non-zero on a mismatch: 23 + 42 = 65 apps, 69 + 2 + 0 = 71 checks, the six section sums, 97.18% coverage and 50.3% faster shell startup.
+It also validates consistency and exits non-zero on a mismatch: 23 + 42 = 65 apps, 40 + 29 + 2 = 71 readiness, 69 + 2 + 0 = 71 evidenced/pending/failed, the six section sums, 97.18% evidenced and 50.3% faster shell startup.
 
 `data/*.json` are committed, so `build.mjs` runs without the evidence tree. Only `gen-data.mjs` needs `LUMINAOS_EVIDENCE`.
 

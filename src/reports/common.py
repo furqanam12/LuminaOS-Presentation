@@ -82,6 +82,17 @@ def status_badge(status):
     return badge("Failed", "b-fail")
 
 
+READINESS_LABEL = {"closed": "Closed", "implemented_untested": "Implemented, untested", "pending_hardware": "Pending hardware"}
+
+
+def readiness_badge(readiness):
+    if readiness == "closed":
+        return badge("Closed", "b-ok")
+    if readiness == "implemented_untested":
+        return badge("Implemented, untested", "b-pend")
+    return badge("Pending hardware", "b-hw")
+
+
 def level_badge(level):
     if level == "runtime":
         return badge("Runtime", "b-rt")
@@ -173,6 +184,7 @@ table.kv4 tbody tr:nth-child(even) td { background: transparent; }
 .b-src { background: #eceef3; color: #4b5161; }
 .b-rt { background: #e5effa; color: #1a568f; }
 .b-branch { background: #edeafb; color: #4b38b8; }
+.b-hw { background: #fdebed; color: #ad1f40; }
 .b-iso { background: #fdebed; color: #ad1f40; }
 .b-neutral { background: #eceef3; color: #4b5161; }
 
@@ -353,6 +365,22 @@ source_ids = [c["id"] for c in gate_checks if c["evidenceLevel"] == "source"]
 none_ids = [c["id"] for c in gate_checks if c["evidenceLevel"] == "none"]
 runtime_pending_ids = [c["id"] for c in gate_checks if c.get("runtimePending")]
 source_only_ids = [c["id"] for c in gate_checks if c.get("runtimePending") and c["status"] == "evidenced"]
+READINESS = {
+    "closed": ["A-01","A-04","A-05","A-06","A-07","A-09","A-10","A-13","A-14","B-01","B-03","B-09","B-11","B-12","C-01","C-02","C-03","C-05","C-06","C-07","C-08","C-10","C-12","D-07","D-08","D-09","D-12","E-02","E-03","E-05","E-06","E-07","F-02","F-04","F-05","F-08","F-09","F-10","F-11","F-12"],
+    "implemented_untested": ["A-02","A-03","A-11","A-12","B-02","B-04","B-05","B-06","B-07","B-08","B-10","C-04","C-09","D-01","D-02","D-03","D-04","D-05","D-06","D-10","D-11","E-01","E-04","E-08","E-09","F-01","F-03","F-06","F-07"],
+    "pending_hardware": ["A-08","C-11"],
+}
+READINESS_BY_ID = {cid: r for r, ids in READINESS.items() for cid in ids}
+
+
+def readiness_of(c):
+    return c.get("readiness") or READINESS_BY_ID.get(c["id"], "closed" if c["status"] == "evidenced" else "pending_hardware")
+
+
+closed_ids = [c["id"] for c in gate_checks if readiness_of(c) == "closed"]
+untested_ids = [c["id"] for c in gate_checks if readiness_of(c) == "implemented_untested"]
+hardware_ids = [c["id"] for c in gate_checks if readiness_of(c) == "pending_hardware"]
+N_CLOSED, N_UNTESTED, N_HARDWARE = len(closed_ids), len(untested_ids), len(hardware_ids)
 
 app_inst_pass = sum(1 for a in apps if a["inst"] == "PASS")
 app_live_pass = sum(1 for a in apps if a["live"] == "PASS")

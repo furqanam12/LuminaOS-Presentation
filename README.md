@@ -9,7 +9,7 @@ An interactive, self-contained briefing deck for **LuminaOS 1.1** — a complete
 [![Deck](https://img.shields.io/badge/deck-15%20slides-FF375F?style=flat-square)](presentation/luminaos-1.1-briefing.html)
 [![Master deck](https://img.shields.io/badge/master%20deck-40%20slides-A78BFA?style=flat-square)](presentation/luminaos-1.1-master-40.html)
 [![Formats](https://img.shields.io/badge/formats-HTML%20%C2%B7%20PPTX%20%C2%B7%20PDF-22D3EE?style=flat-square)](#whats-inside)
-[![Release gate](https://img.shields.io/badge/gate-69%2F71%20evidenced%20%C2%B7%2097.18%25-34D399?style=flat-square)](presentation/evidence-pack/release-gate.csv)
+[![Release gate](https://img.shields.io/badge/gate-40%20closed%20%C2%B7%2029%20untested%20%C2%B7%202%20hardware-34D399?style=flat-square)](presentation/evidence-pack/release-gate.csv)
 [![License](https://img.shields.io/badge/license-all%20rights%20reserved-6E6E80?style=flat-square)](LICENSE)
 
 </div>
@@ -29,7 +29,7 @@ An interactive, self-contained briefing deck for **LuminaOS 1.1** — a complete
 | [`luminaos-1.1-reading.html`](presentation/luminaos-1.1-reading.html) | **Reading edition** — vertical, mobile-friendly, table of contents, light/dark toggle. |
 | [`luminaos-1.1-master-40.html`](presentation/luminaos-1.1-master-40.html) | **Master deck** — the full 40-slide story: vision → product → engineering → validation → next step. |
 | [`reports/`](presentation/reports) | Technical report (14 pages), executive summary (1 page), speaker notes (5 pages), known issues (3 pages). |
-| [`evidence-pack/`](presentation/evidence-pack) | The raw evidence behind every number: 54 evidence records, 241 endurance samples, 200 benchmark rows, the 65-app inventory, the 71-check release gate, known issues and a SHA-256 manifest. |
+| [`evidence-pack/`](presentation/evidence-pack) | The raw evidence behind every number: 57 evidence records, 241 endurance samples, 200 benchmark rows, the 65-app inventory, the 71-check release gate, known issues and a SHA-256 manifest. |
 
 ## The deck at a glance
 
@@ -45,7 +45,7 @@ An interactive, self-contained briefing deck for **LuminaOS 1.1** — a complete
 | 8 | Security, privacy, accessibility and language | Desktop |
 | 9 | Performance and reliability | Proof |
 | 10 | How it was tested | Proof |
-| 11 | 69 of 71 checks have evidence | Proof |
+| 11 | 40 closed · 29 implemented, untested · 2 pending hardware | Proof |
 | 12 | What the deep test found | Proof |
 | 13 | What is still open | Open |
 | 14 | How to use it | Use |
@@ -157,7 +157,7 @@ The committed files in `presentation/` are byte-identical to what these commands
 
 Every number in the deck ties back to the release evidence of the 1.1 ISO (`LuminaOS-1.1-amd64.iso`, 2.65 GB, SHA-256 `795b7ae8…0993`, git revision `226bf53`, built 25 Dec 2026 21:33 PKT, 2,069 packages).
 
-- **Release gate** — 71 checks across six sections: 69 evidenced, 2 pending (A-08 physical install, C-11 battery behaviour), 0 failed → **97.18% evidence coverage**. The gate verdict is **NOT READY FOR STABLE** because two checks are still pending.
+- **Release gate** — 71 checks across six sections: **40 closed**, **29 implemented but untested**, **2 pending hardware** (A-08 physical install, C-11 battery behaviour), 0 failed. 69 of 71 have some recorded evidence (97.18%) — that is not a runtime-pass count. The gate verdict is **NOT READY FOR STABLE** because 29 checks still need a runtime test and two need real hardware.
 - **Deep test** — all 65 apps (23 built-in + 42 Debian): 58 installed cleanly, 53 passed the live launch test, 28 settings pages exercised. One functional defect found (Task Manager's Processes page), fixed on branch `1.1.1`.
 - **Performance** — idle CPU median 1.01% (p95 8.12%), app launch 20–152 ms to process and 992–4617 ms to window, shell startup 1.55 s → 0.77 s (50.3% faster, from the LUMI-47 benchmark report).
 - **Reliability** — 2-hour endurance run, 241 samples every 30 s: memory flat, no sustained upward trend.
@@ -169,7 +169,7 @@ The full breakdown, with the source file for each figure, is in [`docs/EVIDENCE.
 ## Scope and honest notes
 
 - **This is the 1.1 ISO briefing.** Fixes made after the build live on branch `1.1.1` and are **not** inside the 1.1 ISO. Shipping them needs a new build (~2 h) and a re-test (~2.5 h).
-- **The gate verdict is NOT READY FOR STABLE.** 69 of 71 checks have evidence and none failed, but two checks need real hardware (physical install, battery). Evidence coverage is not the same as being 97% ready.
+- **The gate verdict is NOT READY FOR STABLE.** 40 checks are closed, 29 are implemented but untested, and 2 are pending hardware (physical install, battery); none failed. 69 of 71 have some recorded evidence (97.18%), but that is not a runtime-pass count and not the same as being 97% ready.
 - **Validation is VM-based.** BIOS and UEFI boot paths are tested in VirtualBox; physical hardware validation is pending.
 - **Shell startup** (1.55 → 0.77 s) comes from the LUMI-47 benchmark report, not from `release/evidence`; this is noted in the deck's appendix.
 - **Slide 14 is the owner view.** It shows where the ISO lives on the project owner's machine and the VM account name. The slide is labelled "Using it · owner view" and its speaker notes say a public edition would omit those details.

@@ -63,6 +63,7 @@ table.kv4 tbody tr:nth-child(even) td { background: transparent; }
 .b-src { background: #eceef3; color: #4b5161; }
 .b-rt { background: #e5effa; color: #1a568f; }
 .b-branch { background: #edeafb; color: #4b38b8; }
+.b-hw { background: #fdebed; color: #ad1f40; }
 .b-iso { background: #fdebed; color: #ad1f40; }
 .b-neutral { background: #eceef3; color: #4b5161; }
 
@@ -216,8 +217,8 @@ ul.plain li { margin: 0 0 1mm; }
 .kpis.tight .kpi { padding: 1.8mm 2.4mm 1.7mm; }
 .kpis.tight .kpi .v { font-size: 16pt; }
 .kpis.tight .kpi .l { font-size: 7.2pt; margin-top: 0.7mm; }
-table.gate { font-size: 6.7pt; line-height: 1.22; margin-bottom: 1.6mm; }
-table.gate td { padding: 0.42mm 1.1mm; }
+table.gate { font-size: 6.5pt; line-height: 1.18; margin-bottom: 1.6mm; }
+table.gate td { padding: 0.3mm 1.1mm; }
 table.gate th { padding: 0.75mm 1.1mm; font-size: 5.9pt; }
 table.gate .badge { font-size: 5.6pt; padding: 0.15mm 0.9mm; }
 table.tight-t td { padding: 0.55mm 1.2mm; }
@@ -247,7 +248,7 @@ table.tight-t th { padding: 0.85mm 1.2mm; }
       <div><div class="k">Built</div><div class="v">25 Dec 2026, 21:33 PKT · git revision <span class="mono">226bf53</span></div></div>
       <div><div class="k">Contents</div><div class="v">2,069 packages · 65 apps (23 built-in + 42 Debian) · 2,374 keys each (English, Urdu)</div></div>
       <div style="grid-column: 1 / -1"><div class="k">SHA-256</div><div class="v mono">795b7ae8a3d0d2522d0d298500c66be047e2dddc68dc1acc414f4c3bf8160993</div></div>
-      <div><div class="k">Release gate</div><div class="v">71 checks — 69 evidenced · 2 pending · 0 failed (97.18%)</div></div>
+      <div><div class="k">Release gate</div><div class="v">71 checks — 40 closed · 29 implemented, untested · 2 pending hardware · 69/71 evidenced (97.18%)</div></div>
       <div><div class="k">Post-ISO branch</div><div class="v">1.1.1 — 8 commits, head <span class="mono">4fd59e6</span> (not in the 1.1 ISO)</div></div>
     </div>
     <div class="foot"><span>Prepared for the LuminaOS project · Evidence: release/evidence · Gate report 2026-12-26</span><span class="chip red">VM-validated · NOT READY FOR STABLE</span></div>
@@ -266,7 +267,7 @@ table.tight-t th { padding: 0.85mm 1.2mm; }
 <tr><td class="k">Size</td><td>2,653,388,800 bytes (2.65 GB)</td><td class="k">Built</td><td>25 Dec 2026, 21:33 PKT (2026-12-25T21:33:18+05:00)</td></tr>
 <tr><td class="k">Git revision</td><td><span class="mono">226bf53</span> (manifest <span class="mono">226bf531f3c5…</span>)</td><td class="k">Packages</td><td>2,069 (Debian 13 base + LuminaOS)</td></tr>
 <tr><td class="k">Apps</td><td>65 (23 built-in + 42 Debian)</td><td class="k">Translation keys</td><td>2,374 each — English and Urdu</td></tr>
-<tr><td class="k">Release gate</td><td>71 checks — 69 evidenced, 2 pending, 0 failed (97.18%)</td><td class="k">Gate verdict</td><td>NOT READY FOR STABLE (pending checks)</td></tr>
+<tr><td class="k">Release gate</td><td>71 checks — 40 closed, 29 implemented, untested, 2 pending hardware (69 of 71 have some recorded evidence, 97.18%)</td><td class="k">Gate verdict</td><td>NOT READY FOR STABLE (29 untested, 2 pending hardware)</td></tr>
 <tr><td class="k">Branch 1.1.1</td><td>8 commits, head <span class="mono">4fd59e6</span> — not in the 1.1 ISO</td><td class="k">Master / docs</td><td><span class="mono">09c92d1</span> / <span class="mono">edaf574</span> lists all 8 fixes</td></tr>
 <tr><td class="k">Next</td><td>Rebuild ~2 h + re-test ~2.5 h ships 1.1.1</td><td class="k">Evidence</td><td>release/evidence — 206 files, tied to the ISO sha256</td></tr>
 </tbody></table>
@@ -278,7 +279,7 @@ table.tight-t th { padding: 0.85mm 1.2mm; }
 <li><span class="n">05</span><span class="t"><b>Testing methodology</b> <span class="small">— VM configuration, probes, sample counts and evidence rules</span></span><span class="p">6</span></li>
 <li><span class="n">06</span><span class="t"><b>Performance results</b> <span class="small">— Idle CPU, launch times, shell startup, memory, frames, endurance</span></span><span class="p">7</span></li>
 <li><span class="n">07</span><span class="t"><b>Reliability</b> <span class="small">— Low memory, sleep and resume, network disconnection</span></span><span class="p">9</span></li>
-<li><span class="n">08</span><span class="t"><b>Release gate</b> <span class="small">— All 71 checks with status, evidence level and summary</span></span><span class="p">10</span></li>
+<li><span class="n">08</span><span class="t"><b>Release gate</b> <span class="small">— All 71 checks with readiness, evidence level and summary</span></span><span class="p">10</span></li>
 <li><span class="n">09</span><span class="t"><b>Deep test</b> <span class="small">— 65-app summary and the installed / live not-opened lists</span></span><span class="p">12</span></li>
 <li><span class="n">10</span><span class="t"><b>1.1.1 fixes</b> <span class="small">— The 8 commits on branch 1.1.1 and the 6 findings they address</span></span><span class="p">13</span></li>
 <li><span class="n">11</span><span class="t"><b>What remains unverified</b> <span class="small">— Pending checks, untested hardware and honest limits</span></span><span class="p">13</span></li>
@@ -561,7 +562,7 @@ table.tight-t th { padding: 0.85mm 1.2mm; }
 </tbody></table>
 <div class="cols2 g3">
   <div class="callout good"><span class="t">Evidence rules</span>An entry counts only when status = evidenced, evidence is non-empty, the artifact exists, recorded is an ISO-8601 timestamp, and iso_sha256 matches a found ISO. Runtime checks are never inferred from source code. Pending means the evidence does not exist yet — it is not a failure.</div>
-  <div class="callout warn"><span class="t">What the gate counts</span><b>28</b> checks are runtime-evidenced, <b>41</b> are source-evidenced (29 of them still runtimePending), and <b>2</b> are pending with no evidence level. The gate reports 31 runtimePending in total and the verdict NOT READY FOR STABLE.</div>
+  <div class="callout warn"><span class="t">What the gate counts</span><b>40</b> checks are closed (a recorded passing result exists), <b>29</b> are implemented but untested (runtime test pending), and <b>2</b> are pending hardware. 69 of 71 have some recorded evidence (97.18%) — not a runtime-pass count. Evidence levels: 28 runtime, 41 source, 2 none; 31 checks runtimePending. Verdict NOT READY FOR STABLE.</div>
 </div>
 </div>
 
@@ -986,575 +987,577 @@ table.tight-t th { padding: 0.85mm 1.2mm; }
 
 <div class="section">
 <h2 class="sec"><span class="num">08</span>Release gate</h2>
-<p class="lede">71 checks — 69 evidenced, 2 pending, 0 failed. That is 97.18% evidence coverage, tied to ISO 795b7ae8 by its SHA-256. The gate verdict is <b>NOT READY FOR STABLE</b> because two checks still have no evidence.</p>
+<p class="lede">71 checks — <b>40 closed</b>, <b>29 implemented but untested</b>, <b>2 pending hardware</b>, 0 failed. 69 of 71 have some recorded evidence (97.18%), tied to ISO 795b7ae8 by its SHA-256 — that is not a runtime-pass count. The gate verdict is <b>NOT READY FOR STABLE</b> because 29 checks still need a runtime test and 2 need real hardware.</p>
 <div class="kpis tight">
-  <div class="kpi"><div class="v">71</div><div class="l">checks in the release gate across six sections</div></div>
-  <div class="kpi"><div class="v">69 <small>/ 71</small></div><div class="l">evidenced — 97.18% coverage · 0 failed</div></div>
-  <div class="kpi"><div class="v">2</div><div class="l">pending — A-08 physical install, C-11 battery · both need real hardware</div></div>
+  <div class="kpi"><div class="v">40 <small>/ 71</small></div><div class="l">closed — a recorded passing result exists</div></div>
+  <div class="kpi"><div class="v">29 <small>/ 71</small></div><div class="l">implemented, untested — runtime test pending</div></div>
+  <div class="kpi"><div class="v">2 <small>/ 71</small></div><div class="l">pending hardware — A-08 physical install, C-11 battery</div></div>
 </div>
 <div class="cols2 g3">
   <div><table class="compact">
-<colgroup><col style="width:68mm"><col style="width:28mm"><col style="width:26mm"><col style="width:24mm"><col style="width:36mm"></colgroup>
+<colgroup><col style="width:52mm"><col style="width:18mm"><col style="width:26mm"><col style="width:22mm"><col style="width:24mm"></colgroup>
 <thead><tr>
 <th class="">Section</th>
+<th class="r">Closed</th>
+<th class="r">Impl., untested</th>
+<th class="r">Pending hw</th>
 <th class="r">Evidenced</th>
-<th class="r">Pending</th>
-<th class="r">Failed</th>
-<th class="r">Runtime pending</th>
 </tr></thead><tbody>
 <tr>
 <td class=""><b>A. Build and installation</b></td>
-<td class="r">13 / 14</td>
+<td class="r">9</td>
+<td class="r">4</td>
 <td class="r">1</td>
-<td class="r">0</td>
-<td class="r">5</td>
+<td class="r">13 / 14</td>
 </tr>
 <tr>
 <td class=""><b>B. Security</b></td>
-<td class="r">12 / 12</td>
-<td class="r">0</td>
-<td class="r">0</td>
+<td class="r">5</td>
 <td class="r">7</td>
+<td class="r">0</td>
+<td class="r">12 / 12</td>
 </tr>
 <tr>
 <td class=""><b>C. Performance</b></td>
-<td class="r">11 / 12</td>
+<td class="r">9</td>
+<td class="r">2</td>
 <td class="r">1</td>
-<td class="r">0</td>
-<td class="r">3</td>
+<td class="r">11 / 12</td>
 </tr>
 <tr>
 <td class=""><b>D. Reliability</b></td>
-<td class="r">12 / 12</td>
-<td class="r">0</td>
-<td class="r">0</td>
+<td class="r">4</td>
 <td class="r">8</td>
+<td class="r">0</td>
+<td class="r">12 / 12</td>
 </tr>
 <tr>
 <td class=""><b>E. Updates and maintenance</b></td>
-<td class="r">9 / 9</td>
-<td class="r">0</td>
-<td class="r">0</td>
+<td class="r">5</td>
 <td class="r">4</td>
+<td class="r">0</td>
+<td class="r">9 / 9</td>
 </tr>
 <tr>
 <td class=""><b>F. User experience</b></td>
-<td class="r">12 / 12</td>
-<td class="r">0</td>
-<td class="r">0</td>
+<td class="r">8</td>
 <td class="r">4</td>
+<td class="r">0</td>
+<td class="r">12 / 12</td>
 </tr>
-</tbody></table></div>
+</tbody></table>
+    <p class="small" style="margin:0">Impl., untested = implemented, untested (runtime test pending); Pending hw = pending hardware. Evidenced = some recorded evidence exists (source-level or runtime).</p>
+  </div>
   <div>
-    <div class="callout warn" style="margin-top:0"><span class="t">The 2 pending checks</span><b>A-08 Physical installation verified</b> — requires physical hardware test.<br><b>C-11 Battery behavior tested</b> — pending physical laptop test.</div>
-    <div class="callout info"><span class="t">How the evidence is counted</span>Gate report generated 2026-12-26T10:31:44+0500. gate-evidence.json: 30 entries, 28 valid, 0 problems, 2 ignored. Evidence records: 1 valid (iso-build-2026-12-25), 0 problems. Evidence levels: 28 runtime, 41 source, 2 none; 31 checks runtimePending.</div>
+    <div class="callout warn" style="margin-top:0"><span class="t">The 2 pending-hardware checks</span><b>A-08 Physical installation verified</b> — requires physical hardware test.<br><b>C-11 Battery behavior tested</b> — pending physical laptop test.</div>
+    <div class="callout info"><span class="t">How the evidence is counted</span>Gate report generated 2026-12-26T10:31:44+0500. gate-evidence.json: 30 entries, 28 valid, 0 problems, 2 ignored. Evidence records: 1 valid (iso-build-2026-12-25), 0 problems. Readiness: 40 closed, 29 implemented but untested, 2 pending hardware. Evidence levels: 28 runtime, 41 source, 2 none; 31 checks runtimePending.</div>
   </div>
 </div>
-<p class="small" style="margin-bottom:1.4mm">Evidence coverage is not the same as being 97% ready: it means 69 of 71 defined checks have a recorded result on this build. <b>Runtime</b> = exercised on the final ISO; <b>Source</b> = verified from the repository tree, with runtime confirmation still pending for 29 of them; <b>None</b> = pending.</p>
+<p class="small" style="margin-bottom:1.4mm">Evidence coverage is not the same as being 97% ready: 69 of 71 have some recorded evidence (97.18%), but only 40 checks are closed. <b>Closed</b> = a recorded passing result exists (runtime pass, or a source-only check whose requirement is fully satisfied); <b>Implemented, untested</b> = code/spec exists and the source condition holds, but the runtime test is still pending; <b>Pending hardware</b> = requires physical hardware. <b>Runtime</b> = exercised on the final ISO; <b>Source</b> = verified from the repository tree; <b>None</b> = pending.</p>
 <h3 style="margin-top:1.6mm">All 71 checks</h3>
 <table class="compact gate">
-<colgroup><col style="width:8mm"><col style="width:41mm"><col style="width:14mm"><col style="width:12mm"><col style="width:107mm"></colgroup>
+<colgroup><col style="width:8mm"><col style="width:36mm"><col style="width:27mm"><col style="width:11mm"><col style="width:100mm"></colgroup>
 <thead><tr>
 <th class="">ID</th>
 <th class="">Requirement</th>
-<th class="">Status</th>
+<th class="">Readiness</th>
 <th class="">Level</th>
 <th class="">Evidence summary</th>
 </tr></thead><tbody>
 <tr>
 <td class=""><b class="mono">A-01</b></td>
 <td class="">Clean build succeeds</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">ISO rebuilt from patched 8916ec5 rootfs (git 226bf53); mksquashfs + grub-mkrescue rc=0; sha256sum -c OK</td>
 </tr>
 <tr>
 <td class=""><b class="mono">A-02</b></td>
 <td class="">Build manifest recorded</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">tools/build-manifest.py wired into build.sh; no completed build manifest yet</td>
 </tr>
 <tr>
 <td class=""><b class="mono">A-03</b></td>
 <td class="">Release artifacts authenticated</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">Signing/verification tooling present; no signed ISO built yet</td>
 </tr>
 <tr>
 <td class=""><b class="mono">A-04</b></td>
 <td class="">BIOS boot verified</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">VirtualBox BIOS, DVD-only, 2048 MB / 2 vCPU: GRUB → live desktop; validate-guest 38/38; desktop at 140 s</td>
 </tr>
 <tr>
 <td class=""><b class="mono">A-05</b></td>
 <td class="">UEFI boot verified</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">VirtualBox EFI, DVD-only, 2048 MB / 2 vCPU: EFI GRUB → live desktop; validate-guest 38/38; desktop at 130 s</td>
 </tr>
 <tr>
 <td class=""><b class="mono">A-06</b></td>
 <td class="">Live desktop functional</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">Live session (BIOS + UEFI): validate-guest 38/38; Calculator opened via API; 65-app catalogue</td>
 </tr>
 <tr>
 <td class=""><b class="mono">A-07</b></td>
 <td class="">Installation to disposable disk verified</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">Calamares to blank 20 GB VDI (ext4, MSDOS, /dev/sda): 37/37 jobs, completion succeeded</td>
 </tr>
 <tr>
 <td class=""><b class="mono">A-08</b></td>
 <td class="">Physical installation verified</td>
-<td class=""><span class="badge b-pend">Pending</span></td>
+<td class=""><span class="badge b-hw">Pending hardware</span></td>
 <td class=""><span class="badge b-src">None</span></td>
 <td class="">Requires physical hardware test</td>
 </tr>
 <tr>
 <td class=""><b class="mono">A-09</b></td>
 <td class="">Offline installation verified</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">Install with NIC removed (only lo, no route): Calamares 37/37 jobs offline; installed system booted</td>
 </tr>
 <tr>
 <td class=""><b class="mono">A-10</b></td>
 <td class="">Post-installation boot verified</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">As-installed GRUB booted from disk with ISO detached: greeter at 44 s, desktop at 1024×768</td>
 </tr>
 <tr>
 <td class=""><b class="mono">A-11</b></td>
 <td class="">Live-session defaults absent from installed system</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">Cleanup specification + Calamares shellprocess implemented; runtime check pending</td>
 </tr>
 <tr>
 <td class=""><b class="mono">A-12</b></td>
 <td class="">Correct personal account created</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">Calamares users.conf sets doAutologin: false; runtime install pending</td>
 </tr>
 <tr>
 <td class=""><b class="mono">A-13</b></td>
 <td class="">Installation media removal verified</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">ISO ejected (SATA-1-0=emptydrive); VM booted from disk to greeter and furqan desktop</td>
 </tr>
 <tr>
 <td class=""><b class="mono">A-14</b></td>
 <td class="">Unsupported installation scenarios documented</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">KNOWN-ISSUES.md</td>
 </tr>
 <tr>
 <td class=""><b class="mono">B-01</b></td>
 <td class="">Authorization model documented</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">docs/security/SECURITY-ARCHITECTURE.md</td>
 </tr>
 <tr>
 <td class=""><b class="mono">B-02</b></td>
 <td class="">Sensitive system operations appropriately authorized</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">polkit auth_admin + manage-units removed; runtime verification pending</td>
 </tr>
 <tr>
 <td class=""><b class="mono">B-03</b></td>
 <td class="">Privileged Store operations reviewed</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">lumina-pkg argument validation + core package protection</td>
 </tr>
 <tr>
 <td class=""><b class="mono">B-04</b></td>
 <td class="">Session isolation reviewed</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">Per-session port/token isolation documented; two-session runtime test pending</td>
 </tr>
 <tr>
 <td class=""><b class="mono">B-05</b></td>
 <td class="">WebKit security configuration verified</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">CSP + Referrer-Policy on HTML; runtime WebKit audit pending</td>
 </tr>
 <tr>
 <td class=""><b class="mono">B-06</b></td>
 <td class="">Login protection verified</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">LightDM greeter configured; runtime PAM test pending</td>
 </tr>
 <tr>
 <td class=""><b class="mono">B-07</b></td>
 <td class="">Screen locking verified</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">light-locker/LightDM lock implemented; crash/VT-switch test pending</td>
 </tr>
 <tr>
 <td class=""><b class="mono">B-08</b></td>
 <td class="">Installed credentials protected</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">Keyring or 0600 file, token 0600; runtime permission audit pending</td>
 </tr>
 <tr>
 <td class=""><b class="mono">B-09</b></td>
 <td class="">Software sources documented</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">Security Centre checks APT sources for insecure options</td>
 </tr>
 <tr>
 <td class=""><b class="mono">B-10</b></td>
 <td class="">Security update delivery established</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">Daily timer enabled in build; delivery test pending</td>
 </tr>
 <tr>
 <td class=""><b class="mono">B-11</b></td>
 <td class="">Security reporting process established</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">docs/security/INCIDENT-RESPONSE.md</td>
 </tr>
 <tr>
 <td class=""><b class="mono">B-12</b></td>
 <td class="">Private information excluded from routine diagnostics</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">Diagnostics omit audit/shell logs by default</td>
 </tr>
 <tr>
 <td class=""><b class="mono">C-01</b></td>
 <td class="">1.0 baseline recorded</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">1.0 baseline on published 1.0 ISO (16a8802f…) in VirtualBox live VM, 2048 MB / 2 vCPU</td>
 </tr>
 <tr>
 <td class=""><b class="mono">C-02</b></td>
 <td class="">1.1 Balanced benchmark recorded</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">LuminaBench 1.1-balanced on installed 1.1: IdleBench 0.0% median / 7.1% p95; MemoryBench 72.7%</td>
 </tr>
 <tr>
 <td class=""><b class="mono">C-03</b></td>
 <td class="">1.1 Low-power benchmark recorded</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">LuminaBench 1.1-low-power: IdleBench 1.0% median / 5.2% p95; MemoryBench 72.2%</td>
 </tr>
 <tr>
 <td class=""><b class="mono">C-04</b></td>
 <td class="">Independent measurement corroborates results</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">LuminaBench reads /proc independently; no measured report yet</td>
 </tr>
 <tr>
 <td class=""><b class="mono">C-05</b></td>
 <td class="">Idle CPU documented</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">60 s /proc/stat probe: balanced 1.01% median / 1.77% mean / 8.12% p95; low-power 0.98% / 1.24% / 4.12%</td>
 </tr>
 <tr>
 <td class=""><b class="mono">C-06</b></td>
 <td class="">Memory documented</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">60 s probe: 72.8% used (1,436.5 MiB of 1,973.6 MiB, 537.2 MiB free); PSS 1,136.7 MiB / 23 procs</td>
 </tr>
 <tr>
 <td class=""><b class="mono">C-07</b></td>
 <td class="">Application launch times measured</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">8 built-in apps via POST /api/app/open: process 20–152 ms; window 0.99–4.62 s cold; API 4.3–68.1 ms</td>
 </tr>
 <tr>
 <td class=""><b class="mono">C-08</b></td>
 <td class="">Frame consistency measured</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">XDamage probe, 6 animations: shell combined 17.6–35.5 fps balanced; overlay burst 21.6–30.1 fps</td>
 </tr>
 <tr>
 <td class=""><b class="mono">C-09</b></td>
 <td class="">Wallpaper memory evaluated</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">Arithmetic estimates in LuminaBench; actual pipeline profiling pending</td>
 </tr>
 <tr>
 <td class=""><b class="mono">C-10</b></td>
 <td class="">Long-duration memory behavior evaluated</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">2 h endurance, 241 samples: quiet window 914.2 → 983.2 MiB (905.7–987.2, median 951.3), no climb</td>
 </tr>
 <tr>
 <td class=""><b class="mono">C-11</b></td>
 <td class="">Battery behavior tested</td>
-<td class=""><span class="badge b-pend">Pending</span></td>
+<td class=""><span class="badge b-hw">Pending hardware</span></td>
 <td class=""><span class="badge b-src">None</span></td>
 <td class="">Pending physical laptop test</td>
 </tr>
 <tr>
 <td class=""><b class="mono">C-12</b></td>
 <td class="">Performance claims supported by evidence</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">Compatibility matrix uses Pending rather than fabricated results</td>
 </tr>
 <tr>
 <td class=""><b class="mono">D-01</b></td>
 <td class="">Application failure handling verified</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">Five-state design + escaped errors; runtime failure injection pending</td>
 </tr>
 <tr>
 <td class=""><b class="mono">D-02</b></td>
 <td class="">Shell recovery tested</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">Bounded supervisor implemented; runtime crash injection pending</td>
 </tr>
 <tr>
 <td class=""><b class="mono">D-03</b></td>
 <td class="">Settings recovery tested</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">Atomic writes, corrupt backup, reversible revisions; restore test pending</td>
 </tr>
 <tr>
 <td class=""><b class="mono">D-04</b></td>
 <td class="">Unsaved document recovery tested</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">Notepad draft autosave/recovery implemented; runtime test pending</td>
 </tr>
 <tr>
 <td class=""><b class="mono">D-05</b></td>
 <td class="">Interrupted file operation behavior tested</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">Atomic .part finalisation + operation cancellation; runtime test pending</td>
 </tr>
 <tr>
 <td class=""><b class="mono">D-06</b></td>
 <td class="">Low storage tested</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">Pre-check implemented; low-storage runtime test pending</td>
 </tr>
 <tr>
 <td class=""><b class="mono">D-07</b></td>
 <td class="">Low memory tested</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">memhog 1,056 MiB → MemAvailable 196.7 MiB (90.0% used); API answered, shell alive, no OOM lines</td>
 </tr>
 <tr>
 <td class=""><b class="mono">D-08</b></td>
 <td class="">Sleep and resume tested</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">POST /api/power suspend → lock screen → unlock: same boot id, shell pid 7787 survived, API ok</td>
 </tr>
 <tr>
 <td class=""><b class="mono">D-09</b></td>
 <td class="">Network disconnection tested</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">NIC link off/on: offline curl 000, DNS fails, API ok 30.1 ms, shell alive; reconnect restored</td>
 </tr>
 <tr>
 <td class=""><b class="mono">D-10</b></td>
 <td class="">Safe graphics tested</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">GRUB safe-graphics entry implemented; boot test pending</td>
 </tr>
 <tr>
 <td class=""><b class="mono">D-11</b></td>
 <td class="">Minimal desktop tested</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">Minimal session implemented; boot test pending</td>
 </tr>
 <tr>
 <td class=""><b class="mono">D-12</b></td>
 <td class="">Extended endurance test passed</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">2 h endurance run completed (7,200 s, 241 samples, 17:14:05Z–19:14:07Z); verdict observed</td>
 </tr>
 <tr>
 <td class=""><b class="mono">E-01</b></td>
 <td class="">Desktop packages versioned</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">packaging/build-packages.sh defines versioned .deb set; 6 packages built; runtime install evidence pending</td>
 </tr>
 <tr>
 <td class=""><b class="mono">E-02</b></td>
 <td class="">Upgrade workflow tested</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">Update Centre: check job done (3 updates), install job done, 3 packages upgraded, history entries</td>
 </tr>
 <tr>
 <td class=""><b class="mono">E-03</b></td>
 <td class="">Update history available</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">api.py update history</td>
 </tr>
 <tr>
 <td class=""><b class="mono">E-04</b></td>
 <td class="">Failed update recovery tested</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">Journal + repair UI implemented; runtime interrupted-update test pending</td>
 </tr>
 <tr>
 <td class=""><b class="mono">E-05</b></td>
 <td class="">Release channels documented</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">ROADMAP.md + Update Centre channel info</td>
 </tr>
 <tr>
 <td class=""><b class="mono">E-06</b></td>
 <td class="">Previous release artifacts archived</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">Archive holds previous 2025-11-20 release + earlier 1.1 builds (1fe92a0, 42ed9f86, ea06af85)</td>
 </tr>
 <tr>
 <td class=""><b class="mono">E-07</b></td>
 <td class="">Support lifecycle documented</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">docs/security/SUPPORTED-RELEASES.md</td>
 </tr>
 <tr>
 <td class=""><b class="mono">E-08</b></td>
 <td class="">Backup restoration verified</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">Unit-tested staging/rollback; full restore on built ISO pending</td>
 </tr>
 <tr>
 <td class=""><b class="mono">E-09</b></td>
 <td class="">Software inventory recorded</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">SBOM generator wired into build; no built image inventory yet</td>
 </tr>
 <tr>
 <td class=""><b class="mono">F-01</b></td>
 <td class="">No misleading placeholder features</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">Unknown/0 distinction + honest errors; full UI audit pending</td>
 </tr>
 <tr>
 <td class=""><b class="mono">F-02</b></td>
 <td class="">Desktop shortcuts function correctly</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">Calculator.desktop on ~/Desktop appeared in icon grid; real double-click launched Calculator</td>
 </tr>
 <tr>
 <td class=""><b class="mono">F-03</b></td>
 <td class="">Files operations reliable</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">Incremental large-directory rendering + tests; runtime 50k-item test pending</td>
 </tr>
 <tr>
 <td class=""><b class="mono">F-04</b></td>
 <td class="">Settings reflect actual system state</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">Requested/saved/effective state + reversible revisions</td>
 </tr>
 <tr>
 <td class=""><b class="mono">F-05</b></td>
 <td class="">Store installation and removal verified</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">Lumina Store: remove Mines (dpkg not-installed), install (dpkg installed), restore; history entries</td>
 </tr>
 <tr>
 <td class=""><b class="mono">F-06</b></td>
 <td class="">Task Manager accurately reports supported statistics</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">First sample unknown, guest exclusion, iowait idle; runtime comparison pending</td>
 </tr>
 <tr>
 <td class=""><b class="mono">F-07</b></td>
 <td class="">Accessibility basics verified</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-pend">Implemented, untested</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">Real backend checks + Orca focus bridge; runtime keyboard/screen-reader test pending</td>
 </tr>
 <tr>
 <td class=""><b class="mono">F-08</b></td>
 <td class="">Keyboard navigation verified</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">Keyboard-only: Super opens Start, Escape closes, type &#x27;calc&#x27; + Down + Enter launches Calc; Tab focus</td>
 </tr>
 <tr>
 <td class=""><b class="mono">F-09</b></td>
 <td class="">Light and dark themes verified</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">Theme light → dark via /api/settings; screenshots mean gray 0.4156 → 0.199; native GTK dark</td>
 </tr>
 <tr>
 <td class=""><b class="mono">F-10</b></td>
 <td class="">Small-screen layouts verified</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">Display set to 1366×768 via /api/display (xrandr confirmed); desktop, Start, Settings captured</td>
 </tr>
 <tr>
 <td class=""><b class="mono">F-11</b></td>
 <td class="">High-resolution display behavior verified</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-rt">Runtime</span></td>
 <td class="">1920×1080 and 2560×1600 captured; UI scale 150 → text-scaling-factor 1.5</td>
 </tr>
 <tr>
 <td class=""><b class="mono">F-12</b></td>
 <td class="">Known limitations documented</td>
-<td class=""><span class="badge b-ok">Evidenced</span></td>
+<td class=""><span class="badge b-ok">Closed</span></td>
 <td class=""><span class="badge b-src">Source</span></td>
 <td class="">KNOWN-ISSUES.md</td>
 </tr>
@@ -1770,7 +1773,7 @@ table.tight-t th { padding: 0.85mm 1.2mm; }
 
 <div class="subsec">
 <h2 class="sec"><span class="num">11</span>What remains unverified</h2>
-<p class="lede">Two checks are pending, 29 more are source-evidenced only, and whole hardware areas have never been exercised.</p>
+<p class="lede">Two checks are pending hardware, 29 more are implemented but untested, and whole hardware areas have never been exercised.</p>
 <div class="cols2 g3">
   <div>
     <h3 style="margin-top:0">Pending gate checks</h3>
@@ -1779,24 +1782,23 @@ table.tight-t th { padding: 0.85mm 1.2mm; }
       <tr><td><b class="mono">C-11</b></td><td><b>Battery behavior tested</b> — pending physical laptop test</td></tr>
     </tbody></table>
     <h3>Untested hardware areas</h3>
-    <p class="small" style="margin-bottom:1.2mm">Never exercised on real hardware: physical graphics, Wi-Fi, audio, Bluetooth, multi-display, USB peripherals, battery/AC events, backlight keys, suspend/hibernate on a real laptop, touchpad gestures, printers/scanners, Secure Boot.</p>
+    <p class="small" style="margin-bottom:1.2mm">Never exercised on real hardware: physical graphics, Wi-Fi, audio, Bluetooth, multi-display, USB peripherals, battery/AC events, backlight keys, laptop suspend/hibernate, touchpad gestures, printers, Secure Boot.</p>
     <h3>Not exercised on the final ISO</h3>
-    <p class="small" style="margin-bottom:1.2mm">LUKS, btrfs snapshots, Orca screen reader, Waydroid, CUPS printing, Bluetooth pairing, audio output switching, user creation, Wine, and the daily-driver application launch flows.</p>
+    <p class="small" style="margin-bottom:1.2mm">LUKS, btrfs snapshots, Orca screen reader, Waydroid, CUPS printing, Bluetooth pairing, audio switching, user creation, Wine, daily-driver launch flows.</p>
     <h3>Not signed, not reproducible</h3>
-    <p class="small" style="margin-bottom:0">No GPG-signed ISO (A-03) and no detached .iso.asc; reproducible binary builds are not yet verified. Endurance milestones 8 h / 24 h / 72 h were not reached — only the 2 h run exists.</p>
+    <p class="small" style="margin-bottom:0">No GPG-signed ISO (A-03) and no detached .iso.asc; reproducible binary builds are not yet verified. Endurance milestones 8/24/72 h were not reached — only the 2 h run exists. firmware-qcom-soc, nvidia-tesla-535-gsp, b43 and printer/TV-capture firmware are not shipped.</p>
   </div>
   <div>
-    <h3 style="margin-top:0">Source-evidenced only — runtime pending (29)</h3>
+    <h3 style="margin-top:0">Implemented, untested — runtime test pending (29)</h3>
     <div class="srclist"><div class="si"><b class="mono">A-02</b> Build manifest recorded</div><div class="si"><b class="mono">A-03</b> Release artifacts authenticated</div><div class="si"><b class="mono">A-11</b> Live defaults absent</div><div class="si"><b class="mono">A-12</b> Personal account created</div><div class="si"><b class="mono">B-02</b> Sensitive ops authorized</div><div class="si"><b class="mono">B-04</b> Session isolation</div><div class="si"><b class="mono">B-05</b> WebKit security config</div><div class="si"><b class="mono">B-06</b> Login protection</div><div class="si"><b class="mono">B-07</b> Screen locking</div><div class="si"><b class="mono">B-08</b> Credentials protected</div><div class="si"><b class="mono">B-10</b> Security update delivery</div><div class="si"><b class="mono">C-04</b> Independent measurement</div><div class="si"><b class="mono">C-09</b> Wallpaper memory</div><div class="si"><b class="mono">D-01</b> App failure handling</div><div class="si"><b class="mono">D-02</b> Shell recovery</div><div class="si"><b class="mono">D-03</b> Settings recovery</div><div class="si"><b class="mono">D-04</b> Document recovery</div><div class="si"><b class="mono">D-05</b> Interrupted file ops</div><div class="si"><b class="mono">D-06</b> Low storage</div><div class="si"><b class="mono">D-10</b> Safe graphics</div><div class="si"><b class="mono">D-11</b> Minimal desktop</div><div class="si"><b class="mono">E-01</b> Packages versioned</div><div class="si"><b class="mono">E-04</b> Failed update recovery</div><div class="si"><b class="mono">E-08</b> Backup restoration</div><div class="si"><b class="mono">E-09</b> Software inventory</div><div class="si"><b class="mono">F-01</b> No placeholder features</div><div class="si"><b class="mono">F-03</b> Files operations</div><div class="si"><b class="mono">F-06</b> Task Manager stats</div><div class="si"><b class="mono">F-07</b> Accessibility basics</div></div>
     <h3>LuminaBench families still pending</h3>
-    <p class="small" style="margin-bottom:1.2mm">BootBench, LoginBench, LaunchBench, FrameBench, SearchBench, StoreBench, RecoveryBench, BatteryBench, SuspendBench, StabilityBench — reported Pending until measured on a declared reference machine.</p>
+    <p class="small" style="margin-bottom:1.2mm">BootBench, LoginBench, LaunchBench, FrameBench, SearchBench, StoreBench, RecoveryBench, BatteryBench, SuspendBench, StabilityBench — Pending until measured on a declared reference machine.</p>
     <h3>Architectural limits</h3>
     <ul class="tight small" style="margin-bottom:0">
       <li>Native X11/GTK apps are not sandboxed; per-app camera/mic permissions are not enforceable; native apps stay English.</li>
       <li>Wayland is not implemented; X11 + XRender compositing is the supported path.</li>
       <li>Android (Waydroid) is experimental; Wine is best-effort; AI Assistant needs a user-supplied key; magnification is partial.</li>
-      <li>API token bootstrap is not a local-process boundary: any same-user process (or a forged same-origin header) can fetch the session token.</li>
-      <li>firmware-qcom-soc, nvidia-tesla-535-gsp, b43, printer/scanner and TV-capture firmware are not shipped.</li>
+      <li>API token bootstrap is not a local-process boundary: same-user processes can fetch the session token.</li>
     </ul>
   </div>
 </div>
@@ -1829,7 +1831,7 @@ table.tight-t th { padding: 0.85mm 1.2mm; }
   <div>
     <h3 style="margin-top:0">Evidence directory <span class="tag">release/evidence</span></h3>
     <table class="kv compact"><tbody>
-      <tr><td class="k">Files / size</td><td>206 files · 64,311,778 bytes (61.3 MiB)</td></tr>
+      <tr><td class="k">Files / size</td><td>206 files · 64,310,108 bytes (61.3 MiB)</td></tr>
       <tr><td class="k">By type</td><td>48 JSON · 36 log · 17 md · 10 txt · 90 PNG · 5 cfg</td></tr>
       <tr><td class="k">By folder</td><td>root 17 · boot 16 · install 23 · install-diagnostic 27 · perf 33 · records 2 · reliability 20 · schema 1 · updates 11 · ux 56</td></tr>
       <tr><td class="k">Gate evidence</td><td>30 entries · 28 valid · 2 ignored · 0 problems</td></tr>
@@ -1885,7 +1887,7 @@ table.tight-t th { padding: 0.85mm 1.2mm; }
 <tr>
 <td class="">records/iso-build-2026-12-25.json · release-gate.json</td>
 <td class="">Build record for git revision 226bf53; the 71-check gate report</td>
-<td class="">pass · 69 / 2 / 0 · 97.18%</td>
+<td class="">40 closed · 29 untested · 2 hardware · 69/71 evidenced (97.18%)</td>
 </tr>
 </tbody></table>
 </div>
